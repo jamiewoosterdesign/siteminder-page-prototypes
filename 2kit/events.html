@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events Archive | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+
+      h(S.PageHero, {
+        layout: 'centered',
+        title: 'Events',
+        text: 'Join us, online or offline, for local guidance, expertise and insights.'
+      }),
+
+      h(S.DateList, {
+        className: 'sm-band-sky',
+        title: 'Events',
+        items: [
+          { date: 'January 20 - January 22 · Madrid, Spain', title: 'Fitur', href: '/events/fitur-2027/' },
+          { date: 'February 24 - February 25 · London, UK', title: 'NoVacancy London', href: '/events/novacancy-london-2027/' },
+          { date: 'March 2 - March 3 · Amsterdam, Netherlands', title: 'Independent Hotel Show Amsterdam', href: '/events/independent-hotel-show-amsterdam/' },
+          { date: 'March 3 - March 7 · Lisbon, Portugal', title: 'Better Tourism Lisbon Travel Market', href: '/events/btl-lisbon-2027/' },
+          { date: 'March 12 - March 16 · Hamburg, Germany', title: 'Internorga', href: '/events/internorga-2027/' }
+        ]
+      }),
+
+      h(S.ArticleCards, {
+        featured: {
+          image: './media/events/01.png',
+          tag: 'Madrid, Spain',
+          date: 'January 20 - January 22',
+          title: 'Fitur',
+          href: '/events/fitur-2027/'
+        },
+        items: [
+          { image: './media/events/02.png', date: 'February 24 - February 25', tag: 'London, UK', title: 'NoVacancy London', href: '/events/novacancy-london-2027/' },
+          { image: './media/events/03.jpg', date: 'March 2 - March 3', tag: 'Amsterdam, Netherlands', title: 'Independent Hotel Show Amsterdam', href: '/events/independent-hotel-show-amsterdam/' },
+          { image: './media/events/04.jpg', date: 'March 3 - March 7', tag: 'Lisbon, Portugal', title: 'Better Tourism Lisbon Travel Market', href: '/events/btl-lisbon-2027/' },
+          { image: './media/events/05.jpg', date: 'March 12 - March 16', tag: 'Hamburg, Germany', title: 'Internorga', href: '/events/internorga-2027/' }
+        ]
+      }),
+
+      h(S.CtaBand, { title: 'Join us, online or offline, for local guidance, expertise and insights.', text: null })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

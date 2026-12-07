@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloads Archive | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  function PageContent() {
+    return h(S.Page, { brand: 'product' },
+
+      h(S.PageHero, {
+        layout: 'centered',
+        title: 'Welcome to SiteMinder Downloads',
+        text: [
+          'Discover helpful ebooks, cheatsheets, infographics, and videos to unlock the full revenue potential of your hotel or accommodation business.',
+          'Specifically crafted for hoteliers, these free downloads can aid you in your daily operations, strategic planning, and interactions with guests.',
+          'Happy reading!'
+        ]
+      }),
+
+      h(S.ArticleCards, {
+        tabs: ['All', 'eBooks', 'Infographics', 'Videos'],
+        featured: {
+          image: './media/downloads/01.jpg',
+          tag: 'Infographics',
+          title: 'SiteMinder’s check-in: The hotel industry headlines you might have missed in October',
+          href: '/downloads/siteminders-check-in-hotel-industry-headlines/'
+        },
+        items: [
+          {
+            image: './media/downloads/02.png',
+            tag: 'eBooks',
+            title: 'The 3-step boutique distribution check [Free download]',
+            href: '/downloads/boutique-distribution-check/'
+          },
+          {
+            image: './media/downloads/03.png',
+            tag: 'eBooks',
+            title: 'Your ultimate A-to-Z guide to SiteMinder',
+            href: '/downloads/a-z-guide-siteminder/'
+          },
+          {
+            image: './media/downloads/04.jpg',
+            tag: 'Infographics',
+            title: '10 ways that SiteMinder’s platform helps get new hotels up and running successfully',
+            href: '/downloads/10-ways-siteminders-platform-helps-new-hotels/'
+          },
+          {
+            image: './media/downloads/05.jpg',
+            tag: 'eBooks',
+            title: 'A pre-opening guide and checklist for new hotels [Free download]',
+            href: '/downloads/pre-opening-guide-checklist-new-hotels/'
+          },
+          {
+            image: './media/downloads/06.png',
+            tag: 'eBooks',
+            title: 'How SiteMinder helps your hotel harness the power of AI [Cheatsheet]',
+            href: '/downloads/hotel-ai-cheatsheet/'
+          },
+          {
+            image: './media/downloads/07.png',
+            tag: 'eBooks',
+            title: 'Concert events playbook: A revenue optimisation guide for hoteliers',
+            href: '/downloads/concert-events-playbook/'
+          },
+          {
+            image: './media/downloads/08.png',
+            tag: 'eBooks',
+            title: 'AI for hotels (part 2): A hotelier’s guide to AI agents',
+            href: '/downloads/hoteliers-guide-ai-agents/'
+          },
+          {
+            image: './media/downloads/09.png',
+            tag: 'eBooks',
+            title: 'Comparing global ‘response gaps’: What SiteMinder’s research reveals about large hotel brands',
+            href: '/downloads/global-response-gaps-large-hotel-brands/'
+          },
+          {
+            image: './media/downloads/10.jpg',
+            tag: 'eBooks',
+            title: 'The 2026-27 hotel wedding revenue playbook: 10 strategies that increase conversion and average spend',
+            href: '/downloads/hotel-wedding-revenue-playbook/'
+          },
+          {
+            image: './media/downloads/11.png',
+            tag: 'eBooks',
+            title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for holiday parks and camping sites',
+            href: '/downloads/siteminders-changing-traveller-report-holiday-parks-camping-sites/'
+          },
+          {
+            image: './media/downloads/12.png',
+            tag: 'eBooks',
+            title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for Hotel Groups and Chains',
+            href: '/downloads/siteminder-changing-traveller-report-for-groups-and-chains/'
+          }
+        ]
+      }),
+
+      h(S.CtaBand, { title: 'Unlock the full revenue potential of your hotel or accommodation business.', text: null })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

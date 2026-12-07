@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'static prototypes: nothing to install'",
+  "buildCommand": "echo 'static prototypes: no build step'",
+  "outputDirectory": ".",
+  "cleanUrls": true
+}

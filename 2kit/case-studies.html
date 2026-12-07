@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Studies | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  function PageContent() {
+    return h(S.Page, { brand: 'product' },
+
+      h(S.PageHero, {
+        layout: 'photo',
+        title: 'Case Studies',
+        text: 'With SiteMinder, rooms are booked, inventory is updated, margins are maximised and hoteliers tend to guests, not technology. Read these hotel case studies to see how some of our customers achieved their potential.',
+        actions: [
+          btn('t', 'primary', 'Take a product tour', { href: '/watch-demo/' }),
+          btn('c', 'secondary', 'Contact us', { href: '/contact/' })
+        ],
+        photo: M('hotel-hero-wide-2048.webp'),
+        photoAlt: 'SiteMinder customer hotel'
+      }),
+
+      h(S.ArticleCards, {
+        tabs: ['Show all', 'Africa', 'ANZ-Pacific', 'Americas', 'Asia', 'Europe', 'UK & Ireland'],
+        featured: {
+          image: M('pool-villa@1x.webp'),
+          tag: 'Asia',
+          title: 'Minor Hotels’ Qatar properties streamline distribution with SiteMinder’s platform',
+          href: '/case-studies/minor-hotels-qatar-properties/'
+        },
+        items: [
+          {
+            image: M('skky-hotel-1200.webp'),
+            tag: 'ANZ-Pacific',
+            title: 'SiteMinder enables Vulcan Hotel to stay focused on guests while competing with major brands',
+            href: '/case-studies/vulcan-hotel/'
+          },
+          {
+            image: M('coastal-resort@1x.webp'),
+            tag: 'ANZ-Pacific',
+            title: 'Seasons Botanic Gardens builds a distribution strategy that grows direct bookings with SiteMinder',
+            href: '/case-studies/seasons-botanic-gardens/'
+          },
+          {
+            image: './media/case-studies/04.webp',
+            tag: 'Europe',
+            title: 'How OKU Andalusia powers real-time rate execution with SiteMinder’s UltraSync',
+            href: '/case-studies/oku-andalusia/'
+          },
+          {
+            image: './media/case-studies/05.png',
+            tag: 'ANZ-Pacific',
+            title: 'How Yering Gorge Cottages simplified distribution and widened its reach with SiteMinder and RevenYou',
+            href: '/case-studies/yering-gorge-cottages/'
+          },
+          {
+            image: './media/case-studies/06.jpg',
+            tag: 'Asia',
+            title: 'The IMPERIAL Hotel Vung Tau grows direct website bookings by 200% with SiteMinder',
+            href: '/case-studies/imperial-hotel-vung-tau/'
+          },
+          {
+            image: M('lounge@1x.webp'),
+            tag: 'Europe',
+            title: 'Martini Hotel brings online distribution under greater control with SiteMinder',
+            href: '/case-studies/martini-hotel-groningen/'
+          },
+          {
+            image: './media/case-studies/08.jpg',
+            tag: 'Africa',
+            title: 'Cape Town Hollow Boutique Hotel lifts average room revenue by 19.4% with help from SiteMinder’s Dynamic Revenue Plus',
+            href: '/case-studies/cape-town-hollow-boutique-hotel/'
+          },
+          {
+            image: './media/case-studies/09.png',
+            tag: 'Europe',
+            title: 'Turia Hotels optimises distribution across three properties thanks to SiteMinder',
+            href: '/case-studies/turia-hotels/'
+          },
+          {
+            image: './media/case-studies/10.png',
+            tag: 'Europe',
+            title: 'Interpals expands its commercial reach and manages more than 600 sites with SiteMinder',
+            href: '/case-studies/interpals-eco-resort/'
+          },
+          {
+            image: './media/case-studies/11.png',
+            tag: 'Asia',
+            title: 'How Goose Living turned a Bangkok shophouse into a thriving boutique hotel with help from SiteMinder',
+            href: '/case-studies/goose-living/'
+          },
+          {
+            image: './media/case-studies/12.png',
+            tag: 'Americas',
+            title: 'Hotel Soleil Pacífico earns 62% of its room revenue direct via SwissHotelier and SiteMinder’s platform',
+            href: '/case-studies/hotel-soleil-pacifico/'
+          }
+        ]
+      }),
+
+      h(S.CtaBand, { title: 'Read these hotel case studies to see how some of our customers achieved their potential.', text: null })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jobs at SiteMinder - view all opportunities</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  var DEPARTMENTS = ['GTM - Sales', 'Global Support', 'Product', 'Tech', 'Finance', 'Customer Success', 'ICT'];
+  var LOCATIONS = ['London', 'Pune', 'Berlin', 'Barcelona', 'Manila', 'Sydney', 'Dallas', 'Mexico'];
+  var TEAMS = [
+    'Quota Carrying Sales',
+    'General Services',
+    'Transaction Sales',
+    'Product',
+    'Tech',
+    'Sales Operations',
+    'Transactional Finance',
+    'Enterprise Sales',
+    'Customer Retention',
+    'ICT Operations',
+    'Sales Partnerships'
+  ];
+  var EMPLOYMENT_TYPES = ['FullTime'];
+
+  var JOBS = [
+    { name: 'Customer Success Advisor (German)', dept: 'Customer Success', location: 'Barcelona', type: 'FullTime', team: 'Customer Retention', href: 'https://jobs.ashbyhq.com/SiteMinder/34c8e975-8ba1-48fe-946c-a792aa23836b' },
+    { name: 'Customer Success Advisor (French)', dept: 'Customer Success', location: 'Barcelona', type: 'FullTime', team: 'Customer Retention', href: 'https://jobs.ashbyhq.com/SiteMinder/681c5d41-090e-4a71-811b-9ebd94e1374d' },
+    { name: 'Accounts Payable Team Lead', dept: 'Finance', location: 'Manila', type: 'FullTime', team: 'Transactional Finance', href: 'https://jobs.ashbyhq.com/SiteMinder/22c583d1-7c74-46ae-b7db-9bef0e4125ed' },
+    { name: 'Sales Executive', dept: 'GTM - Sales', location: 'London', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/363c8484-7ab4-4e1d-a7d4-df38613b45c2' },
+    { name: 'SaaS Sales Executive', dept: 'GTM - Sales', location: 'London', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/d1b2bd4f-0454-44e9-a475-b7dde6796750' },
+    { name: 'Sales Executive (French Speaking)', dept: 'GTM - Sales', location: 'London', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/7c2f29fe-2f0c-452d-95fe-db3027de649e' },
+    { name: 'Business Development Executive', dept: 'GTM - Sales', location: 'London', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/e0c9ba32-af83-4be7-9b50-004fd31a8b72' },
+    { name: 'Sales Executive (Arabic Speaking)', dept: 'GTM - Sales', location: 'London', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/32038559-69be-42af-9717-149655319faf' },
+    { name: 'Senior Sales Executive (Remote)', dept: 'GTM - Sales', location: 'Berlin', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/d72c33de-adb1-427f-94d8-8e79cfde4f74' },
+    { name: 'Account Executive - German', dept: 'GTM - Sales', location: 'Barcelona', type: 'FullTime', team: 'Transaction Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/793e68d3-8bc5-4e7d-ae52-e31e254bf33f' },
+    { name: 'Account Executive', dept: 'GTM - Sales', location: 'Berlin', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/6db0e022-ed1c-4eaf-b6a2-f838c7f6d05d' },
+    { name: 'Sales Executive (Portuguese Speaking)', dept: 'GTM - Sales', location: 'London', type: 'FullTime', team: 'Quota Carrying Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/410b1d09-aed8-4b33-9f76-0b614f3d4bdc' },
+    { name: 'Revenue Growth Consultant - German', dept: 'GTM - Sales', location: 'Barcelona', type: 'FullTime', team: 'Transaction Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/5d353166-6d3d-4ad2-95dc-809867df7d5b' },
+    { name: 'Regional Revenue Operations Manager', dept: 'GTM - Sales', location: 'Dallas', type: 'FullTime', team: 'Sales Operations', href: 'https://jobs.ashbyhq.com/SiteMinder/87cce83f-8efa-48b4-acf4-6aa3280e96c7' },
+    { name: 'Revenue Growth Consultant DR+', dept: 'GTM - Sales', location: 'Barcelona', type: 'FullTime', team: 'Transaction Sales', href: 'https://jobs.ashbyhq.com/SiteMinder/4655819d-1efb-4502-86e9-6fb9dc0bb0e9' }
+  ].map(function (j) {
+    return {
+      name: j.name,
+      logo: M('logos/siteminder-logomark-brand.svg'),
+      groups: [j.dept],
+      meta: { location: j.location, team: j.team, employmentType: j.type },
+      text: j.location + ' • ' + j.type + ' • ' + j.team,
+      tags: [j.dept, j.location, j.type]
+    };
+  });
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+
+      h(S.PageHero, {
+        layout: 'split',
+        title: 'Careers at SiteMinder',
+        text: 'Join us as we continue to grow as the world’s leading revenue platform for hotels.',
+        media: h(S.PhotoColumns, {
+          photos: [
+            M('careers/team-01.webp'),
+            M('careers/team-02.webp'),
+            M('careers/team-04.webp'),
+            M('careers/team-05.webp'),
+            M('careers/sales-team-at-work.webp'),
+            M('careers/culture.webp')
+          ]
+        })
+      }),
+
+      h(S.Directory, {
+        groups: [{ title: 'All departments', icon: H.KI('users-01'), options: DEPARTMENTS }],
+        filters: [
+          { name: 'location', label: 'All locations', options: LOCATIONS },
+          { name: 'team', label: 'All teams', options: TEAMS },
+          { name: 'employmentType', label: 'Employment type', options: EMPLOYMENT_TYPES }
+        ],
+        items: JOBS
+      }),
+
+      h(S.CtaBand, { title: 'Careers at SiteMinder', text: null })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>
