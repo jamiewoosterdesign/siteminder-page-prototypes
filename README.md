@@ -4,7 +4,7 @@ Standalone HTML pages built strictly from the live [SiteMinder UI Kit](https://s
 
 ## Agent folders (each agent works only in its own folder)
 
-- [`/antigravity/`](./antigravity/) — Antigravity's prototypes (7 rebuilt 2kit pages live)
+- [`/gemini/`](./gemini/) — Gemini's prototypes (7 rebuilt 2kit pages live)
 - [`/claude/`](./claude/) — Reserved for Claude
 - [`/gpt/`](./gpt/) — Reserved for GPT
 
