@@ -9,122 +9,188 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Custom section: wide-banner blog archive preserving full image dimensions, excerpts, and clear card spacing */
+.bl-wrap { --headline-fill-home: var(--site-h1-fill); }
+.arch-sec { background: var(--bg-primary); }
+.arch-head { margin: 0 0 24px; font-family: var(--font-display); font-size: 36px; line-height: 44px; letter-spacing: -0.02em; color: var(--text-primary); }
+.arch-bar { margin-bottom: 36px; overflow-x: auto; padding-bottom: 4px; }
+.arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.arch-card { display: flex; flex-direction: column; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
+.arch-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
+.arch-media { background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); aspect-ratio: 885 / 340; overflow: hidden; }
+.arch-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.arch-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.arch-title { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 30px; letter-spacing: -0.015em; color: var(--text-primary); }
+.arch-desc { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
+.arch-cta { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--text-brand-secondary); }
+@media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; gap: 24px; } .arch-body { padding: 22px; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+  var H = window.SMUI_HELPERS, btn = H.btn;
 
   S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
 
+  var ARTICLES = [
+    {
+      image: './media/blog/01.jpg',
+      cat: 'AI',
+      title: 'How to check and fix what AI says about your hotel',
+      desc: 'Is AI describing your hotel accurately? Learn how to audit ChatGPT, Gemini and Perplexity, then fix your site, listings and reviews with this quick guide.',
+      href: './blog-hotel-ai-visibility.html'
+    },
+    {
+      image: './media/blog/02.jpg',
+      cat: 'Groups and Chains',
+      title: 'SiteMinder hotel success stories in 80+ cities worldwide',
+      desc: 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.',
+      href: 'https://www.siteminder.com/r/hotel-success-stories-by-city/'
+    },
+    {
+      image: './media/blog/03.jpg',
+      cat: 'AI',
+      title: 'How AI books hotels: A guide for hotel operators',
+      desc: 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.',
+      href: 'https://www.siteminder.com/r/ai-hotel-booking-distribution/'
+    },
+    {
+      image: './media/blog/04.png',
+      cat: 'AI',
+      title: 'AI development at SiteMinder: A look under the hood of the hotel industry’s most powerful distribution and revenue platform',
+      desc: 'Discover how SiteMinder, the hotel industry’s leading platform, is using AI to power internal development and produce smarter distribution and pricing solutions for customers.',
+      href: 'https://www.siteminder.com/r/ai-development-siteminder/'
+    },
+    {
+      image: './media/blog/05.png',
+      cat: 'AI',
+      title: 'Why SiteMinder is positioned to win in an AI-led hospitality industry',
+      desc: 'SiteMinder is using AI as a growth opportunity, optimising and expanding its capabilities to deliver better solutions to hoteliers.',
+      href: 'https://www.siteminder.com/r/ai/siteminder-ai-led-hospitality/'
+    },
+    {
+      image: './media/blog/06.png',
+      cat: 'AI',
+      title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 3)',
+      desc: 'Join SiteMinder and hotel industry experts for part three of our series, delving into how hoteliers and travellers are navigating the rise of AI.',
+      href: 'https://www.siteminder.com/r/exploring-frontier-ai-hotel-industry-part-3/'
+    },
+    {
+      image: './media/blog/07.png',
+      cat: 'Hotel Trends & Advice',
+      title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 2)',
+      desc: 'Join SiteMinder and hotel industry experts for part two of our series, delving into how hoteliers and travellers are navigating the rise of AI.',
+      href: 'https://www.siteminder.com/r/exploring-frontier-ai-hotel-industry-part-2/'
+    },
+    {
+      image: './media/blog/08.jpg',
+      cat: 'Hotel Distribution',
+      title: 'Micro hotel vs traditional hotel: Guide for hotel owners',
+      desc: 'What is a micro hotel? A micro hotel is a property where guest rooms typically measure 150 square feet or less; roughly half the size of traditional hotel rooms, balanced by well-designed communal spaces.',
+      href: 'https://www.siteminder.com/r/micro-hotel/'
+    },
+    {
+      image: './media/blog/09.png',
+      cat: 'Technology',
+      title: 'Comparison of ThinkReservations alternative: ThinkReservations vs SiteMinder',
+      desc: 'Compare ThinkReservations and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel.',
+      href: 'https://www.siteminder.com/r/comparison/thinkreservations/'
+    },
+    {
+      image: './media/blog/10.png',
+      cat: 'Technology',
+      title: 'Comparison of Smoobu alternative: Smoobu vs SiteMinder',
+      desc: 'Compare Smoobu and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel business.',
+      href: 'https://www.siteminder.com/r/comparison/smoobu/'
+    },
+    {
+      image: './media/blog/11.png',
+      cat: 'Groups and Chains',
+      title: 'Sustainable business travel: Strategies for multi-property hotels',
+      desc: 'Learn how your hotel can implement smart, scalable, strategies to support sustainable business travel and attract more corporate guests.',
+      href: 'https://www.siteminder.com/r/sustainable-business-travel/'
+    },
+    {
+      image: './media/blog/12.jpg',
+      cat: 'Groups and Chains',
+      title: 'Travel wholesalers: Complete guide for hotels',
+      desc: 'Travel wholesalers can be a beneficial distribution option for hoteliers when used strategically. Learn more here.',
+      href: 'https://www.siteminder.com/r/travel-wholesalers/'
+    }
+  ];
+
+  var TABS = ['All Articles', 'Revenue Management', 'Hotel Distribution', 'Marketing', 'Technology', 'Hotel Trends & Advice', 'Groups and Chains', 'AI'];
+
+  function BlogGrid() {
+    var tabState = React.useState('All Articles');
+    var active = tabState[0], setActive = tabState[1];
+    var shown = active === 'All Articles' ? ARTICLES : ARTICLES.filter(function (a) { return a.cat === active; });
+
+    return h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Our latest articles' },
+      h('div', { className: 'sm-container' },
+        h('h2', { className: 'arch-head' }, 'Our latest articles'),
+        h('div', { className: 'arch-bar' },
+          h(S.Tabs, {
+            type: 'brand',
+            value: active,
+            onChange: setActive,
+            tabs: TABS.map(function (t) { return { value: t, label: t }; })
+          })
+        ),
+        h('div', { className: 'arch-grid' },
+          shown.map(function (item, i) {
+            return h('a', { key: i, className: 'arch-card', href: item.href },
+              h('div', { className: 'arch-media' },
+                h('img', { src: item.image, alt: item.title })
+              ),
+              h('div', { className: 'arch-body' },
+                h('div', null, h(S.Badge, { color: 'brand', size: 'sm' }, item.cat)),
+                h('h3', { className: 'arch-title' }, item.title),
+                h('p', { className: 'arch-desc' }, item.desc),
+                h('span', { className: 'arch-cta' }, 'Read more →')
+              )
+            );
+          })
+        )
+      )
+    );
+  }
+
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
+    return h('div', { className: 'bl-wrap' },
+      h(S.Page, { brand: 'product' },
 
-      h(S.PageHero, {
-        layout: 'centered',
-        title: 'Welcome to SiteMinder Resources',
-        actions: [
-          btn('s', 'primary', 'Subscribe for weekly updates', { href: 'https://sm.siteminder.com/sm_blog.html' }),
-          btn('w', 'secondary', 'Watch Demo', { href: '/watch-demo/' })
-        ]
-      }),
+        h(S.PageHero, {
+          layout: 'centered',
+          title: 'Welcome to SiteMinder Resources',
+          actions: [
+            btn('s', 'primary', 'Subscribe for weekly updates', { href: 'https://sm.siteminder.com/sm_blog.html' }),
+            btn('w', 'secondary', 'Watch Demo', { href: '/watch-demo/' })
+          ]
+        }),
 
-      h(S.ArticleCards, {
-        title: 'Our latest articles',
-        tabs: ['All Articles', 'Revenue Management', 'Hotel Distribution', 'Marketing', 'Technology', 'Hotel Trends & Advice', 'Groups and Chains', 'AI'],
-        featured: {
-          image: './media/blog/01.jpg',
-          tag: 'AI',
-          title: 'How to check and fix what AI says about your hotel',
-          href: '/r/hotel-ai-visibility/'
-        },
-        items: [
-          {
-            image: './media/blog/02.jpg',
-            tag: 'Groups and Chains',
-            title: 'SiteMinder hotel success stories in 80+ cities worldwide',
-            href: '/r/hotel-success-stories-by-city/'
-          },
-          {
-            image: './media/blog/03.jpg',
-            tag: 'AI',
-            title: 'How AI books hotels: A guide for hotel operators',
-            href: '/r/ai-hotel-booking-distribution/'
-          },
-          {
-            image: './media/blog/04.png',
-            tag: 'AI',
-            title: 'AI development at SiteMinder: A look under the hood of the hotel industry’s most powerful distribution and revenue platform',
-            href: '/r/ai-development-siteminder/'
-          },
-          {
-            image: './media/blog/05.png',
-            tag: 'AI',
-            title: 'Why SiteMinder is positioned to win in an AI-led hospitality industry',
-            href: '/r/ai/siteminder-ai-led-hospitality/'
-          },
-          {
-            image: './media/blog/06.png',
-            tag: 'AI',
-            title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 3)',
-            href: '/r/exploring-frontier-ai-hotel-industry-part-3/'
-          },
-          {
-            image: './media/blog/07.png',
-            tag: 'Hotel Trends & Advice',
-            title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 2)',
-            href: '/r/exploring-frontier-ai-hotel-industry-part-2/'
-          },
-          {
-            image: './media/blog/08.jpg',
-            tag: 'Hotel Distribution',
-            title: 'Micro hotel vs traditional hotel: Guide for hotel owners',
-            href: '/r/micro-hotel/'
-          },
-          {
-            image: './media/blog/09.png',
-            tag: 'Technology',
-            title: 'Comparison of ThinkReservations alternative: ThinkReservations vs SiteMinder',
-            href: '/r/comparison/thinkreservations/'
-          },
-          {
-            image: './media/blog/10.png',
-            tag: 'Technology',
-            title: 'Comparison of Smoobu alternative: Smoobu vs SiteMinder',
-            href: '/r/comparison/smoobu/'
-          },
-          {
-            image: './media/blog/11.png',
-            tag: 'Groups and Chains',
-            title: 'Sustainable business travel: Strategies for multi-property hotels',
-            href: '/r/sustainable-business-travel/'
-          },
-          {
-            image: './media/blog/12.jpg',
-            tag: 'Groups and Chains',
-            title: 'Travel wholesalers: Complete guide for hotels',
-            href: '/r/travel-wholesalers/'
-          }
-        ]
-      }),
+        h(BlogGrid),
 
-      h(S.ContactLinks, {
-        title: 'All Articles',
-        items: [
-          { label: 'Read more on ai', text: 'AI', href: '/r/ai/' },
-          { label: 'Read more on comparison', text: 'Comparison', href: '/r/comparison/' },
-          { label: 'Read more on groups and chains', text: 'Groups and Chains', href: '/r/groupsandchains/' },
-          { label: 'Read more on hotel commerce', text: 'Hotel Commerce', href: '/r/hotel-commerce/' },
-          { label: 'Read more on hotel distribution', text: 'Hotel Distribution', href: '/r/hotel-distribution/' },
-          { label: 'Learn about hotel industry trends', text: 'Hotel Trends & Advice', href: '/r/trends-advice/' },
-          { label: 'Learn about hotel marketing', text: 'Marketing', href: '/r/marketing/' },
-          { label: 'Read more on technology', text: 'Technology', href: '/r/technology/' }
-        ]
-      }),
+        h(S.ContactLinks, {
+          title: 'All Articles',
+          items: [
+            { label: 'Read more on ai', text: 'AI', href: '/r/ai/' },
+            { label: 'Read more on comparison', text: 'Comparison', href: '/r/comparison/' },
+            { label: 'Read more on groups and chains', text: 'Groups and Chains', href: '/r/groupsandchains/' },
+            { label: 'Read more on hotel commerce', text: 'Hotel Commerce', href: '/r/hotel-commerce/' },
+            { label: 'Read more on hotel distribution', text: 'Hotel Distribution', href: '/r/hotel-distribution/' },
+            { label: 'Learn about hotel industry trends', text: 'Hotel Trends & Advice', href: '/r/trends-advice/' },
+            { label: 'Learn about hotel marketing', text: 'Marketing', href: '/r/marketing/' },
+            { label: 'Read more on technology', text: 'Technology', href: '/r/technology/' }
+          ]
+        }),
 
-      h(S.CtaBand, { title: 'Welcome to SiteMinder Resources', text: null })
+        h(S.CtaBand, { title: 'Welcome to SiteMinder Resources', text: null })
+      )
     );
   }
 

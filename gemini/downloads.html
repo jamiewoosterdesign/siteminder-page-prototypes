@@ -9,108 +9,178 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Custom section: wide-banner downloads grid preserving 885x340 thumbnail ratio, full excerpts, and clear card boundaries */
+.dl-wrap { --headline-fill-home: var(--site-h1-fill); }
+.arch-sec { background: var(--bg-primary); }
+.arch-bar { margin-bottom: 36px; display: flex; justify-content: center; }
+.arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.arch-card { display: flex; flex-direction: column; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
+.arch-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
+.arch-media { background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); aspect-ratio: 885 / 340; overflow: hidden; }
+.arch-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.arch-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.arch-title { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 30px; letter-spacing: -0.015em; color: var(--text-primary); }
+.arch-desc { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
+.arch-cta { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--text-brand-secondary); }
+.arch-empty { text-align: center; padding: 48px 24px; color: var(--text-tertiary); font-size: 16px; }
+@media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; gap: 24px; } .arch-body { padding: 22px; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS, M = H.M;
 
   S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
 
+  var ITEMS = [
+    {
+      image: './media/downloads/01.jpg',
+      cat: 'Infographics',
+      title: 'SiteMinder’s check-in: The hotel industry headlines you might have missed in October',
+      desc: 'Catch-up on all the latest hotel industry headlines and hospitality news in our monthly \'check-in\' infographic.',
+      href: 'https://www.siteminder.com/downloads/siteminders-check-in-hotel-industry-headlines/'
+    },
+    {
+      image: './media/downloads/02.png',
+      cat: 'eBooks',
+      title: 'The 3-step boutique distribution check [Free download]',
+      desc: 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.',
+      href: './download-boutique-distribution-check.html'
+    },
+    {
+      image: './media/downloads/03.png',
+      cat: 'eBooks',
+      title: 'Your ultimate A-to-Z guide to SiteMinder',
+      desc: 'Download this free ebook to learn all about SiteMinder and how your hotel can attract the right guests, at the right, price, every time.',
+      href: 'https://www.siteminder.com/downloads/a-z-guide-siteminder/'
+    },
+    {
+      image: './media/downloads/04.jpg',
+      cat: 'Infographics',
+      title: '10 ways that SiteMinder’s platform helps get new hotels up and running successfully',
+      desc: 'Discover how SiteMinder helps new hotels capture demand, with 450+ OTA connections, day-one direct bookings, and AI-powered dynamic pricing.',
+      href: 'https://www.siteminder.com/downloads/10-ways-siteminders-platform-helps-new-hotels/'
+    },
+    {
+      image: './media/downloads/05.jpg',
+      cat: 'eBooks',
+      title: 'A pre-opening guide and checklist for new hotels [Free download]',
+      desc: 'Opening a new hotel? This guide and checklist covers distribution, tech, pricing, marketing, and crucial 12-month countdown.',
+      href: 'https://www.siteminder.com/downloads/pre-opening-guide-checklist-new-hotels/'
+    },
+    {
+      image: './media/downloads/06.png',
+      cat: 'eBooks',
+      title: 'How SiteMinder helps your hotel harness the power of AI [Cheatsheet]',
+      desc: 'Get SiteMinder\'s free AI cheatsheet and learn how to boost discoverability, price smarter, and grow revenue at your hotel.',
+      href: 'https://www.siteminder.com/downloads/hotel-ai-cheatsheet/'
+    },
+    {
+      image: './media/downloads/07.png',
+      cat: 'eBooks',
+      title: 'Concert events playbook: A revenue optimisation guide for hoteliers',
+      desc: 'Download now to explore 18 key tips and strategies to capture more demand at your hotel from concerts and other revenue driving events.',
+      href: 'https://www.siteminder.com/downloads/concert-events-playbook/'
+    },
+    {
+      image: './media/downloads/08.png',
+      cat: 'eBooks',
+      title: 'AI for hotels (part 2): A hotelier’s guide to AI agents',
+      desc: 'Download and discover how AI agents can be used within your hotel operations, helping you automate, save time, analyse performance, and more.',
+      href: 'https://www.siteminder.com/downloads/hoteliers-guide-ai-agents/'
+    },
+    {
+      image: './media/downloads/09.png',
+      cat: 'eBooks',
+      title: 'Comparing global ‘response gaps’: What SiteMinder’s research reveals about large hotel brands',
+      desc: 'SiteMinder\'s global \'response gap\' revealed key findings about how large hotels operate and where crucial revenue opportunities exist.',
+      href: 'https://www.siteminder.com/downloads/global-response-gaps-large-hotel-brands/'
+    },
+    {
+      image: './media/downloads/10.jpg',
+      cat: 'eBooks',
+      title: 'The 2026-27 hotel wedding revenue playbook: 10 strategies that increase conversion and average spend',
+      desc: 'This comprehensive playbook reveals exactly how your hotel can leverage the biggest wedding trends to increase event sales conversion, boost average spend, and maximize TRevPAR, RPA, and RevPAM.',
+      href: 'https://www.siteminder.com/downloads/hotel-wedding-revenue-playbook/'
+    },
+    {
+      image: './media/downloads/11.png',
+      cat: 'eBooks',
+      title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for holiday parks and camping sites',
+      desc: 'Explore SiteMinder’s Changing Traveller Report 2026 for holiday parks and camping sites and uncover the key preferences and trends that will unlock revenue.',
+      href: 'https://www.siteminder.com/downloads/siteminders-changing-traveller-report-holiday-parks-camping-sites/'
+    },
+    {
+      image: './media/downloads/12.png',
+      cat: 'eBooks',
+      title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for Hotel Groups and Chains',
+      desc: 'Explore SiteMinder’s Changing Traveller Report 2026 for groups and chains and uncover the key preferences and trends that will unlock revenue.',
+      href: 'https://www.siteminder.com/downloads/siteminder-changing-traveller-report-for-groups-and-chains/'
+    }
+  ];
+
+  function DownloadsGrid() {
+    var tabState = React.useState('All');
+    var active = tabState[0], setActive = tabState[1];
+    var shown = active === 'All' ? ITEMS : ITEMS.filter(function (x) { return x.cat === active; });
+
+    return h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Downloads' },
+      h('div', { className: 'sm-container' },
+        h('div', { className: 'arch-bar' },
+          h(S.Tabs, {
+            type: 'brand',
+            value: active,
+            onChange: setActive,
+            tabs: [
+              { value: 'All', label: 'All' },
+              { value: 'eBooks', label: 'eBooks' },
+              { value: 'Infographics', label: 'Infographics' },
+              { value: 'Videos', label: 'Videos' }
+            ]
+          })
+        ),
+        shown.length
+          ? h('div', { className: 'arch-grid' },
+              shown.map(function (item, i) {
+                return h('a', { key: i, className: 'arch-card', href: item.href },
+                  h('div', { className: 'arch-media' },
+                    h('img', { src: item.image, alt: item.title })
+                  ),
+                  h('div', { className: 'arch-body' },
+                    h('div', null, h(S.Badge, { color: 'brand', size: 'sm' }, item.cat)),
+                    h('h2', { className: 'arch-title' }, item.title),
+                    h('p', { className: 'arch-desc' }, item.desc),
+                    h('span', { className: 'arch-cta' }, 'Read more →')
+                  )
+                );
+              })
+            )
+          : h('p', { className: 'arch-empty' }, 'No items in this category on page 1.')
+      )
+    );
+  }
+
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
+    return h('div', { className: 'dl-wrap' },
+      h(S.Page, { brand: 'product' },
 
-      h(S.PageHero, {
-        layout: 'centered',
-        title: 'Welcome to SiteMinder Downloads',
-        text: [
-          'Discover helpful ebooks, cheatsheets, infographics, and videos to unlock the full revenue potential of your hotel or accommodation business.',
-          'Specifically crafted for hoteliers, these free downloads can aid you in your daily operations, strategic planning, and interactions with guests.',
-          'Happy reading!'
-        ]
-      }),
+        h(S.PageHero, {
+          layout: 'centered',
+          title: 'Welcome to SiteMinder Downloads',
+          text: [
+            'Discover helpful ebooks, cheatsheets, infographics, and videos to unlock the full revenue potential of your hotel or accommodation business.',
+            'Specifically crafted for hoteliers, these free downloads can aid you in your daily operations, strategic planning, and interactions with guests.',
+            'Happy reading!'
+          ]
+        }),
 
-      h(S.ArticleCards, {
-        tabs: ['All', 'eBooks', 'Infographics', 'Videos'],
-        featured: {
-          image: './media/downloads/01.jpg',
-          tag: 'Infographics',
-          title: 'SiteMinder’s check-in: The hotel industry headlines you might have missed in October',
-          href: '/downloads/siteminders-check-in-hotel-industry-headlines/'
-        },
-        items: [
-          {
-            image: './media/downloads/02.png',
-            tag: 'eBooks',
-            title: 'The 3-step boutique distribution check [Free download]',
-            href: '/downloads/boutique-distribution-check/'
-          },
-          {
-            image: './media/downloads/03.png',
-            tag: 'eBooks',
-            title: 'Your ultimate A-to-Z guide to SiteMinder',
-            href: '/downloads/a-z-guide-siteminder/'
-          },
-          {
-            image: './media/downloads/04.jpg',
-            tag: 'Infographics',
-            title: '10 ways that SiteMinder’s platform helps get new hotels up and running successfully',
-            href: '/downloads/10-ways-siteminders-platform-helps-new-hotels/'
-          },
-          {
-            image: './media/downloads/05.jpg',
-            tag: 'eBooks',
-            title: 'A pre-opening guide and checklist for new hotels [Free download]',
-            href: '/downloads/pre-opening-guide-checklist-new-hotels/'
-          },
-          {
-            image: './media/downloads/06.png',
-            tag: 'eBooks',
-            title: 'How SiteMinder helps your hotel harness the power of AI [Cheatsheet]',
-            href: '/downloads/hotel-ai-cheatsheet/'
-          },
-          {
-            image: './media/downloads/07.png',
-            tag: 'eBooks',
-            title: 'Concert events playbook: A revenue optimisation guide for hoteliers',
-            href: '/downloads/concert-events-playbook/'
-          },
-          {
-            image: './media/downloads/08.png',
-            tag: 'eBooks',
-            title: 'AI for hotels (part 2): A hotelier’s guide to AI agents',
-            href: '/downloads/hoteliers-guide-ai-agents/'
-          },
-          {
-            image: './media/downloads/09.png',
-            tag: 'eBooks',
-            title: 'Comparing global ‘response gaps’: What SiteMinder’s research reveals about large hotel brands',
-            href: '/downloads/global-response-gaps-large-hotel-brands/'
-          },
-          {
-            image: './media/downloads/10.jpg',
-            tag: 'eBooks',
-            title: 'The 2026-27 hotel wedding revenue playbook: 10 strategies that increase conversion and average spend',
-            href: '/downloads/hotel-wedding-revenue-playbook/'
-          },
-          {
-            image: './media/downloads/11.png',
-            tag: 'eBooks',
-            title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for holiday parks and camping sites',
-            href: '/downloads/siteminders-changing-traveller-report-holiday-parks-camping-sites/'
-          },
-          {
-            image: './media/downloads/12.png',
-            tag: 'eBooks',
-            title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for Hotel Groups and Chains',
-            href: '/downloads/siteminder-changing-traveller-report-for-groups-and-chains/'
-          }
-        ]
-      }),
+        h(DownloadsGrid),
 
-      h(S.CtaBand, { title: 'Unlock the full revenue potential of your hotel or accommodation business.', text: null })
+        h(S.CtaBand, { title: 'Unlock the full revenue potential of your hotel or accommodation business.', text: null })
+      )
     );
   }
 

@@ -9,90 +9,99 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Ensure centered page hero h1 uses the kit's blue gradient (--site-h1-fill) on Corporate */
+.inv-wrap { --headline-fill-home: var(--site-h1-fill); }
+</style>
 </head>
 <body>
 <div id="root"></div>
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS;
+  var H = window.SMUI_HELPERS, btn = H.btn, C = H.CONTACT;
 
   S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
 
   function PageContent() {
-    return h(S.Page, { brand: 'corporate' },
+    return h('div', { className: 'inv-wrap' },
+      h(S.Page, { brand: 'corporate' },
 
-      h(S.SubNav, H.INVESTOR_NAV),
+        h(S.SubNav, H.INVESTOR_NAV),
 
-      h(S.PageHero, {
-        layout: 'centered',
-        title: 'Get in Touch'
-      }),
+        h(S.PageHero, {
+          layout: 'centered',
+          title: 'Get in Touch'
+        }),
 
-      h(S.IconCards, {
-        cols: 3,
-        tint: true,
-        items: [
-          {
-            icon: H.UI('mail'),
-            title: 'Investor relations',
-            text: 'investor.relations@siteminder.com',
-            href: 'mailto:investor.relations@siteminder.com'
-          },
-          {
-            icon: H.KI('Megaphone'),
-            title: 'Media enquiries',
-            text: 'media@siteminder.com',
-            href: 'mailto:media@siteminder.com'
-          }
-        ]
-      }),
+        h(S.ContactChoices, {
+          className: 'sm-contact-tint',
+          items: [
+            {
+              tone: 'sales',
+              icon: H.UI('mail'),
+              title: 'Investor relations',
+              text: 'investor.relations@siteminder.com',
+              action: btn('ir', 'primary', 'Email Investor relations', { href: 'mailto:investor.relations@siteminder.com' })
+            },
+            {
+              tone: 'support',
+              bg: C.supportBg,
+              bgMobile: C.supportBgMobile,
+              icon: H.KI('Megaphone'),
+              title: 'Media enquiries',
+              text: 'media@siteminder.com',
+              action: btn('md', 'white', 'Email Media enquiries', { href: 'mailto:media@siteminder.com' })
+            }
+          ]
+        }),
 
-      h(S.Faq, {
-        title: 'FAQs',
-        items: [
-          {
-            q: 'How can I buy shares in SiteMinder Limited?',
-            a: 'Our shares are publicly traded on the Australian Securities Exchange (ASX).'
-          },
-          {
-            q: 'What is the ticker code for SiteMinder Limited?',
-            a: 'Our ticker code on the ASX is “SDR”.'
-          },
-          {
-            q: 'Where can I find out about my holdings, update my details, or view my transactions related to SiteMinder Limited shares?',
-            a: h('span', null,
-              'Please contact our share registry company, Automic Group, using the details on our ',
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/investor-relations/shareholder-information/' }, 'Shareholder Information'),
-              ' page.'
-            )
-          },
-          {
-            q: 'Where is SiteMinder Limited headquartered?',
-            a: 'We’re a global company headquartered in Sydney, Australia.'
-          },
-          {
-            q: 'When did SiteMinder Limited list on the ASX?',
-            a: 'We began trading on the ASX on Monday, 8 November 2021.'
-          },
-          {
-            q: 'When does SiteMinder Limited’s fiscal year end?',
-            a: 'We operate on the Australian financial year, beginning 1 July and ending 30 June.'
-          },
-          {
-            q: 'Where can I get the latest company news on SiteMinder Limited?',
-            a: h('span', null,
-              'All our ASX announcements can be found ',
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/investor-relations/asx-announcements/' }, 'here'),
-              '. For all other announcements on our product developments, people appointments, trend analyses and thought leadership reports, please visit our ',
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/news/' }, 'Media Centre'),
-              '.'
-            )
-          }
-        ]
-      }),
+        h(S.Faq, {
+          title: 'FAQs',
+          items: [
+            {
+              q: 'How can I buy shares in SiteMinder Limited?',
+              a: 'Our shares are publicly traded on the Australian Securities Exchange (ASX).'
+            },
+            {
+              q: 'What is the ticker code for SiteMinder Limited?',
+              a: 'Our ticker code on the ASX is “SDR”.'
+            },
+            {
+              q: 'Where can I find out about my holdings, update my details, or view my transactions related to SiteMinder Limited shares?',
+              a: h('span', null,
+                'Please contact our share registry company, Automic Group, using the details on our ',
+                h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/investor-relations/shareholder-information/' }, 'Shareholder Information'),
+                ' page.'
+              )
+            },
+            {
+              q: 'Where is SiteMinder Limited headquartered?',
+              a: 'We’re a global company headquartered in Sydney, Australia.'
+            },
+            {
+              q: 'When did SiteMinder Limited list on the ASX?',
+              a: 'We began trading on the ASX on Monday, 8 November 2021.'
+            },
+            {
+              q: 'When does SiteMinder Limited’s fiscal year end?',
+              a: 'We operate on the Australian financial year, beginning 1 July and ending 30 June.'
+            },
+            {
+              q: 'Where can I get the latest company news on SiteMinder Limited?',
+              a: h('span', null,
+                'All our ASX announcements can be found ',
+                h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/investor-relations/asx-announcements/' }, 'here'),
+                '. For all other announcements on our product developments, people appointments, trend analyses and thought leadership reports, please visit our ',
+                h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/news/' }, 'Media Centre'),
+                '.'
+              )
+            }
+          ]
+        }),
 
-      h(S.CtaBand, { title: 'Get in Touch', text: null })
+        h(S.CtaBand, { title: 'Get in Touch', text: null })
+      )
     );
   }
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 3-step boutique distribution check | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+.sub-wrap { --headline-fill-home: var(--site-h1-fill); }
+.sub-sec { background: var(--bg-primary); }
+.sub-grid { display: grid; grid-template-columns: 1fr 480px; gap: 56px; align-items: start; }
+.sub-copy { display: flex; flex-direction: column; gap: 20px; }
+.sub-copy p { margin: 0; font-size: 17px; line-height: 27px; color: var(--text-tertiary); }
+.sub-frame { border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; background: var(--bg-secondary); }
+.sub-frame img { width: 100%; height: auto; display: block; }
+@media (max-width: 980px) { .sub-grid { grid-template-columns: 1fr; gap: 36px; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  var COUNTRIES = ['Australia', 'Canada', 'France', 'Germany', 'Indonesia', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Thailand', 'United Kingdom', 'United States', 'Other'];
+  var JOB_TITLES = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];
+
+  function PageContent() {
+    return h('div', { className: 'sub-wrap' },
+      h(S.Page, { brand: 'product' },
+
+        h(S.PageHero, {
+          layout: 'centered',
+          eyebrow: 'Posted in eBooks · Last updated 1/07/2026',
+          title: 'The 3-step boutique distribution check [Free download]',
+          text: 'Download this quick 3-step check to spot where your property may be losing visibility, revenue or time.'
+        }),
+
+        h('section', { className: 'sub-sec sm-pad-80', 'aria-label': 'Download details and form' },
+          h('div', { className: 'sm-container' },
+            h('div', { style: { marginBottom: '28px' } },
+              h(S.Breadcrumbs, {
+                items: [
+                  { label: 'Downloads', href: './downloads.html' },
+                  { label: 'eBooks', href: './downloads.html' },
+                  { label: 'The 3-step boutique distribution check' }
+                ]
+              })
+            ),
+            h('div', { className: 'sub-grid' },
+              h('div', { className: 'sub-copy' },
+                h('div', { className: 'sub-frame' },
+                  h('img', { src: './media/downloads/02.png', alt: 'The 3-step boutique distribution check [Free download]' })
+                ),
+                h('p', null, 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.'),
+                h('p', null, 'It covers:'),
+                h(S.CheckList, {
+                  color: 'Brand',
+                  items: [
+                    'Your channel mix and discoverability',
+                    'Your pricing and revenue readiness',
+                    'Your tech stack and operational efficiency'
+                  ]
+                }),
+                h('p', null, 'By discovering gaps and solving them, you can turn small wins into big success for your boutique accommodation business.'),
+                h('p', null, 'Simply fill in the form to get your copy.')
+              ),
+
+              h(S.FormCard, {
+                title: 'Fill in the form to get your free checklist',
+                fields: [
+                  { name: 'FirstName', label: 'First Name', type: 'text', required: true, autoComplete: 'given-name' },
+                  { name: 'LastName', label: 'Last Name', type: 'text', required: true, autoComplete: 'family-name' },
+                  { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
+                  { name: 'Phone', label: 'Phone Number', type: 'tel', required: true, autoComplete: 'tel' },
+                  { name: 'Company', label: 'Company name', type: 'text', required: true, autoComplete: 'organization' },
+                  { name: 'Number_of_rooms__c_account', label: 'Number of rooms', type: 'text', required: true },
+                  { name: 'Country', label: 'Select your Country', type: 'select', required: true, options: COUNTRIES },
+                  { name: 'Title', label: 'Job Title', type: 'select', options: JOB_TITLES }
+                ],
+                consent: 'By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our privacy policy. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.',
+                submitLabel: 'Submit',
+                doneText: 'Thank you. Your copy of The 3-step boutique distribution check is ready.'
+              })
+            )
+          )
+        ),
+
+        h(S.CtaBand, { title: 'Turn small wins into big success for your boutique accommodation business.', text: null })
+      )
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minor Hotels' Qatar properties find success with SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+.cs-wrap { --headline-fill-home: var(--site-h1-fill); }
+.cs-sec { background: var(--bg-primary); }
+.cs-prose { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.cs-prose h2 { margin: 20px 0 0; font-family: var(--font-display); font-size: 32px; line-height: 40px; letter-spacing: -0.02em; color: var(--text-primary); }
+.cs-prose p { margin: 0; font-size: 17px; line-height: 27px; color: var(--text-tertiary); }
+.cs-quote { margin: 8px 0; padding: 24px 28px; border-left: 4px solid var(--bg-brand-solid); background: var(--bg-brand-secondary); border-radius: 0 var(--radius-xl) var(--radius-xl) 0; font-size: 18px; line-height: 28px; color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  function PageContent() {
+    return h('div', { className: 'cs-wrap' },
+      h(S.Page, { brand: 'product' },
+
+        h(S.PageHero, {
+          layout: 'centered',
+          eyebrow: 'Posted in Case Studies · Last updated 4/12/2026',
+          title: 'Minor Hotels’ Qatar properties streamline distribution with SiteMinder’s platform'
+        }),
+
+        h(S.Stats, {
+          items: [
+            { value: '5', label: 'Minor Hotels properties in Qatar' },
+            { value: '100', label: 'serviced apartments at Al Najada' },
+            { value: '1', label: 'SiteMinder platform login' }
+          ]
+        }),
+
+        h(S.QuoteSplit, {
+          photo: M('pool-villa@1x.webp'),
+          photoAlt: 'Al Najada Doha Hotel Apartments by Oaks',
+          quote: '“SiteMinder has been a great partner for managing our hotel distribution. It provides a reliable and user-friendly way to manage rates, availability, and multiple distribution channels from one platform. It saves us a lot of time in our daily work.”',
+          name: 'Mohammad Ashraf',
+          role: 'Assistant eCommerce Manager at Al Najada Doha Hotel Apartments by Oaks'
+        }),
+
+        h('section', { className: 'cs-sec sm-pad-80', 'aria-label': 'Customer story' },
+          h('div', { className: 'sm-container' },
+            h('div', { className: 'cs-prose' },
+              h(S.Breadcrumbs, {
+                items: [
+                  { label: 'Case Studies', href: './case-studies.html' },
+                  { label: 'Minor Hotels’ Qatar properties' }
+                ]
+              }),
+              h('p', null, 'Al Najada Doha Hotel Apartments by Oaks offers 100 one- and two-bedroom serviced apartments in central Doha, Qatar, a five-minute walk from Souq Waqif and a 15-minute drive from Hamad International Airport. The apartments have a fully equipped kitchen and a separate living area, and guests can use the outdoor pool, fitness room and all-day dining restaurant, as well as the spa at the nearby sister property, Souq Waqif Boutique Hotels by Tivoli.'),
+              h('p', null, 'Part of Minor Hotels, the property describes itself as ideal for business travellers, families, couples and solo travellers. It is one of five Minor Hotels properties in Qatar, alongside Banana Island Resort Doha by Anantara, Souq Waqif Boutique Hotels by Tivoli, Al Najada Doha Hotel by Tivoli and Souq Al Wakra Hotel Qatar by Tivoli.'),
+              h('p', null, 'We spoke with Mohammad Ashraf, the Assistant eCommerce Manager at Al Najada Doha Hotel Apartments by Oaks, about SiteMinder’s role in optimising the brand’s strategy.'),
+
+              h('h2', null, 'Operations across multiple properties automated and simplified in one place'),
+              h('p', null, 'The team uses SiteMinder to manage rates, availability and distribution across all its channels, making everyday more efficient.'),
+              h('blockquote', { className: 'cs-quote' }, '“The system is easy to use, and once you get familiar with it, managing the different channels becomes much more straightforward.”'),
+              h('p', null, 'The team manages all five of its Minor Hotels’ properties in Qatar through SiteMinder’s platform, allowing for greater control and flexibility when setting distribution and revenue strategies.'),
+              h('blockquote', { className: 'cs-quote' }, '“It is easy to switch between the different properties, which makes it much simpler when we need to check rates, availability, or make changes across our hotels. Having everything accessible from one platform is definitely a big advantage for our team.”'),
+
+              h('h2', null, 'Quick, simple support when it’s needed'),
+              h('p', null, 'Mohammad rates SiteMinder’s support team highly, while also relying on the AI chatbot for quick responses.'),
+              h('blockquote', { className: 'cs-quote' }, '“Whenever I have a question or face an issue, they are very helpful and respond quickly. The AI chatbot has also been supporting me very fast whenever I need a quick answer or assistance. Having this kind of support available is very useful, especially when dealing with something that needs to be resolved quickly.”'),
+
+              h('h2', null, 'A platform that keeps improving'),
+              h('p', null, 'Mohammad makes note of the fact that SiteMinder’s team continues to improve the platform and introduce new features over time.'),
+              h('blockquote', { className: 'cs-quote' }, '“From our side, having a system that keeps developing and listening to the needs of hotels is important. It gives us confidence that the platform will continue to become more useful and practical for our daily work.”'),
+              h('p', null, 'Mohammad would definitely recommend SiteMinder to hotels looking for a reliable distribution solution.'),
+              h('blockquote', { className: 'cs-quote' }, '“The platform, the ease of switching between our five properties, and the helpful support team make our daily work much easier. We are happy with the service and the partnership.”'),
+              h('p', null, 'Thank you, Mohammad, for your generous feedback and we look forward to continuing to support the team in improving results for the business.')
+            )
+          )
+        ),
+
+        h(S.FeatureRow, {
+          align: 'start',
+          title: 'Run every property from one platform, like Minor Hotels in Qatar',
+          text: 'Five hotels across Qatar, one SiteMinder login. Minor Hotels’ team switches between Al Najada, Banana Island Resort, Souq Waqif and Souq Al Wakra to check rates and make changes, without juggling separate systems. Your portfolio can work the same way.',
+          items: [
+            { icon: H.UI('building'), title: 'Switch between properties with ease', text: 'Check rates, availability and restrictions across every hotel in your group from a single platform.' },
+            { icon: H.KI('globe'), title: 'Manage every channel in one place', text: 'Use SiteMinder’s channel manager to update your distribution channels together, and save time in the daily routine.' },
+            { icon: H.UI('comms'), title: 'Get quick help when you need it', text: 'Reach a responsive support team and AI chatbot whenever a question or issue comes up.' }
+          ],
+          media: H.MA('AS16')
+        }),
+
+        h(S.CtaBand, { title: 'Run every property from one platform, like Minor Hotels in Qatar', text: null })
+      )
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

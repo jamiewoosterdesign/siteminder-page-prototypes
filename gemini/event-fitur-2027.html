@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitur, Madrid | Meet with SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+.fitur-wrap { --headline-fill-home: var(--site-h1-fill); }
+.fitur-banner { background: var(--bg-primary); }
+.fitur-frame { border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; background: var(--bg-secondary); }
+.fitur-frame img { width: 100%; height: auto; display: block; }
+.fitur-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS;
+
+  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+
+  var COUNTRIES = ['Australia', 'Canada', 'France', 'Germany', 'Indonesia', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Thailand', 'United Kingdom', 'United States', 'Other'];
+
+  function PageContent() {
+    return h('div', { className: 'fitur-wrap' },
+      h(S.Page, { brand: 'corporate' },
+
+        h(S.PageHero, {
+          layout: 'split',
+          eyebrow: 'January 20 - January 22 · IFEMA Madrid · Hall 12, Stand# 12D16',
+          title: 'Fitur',
+          text: [
+            'SiteMinder will be exhibiting at FITUR Madrid, one of the biggest events on the global travel calendar. Visit our team at Hall 12, Stand# 12D16 to hear how our leading hotel distribution and revenue platform can help you fill more rooms at better rates.',
+            'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you. Complete the form to book your appointment.'
+          ],
+          trust: h('div', null,
+            h(S.CheckList, {
+              color: 'Brand',
+              items: [
+                'How SiteMinder can help your hotel attract more demand and drive more bookings.',
+                'Our latest products and innovations, built to streamline your workflows and improve performance.',
+                'Local trends and insights tailored to your market.'
+              ]
+            }),
+            h('div', { className: 'fitur-meta' },
+              h('a', { className: 'sm-text-link', href: 'https://www.ifema.es/en/fitur', target: '_blank', rel: 'noopener noreferrer' }, 'www.ifema.es/en/fitur')
+            )
+          ),
+          media: h(S.FormCard, {
+            title: 'Book an appointment',
+            fields: [
+              { name: 'FirstName', label: 'First Name', type: 'text', required: true, autoComplete: 'given-name' },
+              { name: 'LastName', label: 'Last Name', type: 'text', required: true, autoComplete: 'family-name' },
+              { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
+              { name: 'Phone', label: 'Phone Number', type: 'tel', required: true, autoComplete: 'tel' },
+              { name: 'Company', label: 'Company name', type: 'text', required: true, autoComplete: 'organization' },
+              { name: 'Country', label: 'Select your Country', type: 'select', required: true, options: COUNTRIES }
+            ],
+            consent: 'By clicking you agree to allow SiteMinder and its partners to periodically send you newsletters, webinar invites, industry thought leadership and offers, and otherwise use your data in accordance with our privacy policy. You can withdraw your consent at any time by clicking unsubscribe on all SiteMinder or partner emails.',
+            submitLabel: 'Submit',
+            doneText: 'Thank you. Your FITUR Madrid appointment request has been received.'
+          })
+        }),
+
+        h('section', { className: 'fitur-banner sm-pad-80', 'aria-label': 'Event banner' },
+          h('div', { className: 'sm-container' },
+            h('div', { style: { marginBottom: '20px' } },
+              h(S.Breadcrumbs, {
+                items: [
+                  { label: 'Events', href: './events.html' },
+                  { label: 'Fitur' }
+                ]
+              })
+            ),
+            h('div', { className: 'fitur-frame' },
+              h('img', { src: './media/events/01.png', alt: 'Fitur' })
+            )
+          )
+        ),
+
+        h(S.ContactLinks, {
+          title: 'More from SiteMinder',
+          items: [
+            { label: 'Explore our resources', text: 'Hotel commerce guides, trends and advice.', href: './blog.html' },
+            { label: 'See all events', text: 'Browse all upcoming hospitality trade shows and events.', href: './events.html' }
+          ]
+        }),
+
+        h(S.CtaBand, { title: 'Meet our team at FITUR Madrid.', text: null })
+      )
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

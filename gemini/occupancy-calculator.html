@@ -11,6 +11,7 @@
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
 /* Custom section: live occupancy calculator (not in kit — built from kit tokens and InputField) */
+.occ-wrap { --headline-fill-home: var(--site-h1-fill); }
 .occ-sec { background: var(--bg-primary); }
 .occ-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4xl); align-items: stretch; }
 .occ-card { background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; gap: var(--spacing-2xl); }
@@ -80,7 +81,8 @@
   }
 
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
+    return h('div', { className: 'occ-wrap' },
+      h(S.Page, { brand: 'product' },
 
       h(S.PageHero, {
         layout: 'centered',
@@ -170,7 +172,7 @@
         title: 'Increase your occupancy rate and generate more revenue with SiteMinder',
         text: null
       })
-    );
+    ));
   }
 
   ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
