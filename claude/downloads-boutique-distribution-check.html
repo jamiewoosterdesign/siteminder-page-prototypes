@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 3-step boutique distribution check | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Hero eyebrow meta: "Posted in eBooks" + "Last updated" date as two items in the kit Eyebrow. */
+.bdc-meta { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); }
+.bdc-meta a { color: inherit; }
+
+/* Custom section: gated download body. Article copy on the left, the kit FormCard on the right (sticky on desktop).
+   No kit component pairs long-form body copy + list with a lead form: FeatureRow needs its own heading and a media
+   slot sized for photos, and a PageHero FormCard with 8 fields runs below the first screen. Built from kit tokens,
+   sm-container, CheckList and FormCard. */
+.bdc-body { padding-block: var(--spacing-7xl) var(--spacing-9xl); font-family: var(--font-body); }
+.bdc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--spacing-8xl); align-items: start; }
+.bdc-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); max-width: 640px; }
+.bdc-copy p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.bdc-copy p strong { color: var(--text-primary); font-weight: 600; }
+.bdc-share { display: flex; flex-direction: column; gap: var(--spacing-lg); margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
+.bdc-share h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
+.bdc-share ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); margin: 0; padding: 0; list-style: none; }
+.bdc-share-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--bg-brand-solid); }
+.bdc-share-icon img { display: block; width: 16px; height: 16px; }
+.bdc-share-icon:hover { background: var(--bg-brand-solid_hover); }
+.bdc-share-icon:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.bdc-form { position: sticky; top: 96px; }
+@media (max-width: 1100px) { .bdc-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+@media (max-width: 900px) {
+  .bdc-grid { grid-template-columns: 1fr; }
+  .bdc-form { position: static; }
+}
+@media (max-width: 760px) {
+  .bdc-body { padding-block: var(--spacing-4xl) var(--spacing-7xl); }
+  .bdc-copy p { font-size: 16px; line-height: 24px; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/r/': './blog.html',
+    '/jobs/': './careers-jobs.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
+  };
+  // The kit also passes absolute URLs (e.g. https://authx.siteminder.com/) through the resolver: leave those as they are.
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  var link = function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); };
+
+  var IMG = './media/download-boutique-distribution-check/';
+  var PAGE_URL = 'https://www.siteminder.com/downloads/boutique-distribution-check/';
+  var TITLE = 'The 3-step boutique distribution check [Free download]';
+
+  var COUNTRIES = ["Australia", "Canada", "France", "Germany", "Indonesia", "Ireland", "Italy", "Portugal", "Spain", "Thailand", "United Kingdom", "United States", "Afghanistan", "Aland Islands", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Ascension Island", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bonaire, Saint Eustatius and Saba", "Bosnia and Herzegovina", "Botswana", "Brazil", "British Indian Ocean Territory", "Brunei Darussalam", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Cape Verde", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo", "Congo, Democratic Republic", "Cook Islands", "Costa Rica", "Cote d'Ivoire", "Croatia", "Cuba", "Curacao", "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands (Malvinas)", "Faroe Islands", "Fiji", "Finland", "French Guiana", "French Polynesia", "French Southern Territories", "Gabon", "Gambia", "Georgia", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Holy See (Vatican City State)", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Iran", "Iraq", "Isle of Man", "Israel", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macau", "Macedonia", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestinian Territory", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn", "Poland", "Puerto Rico", "Qatar", "Reunion", "Romania", "Russia", "Rwanda", "Saint Barthelemy", "Saint Helena", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin (French part)", "Saint Pierre and Miquelon", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Sint Maarten (Dutch part)", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and Sandwich Islands", "South Korea", "Sri Lanka", "Sudan", "Suriname", "Svalbard and Jan Mayen", "Swaziland", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Timor-Leste", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tristan da Cunha", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Virgin Islands, British", "Virgin Islands, U.S.", "Wallis and Futuna", "Yemen", "Zambia", "Zimbabwe"];
+  var JOBS = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];
+
+  var SHARE = [
+    { icon: 'share-facebook.svg', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '&quote=' + encodeURIComponent(TITLE) },
+    { icon: 'share-x.svg', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(TITLE) },
+    { icon: 'share-linkedin.svg', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(TITLE) },
+    { icon: null, label: 'Share via Email', href: 'mailto:?subject=' + encodeURIComponent(TITLE) + '&body=' + encodeURIComponent(TITLE + '\n' + PAGE_URL) }
+  ];
+
+  function DownloadBody() {
+    return h('section', { className: 'bdc-body', 'aria-label': 'About this download' },
+      h('div', { className: 'sm-container bdc-grid' },
+        h('div', { className: 'bdc-copy' },
+          h('div', { className: 'bdc-share' },
+            h('h2', null, 'Share this'),
+            h('ul', null,
+              SHARE.map(function (s) {
+                return h('li', { key: s.label },
+                  h('a', { className: 'bdc-share-icon', href: s.href, title: s.label, 'aria-label': s.label, target: '_blank', rel: 'noopener noreferrer' },
+                    s.icon ? h('img', { src: IMG + s.icon, alt: '', width: 16, height: 16 }) : h('span', { style: { color: 'var(--text-white)', display: 'inline-flex' } }, H.UI('mail', 16))));
+              }),
+              h('li', null, h('a', { className: 'sm-text-link', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }, 'Add The 3-step boutique distribution check [Free download] as a preferred source on Google')))),
+          h('p', null, 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.'),
+          h('p', null, 'It covers:'),
+          h(S.CheckList, { size: 'md', items: ['Your channel mix and discoverability', 'Your pricing and revenue readiness', 'Your tech stack and operational efficiency'] }),
+          h('p', null, 'By discovering gaps and solving them, you can turn small wins into big success for your boutique accommodation business.'),
+          h('p', null, h('strong', null, 'Simply fill in the form to get your copy.'))),
+        h('div', { className: 'bdc-form' },
+          h(S.FormCard, {
+            title: 'Fill in the form to get your free checklist',
+            fields: [
+              { name: 'FirstName', label: 'First Name', required: true, autoComplete: 'given-name', icon: H.UI('user', 20) },
+              { name: 'LastName', label: 'Last Name', required: true, autoComplete: 'family-name', icon: H.UI('user', 20) },
+              { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email', icon: H.UI('mail', 20) },
+              { name: 'Phone', label: 'Phone Number', type: 'tel', required: true, autoComplete: 'tel', icon: H.I.phone },
+              { name: 'Company', label: 'Company name', required: true, autoComplete: 'organization', icon: H.UI('building', 20) },
+              { name: 'Number_of_rooms__c_account', label: 'Number of rooms', type: 'number', required: true, icon: H.UI('rooms', 20) },
+              { name: 'Country', label: 'Select your Country', type: 'select', required: true, options: COUNTRIES, icon: H.I.globe },
+              { name: 'Title', label: 'Job Title', type: 'select', options: JOBS, icon: H.UI('user', 20) }
+            ],
+            consent: h(React.Fragment, null, 'By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our ', h('a', { href: 'https://www.siteminder.com/legal/privacy/', target: '_blank', rel: 'noopener noreferrer' }, 'privacy policy'), '. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.'),
+            submitLabel: 'Submit',
+            onSubmit: function (values) { console.info('Form not sent (prototype):', values); }
+          }))));
+  }
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+      h(S.PageHero, {
+        layout: 'split',
+        eyebrow: h('span', { className: 'bdc-meta' },
+          h('span', null, 'Posted in ', h('a', { href: link('/downloads-category/ebooks/') }, 'eBooks')),
+          h('span', null, 'Last updated 1/07/2026')),
+        title: TITLE,
+        text: 'Download this quick 3-step check to spot where your property may be losing visibility, revenue or time.',
+        media: h(S.MediaFrame, { photo: IMG + 'banner.png', size: 'photo', ratio: '1770 / 680', alt: 'SiteMinder and hop: The 3-Step Boutique Distribution Check' })
+      }),
+      h(S.SubNav, { label: 'Download categories', items: [
+        { label: 'All', href: '/downloads/' },
+        { label: 'eBooks', href: '/downloads-category/ebooks/' },
+        { label: 'Infographics', href: '/downloads-category/infographics/' },
+        { label: 'Videos', href: '/downloads-category/videos/' }] }),
+      h(DownloadBody)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

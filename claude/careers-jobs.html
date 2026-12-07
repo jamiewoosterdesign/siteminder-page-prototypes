@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jobs at SiteMinder - view all opportunities</title>
+<meta name="description" content="See all jobs and career opportunities at SiteMinder. We help hotels attract, reach and convert guests using our leading technology suite. Join the team!">
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Custom section: job listings (filter bar + roles grouped by department).
+   No kit component lists linked rows grouped under headings with dropdown filters
+   (Directory is a logo-card grid with search and no item links). Built from kit tokens,
+   sm-container and the kit SelectField. */
+.jobs-board { padding: var(--spacing-5xl) 0 var(--spacing-9xl); font-family: var(--font-body); }
+.jobs-filters { margin-bottom: var(--spacing-5xl); }
+.jobs-filters-title { margin: 0 0 var(--spacing-xl); font: 600 16px/24px var(--font-body); color: var(--text-primary); }
+.jobs-filters-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-xl); }
+.jobs-dept + .jobs-dept { margin-top: var(--spacing-5xl); }
+.jobs-dept-title { margin: 0 0 var(--spacing-xl); font: 400 24px/32px var(--font-display); color: var(--text-primary); }
+.jobs-list { display: grid; gap: var(--spacing-lg); margin: 0; padding: 0; list-style: none; }
+.jobs-row { display: block; padding: var(--spacing-2xl) var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--base-white); color: inherit; text-decoration: none; transition: box-shadow .2s ease, border-color .2s ease; }
+.jobs-row:hover { border-color: var(--border-brand); box-shadow: var(--elevation-2-card); }
+.jobs-row:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.jobs-row-title { margin: 0 0 var(--spacing-xs); font: 400 20px/30px var(--font-body); color: var(--text-primary); }
+.jobs-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+.jobs-meta li + li::before { content: "\2022"; margin-right: var(--spacing-xs); }
+.jobs-empty-title { margin: 0 0 var(--spacing-md); font: 400 24px/32px var(--font-display); color: var(--text-primary); }
+.jobs-empty-text { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-secondary); }
+.jobs-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 761px) { .jobs-filters-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width: 1000px) { .jobs-filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .jobs-board { padding: var(--spacing-4xl) 0 var(--spacing-6xl); }
+  .jobs-filters-grid { grid-template-columns: 1fr; gap: var(--spacing-lg); }
+  .jobs-row { padding: var(--spacing-xl) var(--spacing-2xl); }
+  .jobs-row-title { font-size: 18px; line-height: 28px; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/r/': './blog.html',
+    '/jobs/': './careers-jobs.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
+  };
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  // Job listings as shown on https://www.siteminder.com/jobs/ (read 2026-12-07). Each role links to its
+  // externally hosted listing on Ashby: [title, location, employment type, team, Ashby id].
+  var ASHBY = 'https://jobs.ashbyhq.com/SiteMinder/';
+  var DEPTS = [
+    { d: 'Customer Success', jobs: [
+      ['Customer Success Advisor (German)', 'Barcelona', 'FullTime', 'Customer Retention', '34c8e975-8ba1-48fe-946c-a792aa23836b'],
+      ['Customer Success Advisor (French)', 'Barcelona', 'FullTime', 'Customer Retention', '681c5d41-090e-4a71-811b-9ebd94e1374d']] },
+    { d: 'Finance', jobs: [
+      ['Accounts Payable Team Lead', 'Manila', 'FullTime', 'Transactional Finance', '22c583d1-7c74-46ae-b7db-9bef0e4125ed']] },
+    { d: 'GTM - Sales', jobs: [
+      ['Sales Executive', 'London', 'FullTime', 'Quota Carrying Sales', '363c8484-7ab4-4e1d-a7d4-df38613b45c2'],
+      ['SaaS Sales Executive', 'London', 'FullTime', 'Quota Carrying Sales', 'd1b2bd4f-0454-44e9-a475-b7dde6796750'],
+      ['Sales Executive (French Speaking)', 'London', 'FullTime', 'Quota Carrying Sales', '7c2f29fe-2f0c-452d-95fe-db3027de649e'],
+      ['Business Development Executive', 'London', 'FullTime', 'Quota Carrying Sales', 'e0c9ba32-af83-4be7-9b50-004fd31a8b72'],
+      ['Sales Executive (Arabic Speaking)', 'London', 'FullTime', 'Quota Carrying Sales', '32038559-69be-42af-9717-149655319faf'],
+      ['Senior Sales Executive (Remote)', 'Berlin', 'FullTime', 'Quota Carrying Sales', 'd72c33de-adb1-427f-94d8-8e79cfde4f74'],
+      ['Account Executive - German', 'Barcelona', 'FullTime', 'Transaction Sales', '793e68d3-8bc5-4e7d-ae52-e31e254bf33f'],
+      ['Account Executive', 'Berlin', 'FullTime', 'Quota Carrying Sales', '6db0e022-ed1c-4eaf-b6a2-f838c7f6d05d'],
+      ['Sales Executive (Portuguese Speaking)', 'London', 'FullTime', 'Quota Carrying Sales', '410b1d09-aed8-4b33-9f76-0b614f3d4bdc'],
+      ['Revenue Growth Consultant - German', 'Barcelona', 'FullTime', 'Transaction Sales', '5d353166-6d3d-4ad2-95dc-809867df7d5b'],
+      ['Regional Revenue Operations Manager', 'Dallas', 'FullTime', 'Sales Operations', '87cce83f-8efa-48b4-acf4-6aa3280e96c7'],
+      ['Revenue Growth Consultant DR+', 'Barcelona', 'FullTime', 'Transaction Sales', '4655819d-1efb-4502-86e9-6fb9dc0bb0e9'],
+      ['Regional Revenue Operations Manager', 'Barcelona', 'FullTime', 'Sales Operations', '89d17600-2434-42bc-a929-d647b1a13105'],
+      ['Strategic Growth Manager', 'Barcelona', 'FullTime', 'Enterprise Sales', '59d140f8-22ed-4e29-aa97-707ae8d2756c'],
+      ['Strategic Account Manager (Reseller team)', 'Mexico', 'FullTime', 'Sales Partnerships', '889989d4-1f10-4894-9ebc-c9c7b2727d82']] },
+    { d: 'Global Support', jobs: [
+      ['Customer Solutions Analyst - Spanish', 'Pune', 'FullTime', 'General Services', '7a35fb1f-90e5-4511-9370-0b87225e7c6a'],
+      ['Customer Tech Support - German', 'Barcelona', 'FullTime', 'General Services', '989d6eec-8e2a-42b4-b14b-b5b9b3e5fa44'],
+      ['Technical Support Specialist - German', 'Barcelona', 'FullTime', 'General Services', 'd0dea8fe-93f3-41e5-8a39-6116c10e2a1d']] },
+    { d: 'ICT', jobs: [
+      ['Desktop Support Analyst', 'Mexico', 'FullTime', 'ICT Operations', 'e3315ce0-66c2-4baf-a29d-b97fa6f32539']] },
+    { d: 'Product', jobs: [
+      ['Senior Product Manager (Growth)', 'Manila', 'FullTime', 'Product', '2886a4ee-eea6-41d2-80a4-c6dfea1667a8'],
+      ['Senior Product Manager (AI)', 'Sydney', 'FullTime', 'Product', '0d233b80-0970-49a5-adf0-dd43c9d5ab19'],
+      ['Product Manager', 'Pune', 'FullTime', 'Product', '7715ab5e-7e5c-4daa-93e4-f2cc1c9b1f17']] },
+    { d: 'Tech', jobs: [
+      ['Senior Zuora Developer', 'Pune', 'FullTime', 'Tech', '0bd7b330-3d82-4cd0-b81e-37865732462c'],
+      ['Data Scientist', 'Pune', 'FullTime', 'Tech', '13fe3bcb-0852-4036-ab9a-dfee21b3bf1f'],
+      ['Senior Software Engineer', 'Pune', 'FullTime', 'Tech', 'd6180d64-c6a5-48b4-8956-87939b5c33a5'],
+      ['Senior Software Engineer', 'Manila', 'FullTime', 'Tech', 'ce6638cb-16ae-4f72-8cbf-4fe1d53485aa'],
+      ['Principal Engineer', 'Manila', 'FullTime', 'Tech', 'e1d5d6e5-9e19-4c4f-959d-bf67904b1fc8'],
+      ['Senior Software Engineer (.Net)', 'Manila', 'FullTime', 'Tech', '329eee0a-98e1-424f-8139-19f30ee8a8a7'],
+      ['Senior Software Engineer (Salesforce)', 'Pune', 'FullTime', 'Tech', '932e9b4b-4bb0-4413-a168-803e8df2c189'],
+      ['Principal Data Scientist', 'Pune', 'FullTime', 'Tech', '2a8ca6f7-59b7-492c-a1b2-94c69956950a']] }
+  ];
+
+  // Filter dropdowns, labels and options in the live order.
+  var FILTERS = [
+    { key: 'location', all: 'All locations', options: ['London', 'Pune', 'Berlin', 'Barcelona', 'Manila', 'Sydney', 'Dallas', 'Mexico'] },
+    { key: 'department', all: 'All departments', options: ['GTM - Sales', 'Global Support', 'Product', 'Tech', 'Finance', 'Customer Success', 'ICT'] },
+    { key: 'team', all: 'All teams', options: ['Quota Carrying Sales', 'General Services', 'Transaction Sales', 'Product', 'Tech', 'Sales Operations', 'Transactional Finance', 'Enterprise Sales', 'Customer Retention', 'ICT Operations', 'Sales Partnerships'] },
+    { key: 'type', all: 'Employment type', options: ['FullTime'] }
+  ];
+
+  function JobsBoard() {
+    var st = React.useState({ location: 'all', department: 'all', team: 'all', type: 'all' });
+    var f = st[0], setF = st[1];
+    var groups = DEPTS.filter(function (g) { return f.department === 'all' || g.d === f.department; }).map(function (g) {
+      return { d: g.d, jobs: g.jobs.filter(function (j) {
+        return (f.location === 'all' || j[1] === f.location) && (f.type === 'all' || j[2] === f.type) && (f.team === 'all' || j[3] === f.team);
+      }) };
+    }).filter(function (g) { return g.jobs.length; });
+
+    return h('section', { className: 'jobs-board', 'aria-label': 'Jobs' },
+      h('div', { className: 'sm-container' },
+        h('div', { className: 'jobs-filters', role: 'group', 'aria-labelledby': 'jobs-filters-title' },
+          h('h2', { className: 'jobs-filters-title', id: 'jobs-filters-title' }, 'Filters'),
+          h('div', { className: 'jobs-filters-grid' }, FILTERS.map(function (flt) {
+            return h(S.SelectField, {
+              key: flt.key, id: 'jobs-filter-' + flt.key, name: flt.key,
+              label: h('span', { className: 'jobs-vh' }, flt.all),
+              value: f[flt.key],
+              options: [{ value: 'all', label: flt.all }].concat(flt.options),
+              onChange: function (e) { var v = e.target.value; setF(function (o) { var n = Object.assign({}, o); n[flt.key] = v; return n; }); }
+            });
+          }))),
+        h('div', { 'aria-live': 'polite' },
+          groups.length ? groups.map(function (g) {
+            return h('div', { className: 'jobs-dept', key: g.d },
+              h('h2', { className: 'jobs-dept-title' }, g.d),
+              h('ul', { className: 'jobs-list' }, g.jobs.map(function (j) {
+                return h('li', { key: j[4] },
+                  h('a', { className: 'jobs-row', href: ASHBY + j[4], target: '_blank', rel: 'noopener' },
+                    h('p', { className: 'jobs-row-title' }, j[0]),
+                    h('ul', { className: 'jobs-meta' }, h('li', null, j[1]), h('li', null, j[2]), h('li', null, j[3]))));
+              })));
+          }) : h('div', { className: 'jobs-empty' },
+            h('h2', { className: 'jobs-empty-title' }, 'No results...'),
+            h('p', { className: 'jobs-empty-text' }, 'We couldn’t find any positions. Try broadening your search.')))));
+  }
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+      h(S.PageHero, { layout: 'centered', title: 'Careers at SiteMinder', text: 'Join us as we continue to grow as the world’s leading revenue platform for hotels.' }),
+      h(JobsBoard)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

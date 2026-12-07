@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitur, Madrid | Meet with SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Custom section: event details beside the appointment form (no kit component pairs long-form copy with a FormCard). Built from kit tokens. */
+.evt-detail-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--spacing-7xl, 72px); align-items: start; }
+.evt-copy { color: var(--text-tertiary); font-family: var(--font-body); font-size: 18px; line-height: 28px; }
+.evt-copy p { margin: 0 0 var(--spacing-3xl); }
+.evt-copy strong { color: var(--text-primary); font-weight: 600; }
+.evt-facts { margin: 0 0 var(--spacing-4xl); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: var(--text-primary); }
+.evt-facts a { color: var(--text-brand-secondary); }
+.evt-list { margin: 0 0 var(--spacing-3xl); }
+.evt-share { margin-top: var(--spacing-4xl); padding-top: var(--spacing-4xl); border-top: 1px solid var(--border-secondary); }
+.evt-share h4 { margin: 0 0 var(--spacing-lg); font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
+.evt-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xl); }
+.evt-share-row a.evt-net { font-size: 16px; line-height: 24px; color: var(--text-brand-secondary); }
+.evt-badge { display: block; width: 150px; height: auto; }
+.evt-links { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin-top: var(--spacing-4xl); }
+.evt-form { position: sticky; top: 96px; }
+@media (max-width: 1000px) {
+  .evt-detail-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+  .evt-form { position: static; }
+}
+@media (max-width: 760px) {
+  .evt-copy { font-size: 16px; line-height: 24px; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/r/': './blog.html',
+    '/jobs/': './careers-jobs.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
+  };
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  var COUNTRIES = ["Australia","Canada","France","Germany","Indonesia","Ireland","Italy","Portugal","Spain","Thailand","United Kingdom","United States","Afghanistan","Aland Islands","Albania","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda","Argentina","Armenia","Aruba","Ascension Island","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bonaire, Saint Eustatius and Saba","Bosnia and Herzegovina","Botswana","Brazil","British Indian Ocean Territory","Brunei Darussalam","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Cape Verde","Cayman Islands","Central African Republic","Chad","Chile","China","Christmas Island","Cocos (Keeling) Islands","Colombia","Comoros","Congo","Congo, Democratic Republic","Cook Islands","Costa Rica","Cote d'Ivoire","Croatia","Cuba","Curacao","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Ethiopia","Falkland Islands (Malvinas)","Faroe Islands","Fiji","Finland","French Guiana","French Polynesia","French Southern Territories","Gabon","Gambia","Georgia","Ghana","Gibraltar","Greece","Greenland","Grenada","Guadeloupe","Guam","Guatemala","Guernsey","Guinea","Guinea-Bissau","Guyana","Haiti","Holy See (Vatican City State)","Honduras","Hong Kong","Hungary","Iceland","India","Iran","Iraq","Isle of Man","Israel","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Macedonia","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Martinique","Mauritania","Mauritius","Mayotte","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","Niue","Norfolk Island","North Korea","Northern Mariana Islands","Norway","Oman","Pakistan","Palau","Palestinian Territory","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Pitcairn","Poland","Puerto Rico","Qatar","Reunion","Romania","Russia","Rwanda","Saint Barthelemy","Saint Helena","Saint Kitts and Nevis","Saint Lucia","Saint Martin (French part)","Saint Pierre and Miquelon","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Sint Maarten (Dutch part)","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Georgia and Sandwich Islands","South Korea","Sri Lanka","Sudan","Suriname","Svalbard and Jan Mayen","Swaziland","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Timor-Leste","Togo","Tokelau","Tonga","Trinidad and Tobago","Tristan da Cunha","Tunisia","Turkey","Turkmenistan","Turks and Caicos Islands","Tuvalu","Uganda","Ukraine","United Arab Emirates","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam","Virgin Islands, British","Virgin Islands, U.S.","Wallis and Futuna","Yemen","Zambia","Zimbabwe"];
+
+  var PAGE = 'https://www.siteminder.com/events/fitur-2027/';
+  var SHARE = [
+    { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE + '&quote=Fitur' },
+    { label: 'Twitter', href: 'https://twitter.com/intent/tweet?url=' + PAGE + '&text=Fitur' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE + '&title=Fitur' },
+    { label: 'Email', href: 'mailto:?subject=Fitur&body=Fitur%0A' + PAGE }
+  ];
+
+  function EventDetails() {
+    return h('section', { className: 'evt-detail sm-pad-80' },
+      h('div', { className: 'sm-container evt-detail-grid' },
+        h('div', { className: 'evt-copy' },
+          h('p', { className: 'evt-facts' }, 'FITUR', h('br'), 'January 20 - January 22', h('br'), 'IFEMA Madrid', h('br'),
+            h('a', { href: 'https://www.ifema.es/en/fitur', target: '_blank', rel: 'noopener' }, 'www.ifema.es/en/fitur')),
+          h('p', null, 'SiteMinder will be exhibiting at ', h('strong', null, 'FITUR Madrid'), ', one of the biggest events on the global travel calendar. Visit our team at ', h('strong', null, 'Hall 12, Stand# 12D16'), ' to hear how our leading hotel distribution and revenue platform can help you fill more rooms at better rates.'),
+          h('p', null, 'Book a meeting with our team to discuss:'),
+          h('div', { className: 'evt-list' }, h(S.CheckList, { size: 'sm', items: [
+            'How SiteMinder can help your hotel attract more demand and drive more bookings.',
+            'Our latest products and innovations, built to streamline your workflows and improve performance.',
+            'Local trends and insights tailored to your market.'
+          ] })),
+          h('p', null, 'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you.'),
+          h('p', null, 'Complete the form to book your appointment.'),
+          h('div', { className: 'evt-share' },
+            h('h4', null, 'Share this'),
+            h('div', { className: 'evt-share-row' },
+              SHARE.map(function (s) { return h('a', { key: s.label, className: 'evt-net', href: s.href, target: '_blank', rel: 'noopener' }, s.label); }),
+              h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
+                h('img', { className: 'evt-badge', src: './media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add Fitur as a preferred source on Google' })))),
+          h('div', { className: 'evt-links' },
+            h(S.Button, { hierarchy: 'primary', size: 'cta', href: './blog.html' }, 'Explore our resources'),
+            h(S.Button, { hierarchy: 'secondary', size: 'cta', href: './events.html' }, 'See all events'))),
+        h('div', { className: 'evt-form' },
+          h(S.FormCard, {
+            title: 'Book an appointment',
+            fields: [
+              { name: 'FirstName', label: 'First Name', autoComplete: 'given-name' },
+              { name: 'LastName', label: 'Last Name', autoComplete: 'family-name' },
+              { name: 'Email', label: 'Email', type: 'email', autoComplete: 'email' },
+              { name: 'Phone', label: 'Phone Number', type: 'tel', autoComplete: 'tel' },
+              { name: 'Company', label: 'Company name', autoComplete: 'organization' },
+              { name: 'Country', label: 'Select your Country', type: 'select', options: COUNTRIES }
+            ],
+            consent: 'By clicking you agree to allow SiteMinder and its partners to periodically send you newsletters, webinar invites, industry thought leadership and offers, and otherwise use your data in accordance with our privacy policy. You can withdraw your consent at any time by clicking unsubscribe on all SiteMinder or partner emails.',
+            submitLabel: 'Submit',
+            onSubmit: function (values) { console.log('Form values (not sent):', values); }
+          }))));
+  }
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+      h(S.PageHero, { layout: 'split', title: 'Fitur', text: 'January 20 - January 22',
+        media: h(S.MediaFrame, { photo: './media/event-fitur-2027/fitur-banner.png', size: 'photo', ratio: '1340 / 698', alt: 'Fitur' }) }),
+      h(EventDetails)
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

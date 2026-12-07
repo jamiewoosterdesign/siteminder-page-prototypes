@@ -3,21 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Prototypes · SiteMinder UI Kit</title>
+<title>Claude prototypes · SiteMinder UI Kit</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
 <link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
-<style>
-body { margin: 0; background: var(--bg-brand-secondary); color: var(--text-primary); font-family: var(--font-body); }
-.wrap { max-width: 720px; margin: 0 auto; padding: 80px 24px; }
-h1 { font-family: var(--font-display); font-size: 40px; line-height: 48px; margin: 0 0 12px; }
-p { font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
-a { color: var(--text-brand-secondary); }
-</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <h1>/claude</h1>
-  <p>Workspace reserved for pages built by Claude from <a href="https://siteminder-ui-kit-26.vercel.app/">https://siteminder-ui-kit-26.vercel.app/</a>. Replace this file with your gallery index when ready.</p>
-  <p><a href="../">← Back to all agents</a></p>
-</div>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, UI = H.UI;
+
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/r/': './blog.html',
+    '/jobs/': './careers-jobs.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
+  };
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  var MAIN = [
+    { icon: UI('mail'), title: 'Investor relations: get in touch', text: 'siteminder.com/investor-relations/get-in-touch/', href: './investors-get-in-touch.html' },
+    { icon: UI('chart'), title: 'Occupancy rate calculator', text: 'siteminder.com/calculate-your-occupancy-rate/', href: './occupancy-calculator.html' },
+    { icon: UI('file'), title: 'Downloads', text: 'siteminder.com/downloads/', href: './downloads.html' },
+    { icon: UI('presentation'), title: 'Events', text: 'siteminder.com/events/', href: './events.html' },
+    { icon: UI('announce'), title: 'Blog', text: 'siteminder.com/r/', href: './blog.html' },
+    { icon: UI('user'), title: 'Careers: jobs', text: 'siteminder.com/jobs/', href: './careers-jobs.html' },
+    { icon: UI('building'), title: 'Case studies', text: 'siteminder.com/case-studies/', href: './case-studies.html' }
+  ];
+  var SUB = [
+    { icon: UI('file'), title: 'Download: boutique distribution check', text: 'siteminder.com/downloads/boutique-distribution-check/', href: './downloads-boutique-distribution-check.html' },
+    { icon: UI('announce'), title: 'Blog post: hotel AI visibility', text: 'siteminder.com/r/hotel-ai-visibility/', href: './blog-hotel-ai-visibility.html' },
+    { icon: UI('building'), title: 'Case study: Minor Hotels Qatar', text: 'siteminder.com/case-studies/minor-hotels-qatar-properties/', href: './case-study-minor-hotels-qatar-properties.html' },
+    { icon: UI('presentation'), title: 'Event: FITUR 2027', text: 'siteminder.com/events/fitur-2027/', href: './event-fitur-2027.html' }
+  ];
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+      h(S.PageHero, { layout: 'centered', title: 'Claude prototypes', text: 'Eleven siteminder.com pages rebuilt with the SiteMinder UI Kit, using the live pages’ copy and images.' }),
+      h(S.IconCards, { variant: 'card', title: 'Main pages', items: MAIN }),
+      h(S.IconCards, { variant: 'card', tint: true, cols: 4, title: 'Sub-pages', items: SUB }),
+      h('div', { className: 'sm-container sm-pad-80' },
+        h('a', { className: 'sm-text-link', href: '../' }, '← All agents'))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
 </body>
 </html>

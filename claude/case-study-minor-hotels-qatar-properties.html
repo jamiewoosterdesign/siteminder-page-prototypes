@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minor Hotels' Qatar properties find success with SiteMinder</title>
+<meta name="description" content="Learn how Minor Hotels' five Qatar properties, including Al Najada Doha Hotel Apartments by Oaks, manage rates and channels from one platform using SiteMinder's platform.">
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+/* Hero meta line link (content passed into PageHero text, not a kit restyle). */
+.csd-meta-link { color: var(--text-link); text-decoration: none; }
+.csd-meta-link:hover { color: var(--text-link_hover); text-decoration: underline; }
+/* Custom section: case study article body + sidebar (the kit has no long-form article / post layout). Built from kit tokens. */
+.csd-article { padding-top: var(--spacing-5xl); padding-bottom: var(--spacing-8xl); }
+.csd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--spacing-7xl); align-items: start; }
+.csd-body { font-family: var(--font-body); font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.csd-body p { margin: 0 0 var(--spacing-3xl); }
+.csd-body p a, .csd-share ul a { color: var(--text-link); text-decoration: underline; }
+.csd-body p a:hover, .csd-share ul a:hover { color: var(--text-link_hover); }
+.csd-body strong { font-weight: 600; color: var(--text-primary); }
+.csd-body h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 40px; letter-spacing: -0.01em; color: var(--text-primary); margin: var(--spacing-6xl) 0 var(--spacing-3xl); }
+.csd-figure { margin: var(--spacing-5xl) 0; }
+.csd-figure img { display: block; width: auto; max-width: 100%; height: auto; border-radius: var(--radius-xl); }
+.csd-quote { margin: var(--spacing-4xl) 0; padding: var(--spacing-md) 0 var(--spacing-md) var(--spacing-3xl); border-left: 4px solid var(--border-brand); font-family: var(--font-display); font-size: 24px; line-height: 32px; color: var(--text-primary); }
+.csd-quote p { margin: 0; }
+.csd-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-lg) var(--spacing-3xl); padding-bottom: var(--spacing-3xl); margin-bottom: var(--spacing-4xl); border-bottom: 1px solid var(--border-secondary); }
+.csd-share h4 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--text-primary); }
+.csd-share ul { display: flex; flex-wrap: wrap; gap: var(--spacing-md) var(--spacing-xl); margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; }
+.csd-share img { display: block; width: 150px; height: auto; }
+.csd-cta { margin-top: var(--spacing-6xl); padding: var(--spacing-5xl); border-radius: var(--radius-3xl); background: var(--bg-brand-secondary); }
+.csd-cta h2 { margin-top: 0; }
+.csd-cta .sm-checklist { margin: 0 0 var(--spacing-4xl); padding: 0; }
+.csd-cta-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); }
+.csd-side { display: flex; flex-direction: column; gap: var(--spacing-4xl); }
+.csd-side-img { display: block; }
+.csd-side-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); }
+.csd-side-card { display: flex; flex-direction: column; gap: var(--spacing-xl); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); }
+.csd-side-card h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 32px; color: var(--text-primary); }
+@media (max-width: 1100px) {
+  .csd-grid { grid-template-columns: minmax(0, 1fr); }
+  .csd-side { max-width: 560px; }
+}
+@media (max-width: 760px) {
+  .csd-article { padding-top: var(--spacing-4xl); padding-bottom: var(--spacing-6xl); }
+  .csd-body { font-size: 16px; line-height: 24px; }
+  .csd-body h2 { font-size: 28px; line-height: 36px; margin-top: var(--spacing-5xl); }
+  .csd-quote { font-size: 20px; line-height: 30px; padding-left: var(--spacing-xl); }
+  .csd-cta { padding: var(--spacing-3xl); }
+  .csd-cta-actions { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/r/': './blog.html',
+    '/jobs/': './careers-jobs.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
+  };
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  var IMG = './media/case-study-minor-hotels-qatar/';
+  var SM = 'https://www.siteminder.com';
+  var TITLE = 'Minor Hotels’ Qatar properties streamline distribution with SiteMinder’s platform';
+  var PAGE_URL = SM + '/case-studies/minor-hotels-qatar-properties/';
+  var enc = encodeURIComponent;
+
+  var COUNTRIES = ['Australia','Canada','France','Germany','Indonesia','Ireland','Italy','Portugal','Spain','Thailand','United Kingdom','United States','Afghanistan','Aland Islands','Albania','Algeria','American Samoa','Andorra','Angola','Anguilla','Antarctica','Antigua and Barbuda','Argentina','Armenia','Aruba','Ascension Island','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bermuda','Bhutan','Bolivia','Bonaire, Saint Eustatius and Saba','Bosnia and Herzegovina','Botswana','Brazil','British Indian Ocean Territory','Brunei Darussalam','Bulgaria','Burkina Faso','Burundi','Cambodia','Cameroon','Cape Verde','Cayman Islands','Central African Republic','Chad','Chile','China','Christmas Island','Cocos (Keeling) Islands','Colombia','Comoros','Congo','Congo, Democratic Republic','Cook Islands','Costa Rica',"Cote d'Ivoire",'Croatia','Cuba','Curacao','Cyprus','Czech Republic','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Ethiopia','Falkland Islands (Malvinas)','Faroe Islands','Fiji','Finland','French Guiana','French Polynesia','French Southern Territories','Gabon','Gambia','Georgia','Ghana','Gibraltar','Greece','Greenland','Grenada','Guadeloupe','Guam','Guatemala','Guernsey','Guinea','Guinea-Bissau','Guyana','Haiti','Holy See (Vatican City State)','Honduras','Hong Kong','Hungary','Iceland','India','Iran','Iraq','Isle of Man','Israel','Jamaica','Japan','Jersey','Jordan','Kazakhstan','Kenya','Kiribati','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Macau','Macedonia','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Martinique','Mauritania','Mauritius','Mayotte','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Montserrat','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Caledonia','New Zealand','Nicaragua','Niger','Nigeria','Niue','Norfolk Island','North Korea','Northern Mariana Islands','Norway','Oman','Pakistan','Palau','Palestinian Territory','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Pitcairn','Poland','Puerto Rico','Qatar','Reunion','Romania','Russia','Rwanda','Saint Barthelemy','Saint Helena','Saint Kitts and Nevis','Saint Lucia','Saint Martin (French part)','Saint Pierre and Miquelon','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Sint Maarten (Dutch part)','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Georgia and Sandwich Islands','South Korea','Sri Lanka','Sudan','Suriname','Svalbard and Jan Mayen','Swaziland','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Timor-Leste','Togo','Tokelau','Tonga','Trinidad and Tobago','Tristan da Cunha','Tunisia','Turkey','Turkmenistan','Turks and Caicos Islands','Tuvalu','Uganda','Ukraine','United Arab Emirates','Uruguay','Uzbekistan','Vanuatu','Venezuela','Vietnam','Virgin Islands, British','Virgin Islands, U.S.','Wallis and Futuna','Yemen','Zambia','Zimbabwe'];
+
+  function a(href, text, ext) { return h('a', ext ? { href: href, target: '_blank', rel: 'noopener' } : { href: href }, text); }
+  function p(k) { return h.apply(null, ['p', { key: k }].concat([].slice.call(arguments, 1))); }
+  function fig(k, src, w, hh) { return h('figure', { key: k, className: 'csd-figure' }, h('img', { src: IMG + src, alt: '', width: w, height: hh, loading: 'lazy' })); }
+
+  function Share() {
+    var links = [
+      ['Share on Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE_URL + '&quote=' + enc(TITLE)],
+      ['Share on X (Twitter)', 'https://twitter.com/intent/tweet?url=' + PAGE_URL + '&text=' + enc(TITLE)],
+      ['Share on LinkedIn', 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE_URL + '&title=' + enc(TITLE)],
+      ['Share via Email', 'mailto:?subject=' + enc(TITLE) + '&body=' + enc(TITLE) + '%0A' + PAGE_URL]
+    ];
+    return h('div', { className: 'csd-share' },
+      h('h4', null, 'Share this'),
+      h('ul', null, links.map(function (l) { return h('li', { key: l[0] }, a(l[1], l[0], true)); })),
+      h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener', 'aria-label': 'Add ' + TITLE + ' as a preferred source on Google' },
+        h('img', { src: IMG + 'google-preferred-source-badge.png', alt: 'Add ' + TITLE + ' as a preferred source on Google', width: 338, height: 107 })));
+  }
+
+  function Article() {
+    return h('article', { className: 'csd-body' },
+      h(Share),
+      p('i1', a('https://minorhotels.com/en/destinations/qatar/doha/al-najada-doha-hotel-apartments-by-oaks', 'Al Najada Doha Hotel Apartments by Oaks', true), ' offers 100 one- and two-bedroom serviced apartments in central Doha, Qatar, a five-minute walk from Souq Waqif and a 15-minute drive from Hamad International Airport. The apartments have a fully equipped kitchen and a separate living area, and guests can use the outdoor pool, fitness room and all-day dining restaurant, as well as the spa at the nearby sister property, Souq Waqif Boutique Hotels by Tivoli.'),
+      p('i2', 'Part of Minor Hotels, the property describes itself as ideal for ', a(SM + '/r/attract-business-travellers/', 'business travellers'), ', families, couples and solo travellers. It is one of five Minor Hotels properties in Qatar, alongside Banana Island Resort Doha by Anantara, Souq Waqif Boutique Hotels by Tivoli, Al Najada Doha Hotel by Tivoli and Souq Al Wakra Hotel Qatar by Tivoli.'),
+      p('i3', 'We spoke with ', h('strong', null, 'Mohammad Ashraf'), ', the ', h('strong', null, 'Assistant eCommerce Manager'), ' at Al Najada Doha Hotel Apartments by Oaks, about SiteMinder’s role in optimising the brand’s strategy.'),
+      fig('f1', 'apartment-living-room.avif', 800, 385),
+
+      h('h2', null, 'Operations across multiple properties automated and simplified in one place'),
+      p('o1', 'The team uses SiteMinder to manage rates, availability and distribution across all its channels, making everyday more efficient.'),
+      p('o2', '“SiteMinder has been a great partner for managing our ', a(SM + '/r/hotel-distribution-concepts-best-practice/', 'hotel distribution'), ',” says Mohammad. “It provides a reliable and user-friendly way to manage rates, availability, and multiple ', a(SM + '/r/hotel-distribution-concepts-best-practice/', 'distribution channels'), ' from one platform. It saves us a lot of time in our daily work.”'),
+      p('o3', '“The system is easy to use, and once you get familiar with it, managing the different channels becomes much more straightforward.”'),
+      p('o4', 'The team manages all five of its Minor Hotels’ properties in Qatar through SiteMinder’s platform, allowing for greater control and flexibility when setting distribution and revenue strategies.'),
+      p('o5', '“It is easy to switch between the different properties, which makes it much simpler when we need to check rates, availability, or make changes across our hotels,” says Mohammad.'),
+      h('blockquote', { className: 'csd-quote' }, h('p', null, '“Having everything accessible from one platform is definitely a big advantage for our team.”')),
+      fig('f2', 'restaurant.avif', 1130, 500),
+
+      h('h2', null, 'Quick, simple support when it’s needed'),
+      p('s1', 'Mohammad rates SiteMinder’s support team highly, while also relying on the AI chatbot for quick responses.'),
+      p('s2', '“Whenever I have a question or face an issue, they are very helpful and respond quickly,” he says.'),
+      p('s3', '“The AI chatbot has also been supporting me very fast whenever I need a quick answer or assistance. Having this kind of support available is very useful, especially when dealing with something that needs to be resolved quickly.”'),
+
+      h('h2', null, 'A platform that keeps improving'),
+      p('k1', 'Mohammad makes note of the fact that SiteMinder’s team continues to improve the platform and introduce new features over time.'),
+      p('k2', '“From our side, having a system that keeps developing and listening to the needs of hotels is important,” he says. “It gives us confidence that the platform will continue to become more useful and practical for our daily work.”'),
+      p('k3', '“Overall, my experience has been very positive, and it has made our distribution operations much easier and more streamlined.”'),
+      p('k4', 'Mohammad would definitely recommend SiteMinder to hotels looking for a reliable distribution solution.'),
+      p('k5', '“The platform, the ease of switching between our five properties, and the helpful support team make our daily work much easier. We are happy with the service and the partnership.”'),
+      p('k6', h('em', null, 'Thank you, Mohammad, for your generous feedback and we look forward to continuing to support the team in improving results for the business.')),
+
+      h('div', { className: 'csd-cta' },
+        h('h2', null, 'Run every property from one platform, like Minor Hotels in Qatar'),
+        p('c1', 'Five hotels across Qatar, one SiteMinder login. Minor Hotels’ team switches between Al Najada, Banana Island Resort, Souq Waqif and Souq Al Wakra to check rates and make changes, without juggling separate systems. Your portfolio can work the same way.'),
+        h(S.CheckList, { size: 'sm', items: [
+          [h('strong', { key: 'b' }, 'Switch between properties with ease:'), ' Check rates, availability and restrictions across every hotel in your group from a single platform.'],
+          [h('strong', { key: 'b' }, 'Manage every channel in one place:'), ' Use SiteMinder’s channel manager to update your distribution channels together, and save time in the daily routine.'],
+          [h('strong', { key: 'b' }, 'Get quick help when you need it:'), ' Reach a responsive support team and AI chatbot whenever a question or issue comes up.']] }),
+        h('div', { className: 'csd-cta-actions' },
+          btn('g', 'primary', 'Get started'),
+          btn('w', 'secondary', 'Watch a demo', { href: SM + '/watch-demo/' })))
+    );
+  }
+
+  function Sidebar() {
+    return h('aside', { className: 'csd-side', 'aria-label': 'Newsletter and demo' },
+      h(S.FormCard, {
+        title: 'Subscribe to the SiteMinder Industry Newsletter',
+        text: 'Get the latest trends and advice delivered straight to your inbox',
+        fields: [
+          { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
+          { name: 'Country', label: 'Select your Country', type: 'select', options: COUNTRIES }
+        ],
+        consent: ['By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our ', a('https://siteminder.com/legal/privacy', 'privacy policy', true), '. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.'],
+        submitLabel: 'Subscribe',
+        onSubmit: function () {}
+      }),
+      h('a', { className: 'csd-side-img', href: SM + '/dynamic-revenue-plus/' },
+        h('img', { src: IMG + 'sidebar-dynamic-revenue-plus.jpg', alt: '', width: 516, height: 516, loading: 'lazy' })),
+      h('div', { className: 'csd-side-card' },
+        h('h3', null, 'See how SiteMinder gives hotels unbeatable revenue results'),
+        h('a', { className: 'csd-side-img', href: SM + '/watch-demo/' },
+          h('img', { src: IMG + 'sidebar-watch-demo.png', alt: 'siteminder watch demo cta', width: 520, height: 380, loading: 'lazy' })),
+        h('div', null, btn('wd', 'secondary', 'Watch demo')))
+    );
+  }
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+      h(S.SubNav, { label: 'Resources', items: [
+        { label: 'All Articles', href: '/r/' },
+        { label: 'Revenue Management', href: '/r/hotel-distribution/hotel-revenue-management/' },
+        { label: 'Hotel Distribution', href: '/r/hotel-distribution/' },
+        { label: 'Marketing', href: '/r/marketing/' },
+        { label: 'Technology', href: '/r/technology/' },
+        { label: 'Hotel Trends & Advice', href: '/r/trends-advice/' },
+        { label: 'Groups and Chains', href: '/r/groupsandchains/' },
+        { label: 'AI', href: '/r/ai/' }] }),
+
+      h(S.PageHero, { layout: 'split', title: TITLE,
+        text: [h(React.Fragment, { key: 'm' }, 'Posted in ', h('a', { href: './case-studies.html', className: 'csd-meta-link' }, 'Case Studies'), '  Last updated 4/12/2026')],
+        media: h(S.MediaFrame, { photo: IMG + 'hero-pool.avif', size: 'photo', ratio: '1920 / 1000', alt: '' }) }),
+
+      h('section', { className: 'csd-article' },
+        h('div', { className: 'sm-container csd-grid' }, h(Article), h(Sidebar)))
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>

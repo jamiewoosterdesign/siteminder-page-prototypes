@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events Archive | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/r/': './blog.html',
+    '/jobs/': './careers-jobs.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
+  };
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  // Events from https://www.siteminder.com/events/ (copy word for word; banners are 1340x698 with text baked in).
+  var EVENTS = [
+    { title: 'Fitur', date: 'January 20 - January 22', place: 'Madrid, Spain', href: './event-fitur-2027.html', img: './media/events/fitur.png' },
+    { title: 'NoVacancy London', date: 'February 24 - February 25', place: 'London, UK', href: 'https://www.siteminder.com/events/novacancy-london-2027/', img: './media/events/novacancy-london.png' },
+    { title: 'Independent Hotel Show Amsterdam', date: 'March 2 - March 3', place: 'Amsterdam, Netherlands', href: 'https://www.siteminder.com/events/independent-hotel-show-amsterdam/', img: './media/events/independent-hotel-show-amsterdam.jpg' },
+    { title: 'Better Tourism Lisbon Travel Market', date: 'March 3 - March 7', place: 'Lisbon, Portugal', href: 'https://www.siteminder.com/events/btl-lisbon-2027/', img: './media/events/btl-lisbon.jpg' },
+    { title: 'Internorga', date: 'March 12 - March 16', place: 'Hamburg, Germany', href: 'https://www.siteminder.com/events/internorga-2027/', img: './media/events/internorga.jpg' }
+  ];
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+
+      h(S.PageHero, { layout: 'centered', title: 'Events', text: 'Join us, online or offline, for local guidance, expertise and insights.' }),
+
+      // Event cards. MediaFrame keeps the banners' own 1340 / 698 ratio so no baked-in text is cropped.
+      h(S.MediaCards, { items: EVENTS.map(function (e) {
+        return {
+          media: h('a', { href: e.href, 'aria-label': e.title }, h(S.MediaFrame, { size: 'card', ratio: '1340 / 698', photo: e.img, alt: e.title + ' event banner' })),
+          title: h('a', { href: e.href, style: { color: 'inherit', textDecoration: 'none' } }, e.title),
+          text: h(React.Fragment, null,
+            h('time', null, e.date), h('br'), e.place, h('br'),
+            h('a', { className: 'sm-text-link', href: e.href }, 'Read more', h('span', { 'aria-hidden': 'true' }, ' →')))
+        };
+      }) })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>
