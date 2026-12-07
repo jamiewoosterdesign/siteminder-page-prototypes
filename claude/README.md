@@ -24,9 +24,9 @@ Eleven siteminder.com pages rebuilt as standalone HTML with the live SiteMinder 
 - **Brand:** Corporate on every page.
 - **Checks:** the kit's own page check (`?smui-check`) passes with 0 issues at 1440 and 390 on every page. The remaining notes are listed under each page below.
 
-## Departures from the live pages (decisions to confirm)
+## Departures from the live pages
 
-- **"Try for free" buttons** (occupancy calculator, case study, blog post closing box) clash with kit Rule 1, "never mention free trials". On the occupancy calculator and the case study they are replaced by the kit's Get started button; on the blog post the button is left out. Please confirm, or say if the live label should stay.
+- **Free-trial buttons removed** (decided: kit Rule 1, never mention free trials). On the occupancy calculator and the case study they are replaced by the kit's Get started button; on the blog post's closing box the button is left out.
 - **No closer section** on any page except where live copy supports one. The live pages don't end on a CTA band, and adding one would mean inventing copy, so smui-check notes "last section is not a kit closer" on most pages.
 - Investor FAQ answers start collapsed (kit `Faq` is accordion-only); on live they are all open.
 - Events uses a 3-up card grid; live uses image-left rows (the kit has no list-row card).
