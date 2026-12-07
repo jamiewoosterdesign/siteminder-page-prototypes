@@ -18,26 +18,26 @@
   var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
 
   var LOCAL = {
-    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
-    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
-    '/downloads/': './downloads.html',
-    '/events/': './events.html',
-    '/r/': './blog.html',
-    '/jobs/': './careers-jobs.html',
-    '/case-studies/': './case-studies.html',
-    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
-    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
-    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
-    '/events/fitur-2027/': './event-fitur-2027.html'
+    '/investor-relations/get-in-touch/': '/claude/investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': '/claude/occupancy-calculator.html',
+    '/downloads/': '/claude/downloads.html',
+    '/events/': '/claude/events.html',
+    '/r/': '/claude/blog.html',
+    '/jobs/': '/claude/careers-jobs.html',
+    '/case-studies/': '/claude/case-studies.html',
+    '/downloads/boutique-distribution-check/': '/claude/downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': '/claude/blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   // Events from https://www.siteminder.com/events/ (copy word for word; banners are 1340x698 with text baked in).
   var EVENTS = [
-    { title: 'Fitur', date: 'January 20 - January 22', place: 'Madrid, Spain', href: './event-fitur-2027.html', img: './media/events/fitur.png' },
-    { title: 'NoVacancy London', date: 'February 24 - February 25', place: 'London, UK', href: 'https://www.siteminder.com/events/novacancy-london-2027/', img: './media/events/novacancy-london.png' },
-    { title: 'Independent Hotel Show Amsterdam', date: 'March 2 - March 3', place: 'Amsterdam, Netherlands', href: 'https://www.siteminder.com/events/independent-hotel-show-amsterdam/', img: './media/events/independent-hotel-show-amsterdam.jpg' },
-    { title: 'Better Tourism Lisbon Travel Market', date: 'March 3 - March 7', place: 'Lisbon, Portugal', href: 'https://www.siteminder.com/events/btl-lisbon-2027/', img: './media/events/btl-lisbon.jpg' },
-    { title: 'Internorga', date: 'March 12 - March 16', place: 'Hamburg, Germany', href: 'https://www.siteminder.com/events/internorga-2027/', img: './media/events/internorga.jpg' }
+    { title: 'Fitur', date: 'January 20 - January 22', place: 'Madrid, Spain', href: '/claude/event-fitur-2027.html', img: '/claude/media/events/fitur.png' },
+    { title: 'NoVacancy London', date: 'February 24 - February 25', place: 'London, UK', href: 'https://www.siteminder.com/events/novacancy-london-2027/', img: '/claude/media/events/novacancy-london.png' },
+    { title: 'Independent Hotel Show Amsterdam', date: 'March 2 - March 3', place: 'Amsterdam, Netherlands', href: 'https://www.siteminder.com/events/independent-hotel-show-amsterdam/', img: '/claude/media/events/independent-hotel-show-amsterdam.jpg' },
+    { title: 'Better Tourism Lisbon Travel Market', date: 'March 3 - March 7', place: 'Lisbon, Portugal', href: 'https://www.siteminder.com/events/btl-lisbon-2027/', img: '/claude/media/events/btl-lisbon.jpg' },
+    { title: 'Internorga', date: 'March 12 - March 16', place: 'Hamburg, Germany', href: 'https://www.siteminder.com/events/internorga-2027/', img: '/claude/media/events/internorga.jpg' }
   ];
 
   function PageContent() {

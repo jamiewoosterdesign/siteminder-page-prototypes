@@ -80,21 +80,21 @@
   var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
 
   var LOCAL = {
-    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
-    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
-    '/downloads/': './downloads.html',
-    '/events/': './events.html',
-    '/r/': './blog.html',
-    '/jobs/': './careers-jobs.html',
-    '/case-studies/': './case-studies.html',
-    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
-    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
-    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
-    '/events/fitur-2027/': './event-fitur-2027.html'
+    '/investor-relations/get-in-touch/': '/claude/investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': '/claude/occupancy-calculator.html',
+    '/downloads/': '/claude/downloads.html',
+    '/events/': '/claude/events.html',
+    '/r/': '/claude/blog.html',
+    '/jobs/': '/claude/careers-jobs.html',
+    '/case-studies/': '/claude/case-studies.html',
+    '/downloads/boutique-distribution-check/': '/claude/downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': '/claude/blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var SM = 'https://www.siteminder.com';
-  var IMG = './media/blog-hotel-ai-visibility/';
+  var IMG = '/claude/media/blog-hotel-ai-visibility/';
 
   // Small helpers for the article body. Children are the live copy, word for word.
   var k = 0;
@@ -302,7 +302,7 @@
   }
 
   var CATS = [
-    { label: 'All Articles', href: './blog.html' },
+    { label: 'All Articles', href: '/claude/blog.html' },
     { label: 'Revenue Management', href: SM + '/r/hotel-distribution/hotel-revenue-management/' },
     { label: 'Hotel Distribution', href: SM + '/r/hotel-distribution/' },
     { label: 'Marketing', href: SM + '/r/marketing/' },
@@ -317,7 +317,7 @@
       h(S.PageHero, {
         layout: 'centered',
         title: 'How to check and fix what AI says about your hotel',
-        text: h(React.Fragment, null, 'Posted in ', h('a', { href: './blog.html' }, 'Resources'), '  Last updated 13/11/2026')
+        text: h(React.Fragment, null, 'Posted in ', h('a', { href: '/claude/blog.html' }, 'Resources'), '  Last updated 13/11/2026')
       }),
       h(S.SubNav, { label: 'Resource categories', items: CATS }),
       h(Article),

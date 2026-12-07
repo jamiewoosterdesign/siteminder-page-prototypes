@@ -41,22 +41,22 @@
   var H = window.SMUI_HELPERS, btn = H.btn;
 
   var LOCAL = {
-    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
-    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
-    '/downloads/': './downloads.html',
-    '/events/': './events.html',
-    '/r/': './blog.html',
-    '/jobs/': './careers-jobs.html',
-    '/case-studies/': './case-studies.html',
-    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
-    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
-    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
-    '/events/fitur-2027/': './event-fitur-2027.html'
+    '/investor-relations/get-in-touch/': '/claude/investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': '/claude/occupancy-calculator.html',
+    '/downloads/': '/claude/downloads.html',
+    '/events/': '/claude/events.html',
+    '/r/': '/claude/blog.html',
+    '/jobs/': '/claude/careers-jobs.html',
+    '/case-studies/': '/claude/case-studies.html',
+    '/downloads/boutique-distribution-check/': '/claude/downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': '/claude/blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var link = function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); };
 
-  var IMG = './media/case-studies/';
+  var IMG = '/claude/media/case-studies/';
   // Copy word for word from https://www.siteminder.com/case-studies/ (read 2026-12-07). Image sizes are the files' own.
   var STUDIES = [
     { path: '/case-studies/minor-hotels-qatar-properties/', img: 'minor-hotels-qatar.avif', w: 1920, hgt: 1000, alt: '',

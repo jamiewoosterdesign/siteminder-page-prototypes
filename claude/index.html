@@ -18,33 +18,33 @@
   var H = window.SMUI_HELPERS, UI = H.UI;
 
   var LOCAL = {
-    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
-    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
-    '/downloads/': './downloads.html',
-    '/events/': './events.html',
-    '/r/': './blog.html',
-    '/jobs/': './careers-jobs.html',
-    '/case-studies/': './case-studies.html',
-    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
-    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
-    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
-    '/events/fitur-2027/': './event-fitur-2027.html'
+    '/investor-relations/get-in-touch/': '/claude/investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': '/claude/occupancy-calculator.html',
+    '/downloads/': '/claude/downloads.html',
+    '/events/': '/claude/events.html',
+    '/r/': '/claude/blog.html',
+    '/jobs/': '/claude/careers-jobs.html',
+    '/case-studies/': '/claude/case-studies.html',
+    '/downloads/boutique-distribution-check/': '/claude/downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': '/claude/blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var MAIN = [
-    { icon: UI('mail'), title: 'Investor relations: get in touch', text: 'siteminder.com/investor-relations/get-in-touch/', href: './investors-get-in-touch.html' },
-    { icon: UI('chart'), title: 'Occupancy rate calculator', text: 'siteminder.com/calculate-your-occupancy-rate/', href: './occupancy-calculator.html' },
-    { icon: UI('file'), title: 'Downloads', text: 'siteminder.com/downloads/', href: './downloads.html' },
-    { icon: UI('presentation'), title: 'Events', text: 'siteminder.com/events/', href: './events.html' },
-    { icon: UI('announce'), title: 'Blog', text: 'siteminder.com/r/', href: './blog.html' },
-    { icon: UI('user'), title: 'Careers: jobs', text: 'siteminder.com/jobs/', href: './careers-jobs.html' },
-    { icon: UI('building'), title: 'Case studies', text: 'siteminder.com/case-studies/', href: './case-studies.html' }
+    { icon: UI('mail'), title: 'Investor relations: get in touch', text: 'siteminder.com/investor-relations/get-in-touch/', href: '/claude/investors-get-in-touch.html' },
+    { icon: UI('chart'), title: 'Occupancy rate calculator', text: 'siteminder.com/calculate-your-occupancy-rate/', href: '/claude/occupancy-calculator.html' },
+    { icon: UI('file'), title: 'Downloads', text: 'siteminder.com/downloads/', href: '/claude/downloads.html' },
+    { icon: UI('presentation'), title: 'Events', text: 'siteminder.com/events/', href: '/claude/events.html' },
+    { icon: UI('announce'), title: 'Blog', text: 'siteminder.com/r/', href: '/claude/blog.html' },
+    { icon: UI('user'), title: 'Careers: jobs', text: 'siteminder.com/jobs/', href: '/claude/careers-jobs.html' },
+    { icon: UI('building'), title: 'Case studies', text: 'siteminder.com/case-studies/', href: '/claude/case-studies.html' }
   ];
   var SUB = [
-    { icon: UI('file'), title: 'Download: boutique distribution check', text: 'siteminder.com/downloads/boutique-distribution-check/', href: './downloads-boutique-distribution-check.html' },
-    { icon: UI('announce'), title: 'Blog post: hotel AI visibility', text: 'siteminder.com/r/hotel-ai-visibility/', href: './blog-hotel-ai-visibility.html' },
-    { icon: UI('building'), title: 'Case study: Minor Hotels Qatar', text: 'siteminder.com/case-studies/minor-hotels-qatar-properties/', href: './case-study-minor-hotels-qatar-properties.html' },
-    { icon: UI('presentation'), title: 'Event: FITUR 2027', text: 'siteminder.com/events/fitur-2027/', href: './event-fitur-2027.html' }
+    { icon: UI('file'), title: 'Download: boutique distribution check', text: 'siteminder.com/downloads/boutique-distribution-check/', href: '/claude/downloads-boutique-distribution-check.html' },
+    { icon: UI('announce'), title: 'Blog post: hotel AI visibility', text: 'siteminder.com/r/hotel-ai-visibility/', href: '/claude/blog-hotel-ai-visibility.html' },
+    { icon: UI('building'), title: 'Case study: Minor Hotels Qatar', text: 'siteminder.com/case-studies/minor-hotels-qatar-properties/', href: '/claude/case-study-minor-hotels-qatar-properties.html' },
+    { icon: UI('presentation'), title: 'Event: FITUR 2027', text: 'siteminder.com/events/fitur-2027/', href: '/claude/event-fitur-2027.html' }
   ];
 
   function PageContent() {
@@ -53,7 +53,7 @@
       h(S.IconCards, { variant: 'card', title: 'Main pages', items: MAIN }),
       h(S.IconCards, { variant: 'card', tint: true, cols: 4, title: 'Sub-pages', items: SUB }),
       h('div', { className: 'sm-container sm-pad-80' },
-        h('a', { className: 'sm-text-link', href: '../' }, '← All agents'))
+        h('a', { className: 'sm-text-link', href: '/' }, '← All agents'))
     );
   }
 

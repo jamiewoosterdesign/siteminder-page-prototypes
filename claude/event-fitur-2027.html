@@ -42,17 +42,17 @@
   var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
 
   var LOCAL = {
-    '/investor-relations/get-in-touch/': './investors-get-in-touch.html',
-    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
-    '/downloads/': './downloads.html',
-    '/events/': './events.html',
-    '/r/': './blog.html',
-    '/jobs/': './careers-jobs.html',
-    '/case-studies/': './case-studies.html',
-    '/downloads/boutique-distribution-check/': './downloads-boutique-distribution-check.html',
-    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
-    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar-properties.html',
-    '/events/fitur-2027/': './event-fitur-2027.html'
+    '/investor-relations/get-in-touch/': '/claude/investors-get-in-touch.html',
+    '/calculate-your-occupancy-rate/': '/claude/occupancy-calculator.html',
+    '/downloads/': '/claude/downloads.html',
+    '/events/': '/claude/events.html',
+    '/r/': '/claude/blog.html',
+    '/jobs/': '/claude/careers-jobs.html',
+    '/case-studies/': '/claude/case-studies.html',
+    '/downloads/boutique-distribution-check/': '/claude/downloads-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': '/claude/blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
+    '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var COUNTRIES = ["Australia","Canada","France","Germany","Indonesia","Ireland","Italy","Portugal","Spain","Thailand","United Kingdom","United States","Afghanistan","Aland Islands","Albania","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda","Argentina","Armenia","Aruba","Ascension Island","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bonaire, Saint Eustatius and Saba","Bosnia and Herzegovina","Botswana","Brazil","British Indian Ocean Territory","Brunei Darussalam","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Cape Verde","Cayman Islands","Central African Republic","Chad","Chile","China","Christmas Island","Cocos (Keeling) Islands","Colombia","Comoros","Congo","Congo, Democratic Republic","Cook Islands","Costa Rica","Cote d'Ivoire","Croatia","Cuba","Curacao","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Ethiopia","Falkland Islands (Malvinas)","Faroe Islands","Fiji","Finland","French Guiana","French Polynesia","French Southern Territories","Gabon","Gambia","Georgia","Ghana","Gibraltar","Greece","Greenland","Grenada","Guadeloupe","Guam","Guatemala","Guernsey","Guinea","Guinea-Bissau","Guyana","Haiti","Holy See (Vatican City State)","Honduras","Hong Kong","Hungary","Iceland","India","Iran","Iraq","Isle of Man","Israel","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Macedonia","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Martinique","Mauritania","Mauritius","Mayotte","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","Niue","Norfolk Island","North Korea","Northern Mariana Islands","Norway","Oman","Pakistan","Palau","Palestinian Territory","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Pitcairn","Poland","Puerto Rico","Qatar","Reunion","Romania","Russia","Rwanda","Saint Barthelemy","Saint Helena","Saint Kitts and Nevis","Saint Lucia","Saint Martin (French part)","Saint Pierre and Miquelon","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Sint Maarten (Dutch part)","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Georgia and Sandwich Islands","South Korea","Sri Lanka","Sudan","Suriname","Svalbard and Jan Mayen","Swaziland","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Timor-Leste","Togo","Tokelau","Tonga","Trinidad and Tobago","Tristan da Cunha","Tunisia","Turkey","Turkmenistan","Turks and Caicos Islands","Tuvalu","Uganda","Ukraine","United Arab Emirates","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam","Virgin Islands, British","Virgin Islands, U.S.","Wallis and Futuna","Yemen","Zambia","Zimbabwe"];
@@ -85,10 +85,10 @@
             h('div', { className: 'evt-share-row' },
               SHARE.map(function (s) { return h('a', { key: s.label, className: 'evt-net', href: s.href, target: '_blank', rel: 'noopener' }, s.label); }),
               h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
-                h('img', { className: 'evt-badge', src: './media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add Fitur as a preferred source on Google' })))),
+                h('img', { className: 'evt-badge', src: '/claude/media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add Fitur as a preferred source on Google' })))),
           h('div', { className: 'evt-links' },
-            h(S.Button, { hierarchy: 'primary', size: 'cta', href: './blog.html' }, 'Explore our resources'),
-            h(S.Button, { hierarchy: 'secondary', size: 'cta', href: './events.html' }, 'See all events'))),
+            h(S.Button, { hierarchy: 'primary', size: 'cta', href: '/claude/blog.html' }, 'Explore our resources'),
+            h(S.Button, { hierarchy: 'secondary', size: 'cta', href: '/claude/events.html' }, 'See all events'))),
         h('div', { className: 'evt-form' },
           h(S.FormCard, {
             title: 'Book an appointment',
@@ -109,7 +109,7 @@
   function PageContent() {
     return h(S.Page, { brand: 'corporate' },
       h(S.PageHero, { layout: 'split', title: 'Fitur', text: 'January 20 - January 22',
-        media: h(S.MediaFrame, { photo: './media/event-fitur-2027/fitur-banner.png', size: 'photo', ratio: '1340 / 698', alt: 'Fitur' }) }),
+        media: h(S.MediaFrame, { photo: '/claude/media/event-fitur-2027/fitur-banner.png', size: 'photo', ratio: '1340 / 698', alt: 'Fitur' }) }),
       h(EventDetails)
     );
   }
