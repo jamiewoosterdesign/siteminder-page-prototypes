@@ -1,11 +1,13 @@
 # SiteMinder Page Prototypes
 
-Standalone HTML pages built strictly from the live [SiteMinder UI Kit](https://siteminder-ui-kit-26.vercel.app/), kept separate from the kit repository.
+Standalone HTML pages built strictly from the live [SiteMinder UI Kit](https://siteminder-ui-kit-26.vercel.app/), kept separate from the kit repository so different AI agents can be compared side by side.
 
-Each batch lives in its own folder:
+## Agent folders (each agent works only in its own folder)
 
-- [`/2kit/`](./2kit/) — 7 rebuilt SiteMinder pages (Investors Get in Touch, Hotel Occupancy Rate Calculator, Downloads, Events, Blogs `/r/`, Careers `/jobs/`, Case Studies).
+- [`/antigravity/`](./antigravity/) — Antigravity's prototypes (7 rebuilt 2kit pages live)
+- [`/claude/`](./claude/) — Reserved for Claude
+- [`/gpt/`](./gpt/) — Reserved for GPT
 
 ## Hosting
 
-Static site with no build step (`vercel.json` serves `.` with `cleanUrls: true`). Connect this repo to Vercel (or enable GitHub Pages on `main`) to publish automatically on every push.
+Deployed automatically on Vercel from `main` (`vercel.json` serves `.` with `cleanUrls: true`, no build step).
