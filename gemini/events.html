@@ -32,50 +32,62 @@
 (function () {
   var S = window.SMUI, h = React.createElement;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   var EVENTS = [
     { image: './media/events/01.png', date: 'January 20 - January 22', location: 'Madrid, Spain', title: 'Fitur', href: './event-fitur-2027.html' },
-    { image: './media/events/02.png', date: 'February 24 - February 25', location: 'London, UK', title: 'NoVacancy London', href: 'https://www.siteminder.com/events/novacancy-london-2027/' },
-    { image: './media/events/03.jpg', date: 'March 2 - March 3', location: 'Amsterdam, Netherlands', title: 'Independent Hotel Show Amsterdam', href: 'https://www.siteminder.com/events/independent-hotel-show-amsterdam/' },
-    { image: './media/events/04.jpg', date: 'March 3 - March 7', location: 'Lisbon, Portugal', title: 'Better Tourism Lisbon Travel Market', href: 'https://www.siteminder.com/events/btl-lisbon-2027/' },
-    { image: './media/events/05.jpg', date: 'March 12 - March 16', location: 'Hamburg, Germany', title: 'Internorga', href: 'https://www.siteminder.com/events/internorga-2027/' }
+    { image: './media/events/02.png', date: 'February 24 - February 25', location: 'London, UK', title: 'NoVacancy London', href: './event-fitur-2027.html' },
+    { image: './media/events/03.jpg', date: 'March 2 - March 3', location: 'Amsterdam, Netherlands', title: 'Independent Hotel Show Amsterdam', href: './event-fitur-2027.html' },
+    { image: './media/events/04.jpg', date: 'March 3 - March 7', location: 'Lisbon, Portugal', title: 'Better Tourism Lisbon Travel Market', href: './event-fitur-2027.html' },
+    { image: './media/events/05.jpg', date: 'March 12 - March 16', location: 'Hamburg, Germany', title: 'Internorga', href: './event-fitur-2027.html' }
   ];
 
   function PageContent() {
-    return h('div', { className: 'ev-wrap' },
-      h(S.Page, { brand: 'corporate' },
+    return h(S.Page, { brand: 'product' },
 
-        h(S.PageHero, {
-          layout: 'centered',
-          title: 'Events',
-          text: 'Join us, online or offline, for local guidance, expertise and insights.'
-        }),
+      h(S.PageHero, {
+        layout: 'centered',
+        title: 'Events',
+        text: 'Join us, online or offline, for local guidance, expertise and insights.'
+      }),
 
-        h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Events' },
-          h('div', { className: 'sm-container' },
-            h('div', { className: 'arch-grid' },
-              EVENTS.map(function (ev, i) {
-                return h('a', { key: i, className: 'arch-card', href: ev.href },
-                  h('div', { className: 'arch-media' },
-                    h('img', { src: ev.image, alt: ev.title })
+      h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Events' },
+        h('div', { className: 'sm-container' },
+          h('div', { className: 'arch-grid' },
+            EVENTS.map(function (ev, i) {
+              return h('a', { key: i, className: 'arch-card', href: ev.href },
+                h('div', { className: 'arch-media' },
+                  h('img', { src: ev.image, alt: ev.title })
+                ),
+                h('div', { className: 'arch-body' },
+                  h('div', { className: 'arch-meta' },
+                    h(S.Badge, { color: 'brand', size: 'sm' }, ev.date)
                   ),
-                  h('div', { className: 'arch-body' },
-                    h('div', { className: 'arch-meta' },
-                      h(S.Badge, { color: 'brand', size: 'sm' }, ev.date)
-                    ),
-                    h('h2', { className: 'arch-title' }, ev.title),
-                    h('p', { className: 'arch-loc' }, ev.location),
-                    h('span', { className: 'arch-cta' }, 'Read more →')
-                  )
-                );
-              })
-            )
+                  h('h3', { className: 'arch-title', 'data-reveal': 'off' }, ev.title),
+                  h('p', { className: 'arch-loc' }, ev.location),
+                  h('span', { className: 'arch-cta' }, 'Read more →')
+                )
+              );
+            })
           )
-        ),
+        )
+      ),
 
-        h(S.CtaBand, { title: 'Join us, online or offline, for local guidance, expertise and insights.', text: null })
-      )
+      h(S.CtaBand, { title: 'Join us, online or offline, for local guidance, expertise and insights.', text: null })
     );
   }
 

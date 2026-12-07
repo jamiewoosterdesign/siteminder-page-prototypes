@@ -17,7 +17,21 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, M = H.M;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   var DEPARTMENTS = ['GTM - Sales', 'Global Support', 'Product', 'Tech', 'Finance', 'Customer Success', 'ICT'];
   var LOCATIONS = ['London', 'Pune', 'Berlin', 'Barcelona', 'Manila', 'Sydney', 'Dallas', 'Mexico'];

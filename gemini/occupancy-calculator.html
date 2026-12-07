@@ -36,7 +36,21 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   function OccupancyCalculator() {
     var occState = React.useState('225');
@@ -94,13 +108,13 @@
       h('section', { className: 'sm-band-tint sm-pad-80' },
         h('div', { className: 'sm-container' },
           h('div', { className: 'occ-prose' },
-            h('h2', null, 'What is occupancy rate?'),
+            h('h2', { 'data-reveal': 'off' }, 'What is occupancy rate?'),
             h('p', null, 'Occupancy rate is the percentage of occupied rooms in your property at a given time. It is one of the most high-level indicators of success and is calculated by dividing the total number of rooms occupied, by the total number of rooms available, times 100, creating a percentage such as 75% occupancy.'),
             h('p', null, 'You can look at this figure by day, week, month, or even longer. The rate will be different depending on the length of time you consider.'),
             h('p', null, 'For example, your average hotel occupancy rate may be near 100% on Saturday nights, but it may be closer to 30% on Tuesdays.'),
             h('p', null, 'Taking a careful look at your occupancy rates can give you a lot of insight and information regarding your hotel. If the occupancy rate isn’t what you think it should be, some changes may be in order.'),
             h('p', null, 'Think of your hotel occupancy rate as a percentage of rooms booked for that night. When you have a lot of booked rooms you have a high rate of hotel occupancy. A lot of empty rooms means a lower rate. This is not always bad, and happens to nearly every hotel at some point, but you want to have as high of a rate as possible, as often as possible.'),
-            h('h3', null, 'Hotel occupancy rate calculator example'),
+            h('h3', { 'data-reveal': 'off' }, 'Hotel occupancy rate calculator example'),
             h('p', null, 'To determine the percentage of rooms occupied during a specific period, you can use the following formula for the occupancy rate:'),
             h('p', null, 'Take the number of occupied rooms, divide it by the total number of rooms, and then multiply by 100.'),
             h('p', null, 'For a clearer understanding, let’s delve into a practical scenario. Imagine your hotel has a capacity of 50 rooms, and on a particular night, 15 rooms were booked: 15 divided by 50, multiplied by 100 equals 30%.'),

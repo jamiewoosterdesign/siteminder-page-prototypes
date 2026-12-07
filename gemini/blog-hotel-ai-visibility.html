@@ -47,7 +47,21 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, btn = H.btn;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   function PageContent() {
     return h('div', { className: 'art-wrap' },
@@ -76,7 +90,7 @@
                 ),
 
                 h('nav', { className: 'art-toc', 'aria-label': 'Table of contents' },
-                  h('h2', null, 'Table of contents'),
+                  h('h2', { 'data-reveal': 'off' }, 'Table of contents'),
                   h('ol', null,
                     h('li', null, h('a', { href: '#s1' }, 'What does AI say about your hotel, and why does it matter?')),
                     h('li', null, h('a', { href: '#s2' }, 'How do AI assistants decide which hotels to recommend?')),
@@ -89,14 +103,14 @@
                   )
                 ),
 
-                h('h2', { id: 's1' }, 'What does AI say about your hotel, and why does it matter?'),
+                h('h2', { id: 's1', 'data-reveal': 'off' }, 'What does AI say about your hotel, and why does it matter?'),
                 h('p', null, 'SiteMinder’s Changing Traveller Report found that 80% of travellers now want AI assistance at some stage of their booking journey. Part of this is using ChatGPT, Gemini, Perplexity and Copilot to research, discuss, and choose accommodation.'),
                 h('p', null, 'What an AI says about your hotel depends on what you say about yourself and how well you have set up your content on your website, OTA listings, social media, and other public platforms.'),
                 h('p', null, 'While a traditional search engine returns dozens of blue links and lets the traveller sort them, an AI assistant does the sorting itself, narrowing to a handful of named properties and, crucially, describing each one in a sentence or two based on the original query.'),
                 h('p', null, 'Being described accurately and being bookable are two separate achievements. Being described accurately is the owned-media layer, which you can start auditing immediately. Being bookable is the live-inventory layer, the plumbing that lets an assistant retrieve your real rates and put a guest on a path to a reservation.'),
                 h('p', null, 'This blog will provide a guide to auditing what AI currently says about your hotel, understanding why it gets things wrong, and fixing your content so that guests get the right information.'),
 
-                h('h2', { id: 's2' }, 'How do AI assistants decide which hotels to recommend?'),
+                h('h2', { id: 's2', 'data-reveal': 'off' }, 'How do AI assistants decide which hotels to recommend?'),
                 h('p', null, 'When a traveller asks for hotel recommendations, an assistant synthesises an answer from several layers at once:'),
                 h('ul', null,
                   h('li', null, 'Knowledge baked into the model during training'),
@@ -108,12 +122,12 @@
                 h('p', null, 'An analysis of more than 131,000 properties across 30 countries found that only around 16% of global hotel supply appeared consistently across ChatGPT, Google’s AI and Perplexity. The rest are either invisible or being described from a shallow pool of data.'),
 
                 h('div', { className: 'art-callout' },
-                  h('h3', null, 'From described by AI to bookable through AI'),
+                  h('h3', { 'data-reveal': 'off' }, 'From described by AI to bookable through AI'),
                   h('p', null, 'Getting your content right makes AI describe you accurately. SiteMinder puts your live rates and real availability into the assistants themselves, so travellers can go from a recommendation to a confirmed reservation.'),
                   h('div', null, btn('lm', 'primary', 'Learn more', { href: 'https://www.siteminder.com/ai-distribution/' }))
                 ),
 
-                h('h2', { id: 's3' }, 'How can you check what AI currently says about your hotel?'),
+                h('h2', { id: 's3', 'data-reveal': 'off' }, 'How can you check what AI currently says about your hotel?'),
                 h('p', null, 'Before changing anything about your website or content, you first need to run a structured audit of what AI assistants say about you right now, and record it so you have a baseline to measure against once the fixes are done.'),
                 h('ul', null,
                   h('li', null, 'Ask the biggest AI assistants, not just the one you use: Run your queries through ChatGPT, Gemini, Perplexity and Copilot at a minimum. Each draws on different logic, so you need to treat them as four separate audits.'),
@@ -124,7 +138,7 @@
                   h('li', null, 'Repeat the audit on another day: Testing something once generally doesn’t prove anything. Results that are repeated tell a much stronger story.')
                 ),
 
-                h('h2', { id: 's4' }, 'Why does AI get hotel information wrong?'),
+                h('h2', { id: 's4', 'data-reveal': 'off' }, 'Why does AI get hotel information wrong?'),
                 h('p', null, 'AI ‘hallucinates’ or gets things wrong because it finds gaps where it can’t directly solve the user’s query, or it finds outdated information. Here are the most common reasons:'),
                 h('ul', null,
                   h('li', null, 'Thin or missing data: If your own site says little about your rooms, policies and setting in plain, extractable language, the AI has nothing solid to go off and improvises instead.'),
@@ -135,7 +149,7 @@
                   h('li', null, 'Blocked crawlers: If your site refuses the bots that feed the assistants, your most accurate source of truth, your own website, is invisible to the very systems describing you.')
                 ),
 
-                h('h2', { id: 's5' }, 'How can you fix and improve what AI says about your hotel?'),
+                h('h2', { id: 's5', 'data-reveal': 'off' }, 'How can you fix and improve what AI says about your hotel?'),
                 h('p', null, 'The audit you perform will surface a few specific details to fix, but there are a number of factors in your control which you can optimise including your website, your public listings, your reviews, your markup, and more. Here’s your starting point:'),
                 h('ul', null,
                   h('li', null, 'Add structured data to your own site: Implement schema markup so assistants can parse your rooms, location, amenities and policies as unambiguous facts rather than guessing.'),
@@ -146,12 +160,12 @@
                   h('li', null, 'Double down on consistency: Make your website, your OTA listings and your social profiles tell one consistent story about pricing, policies, and amenities.')
                 ),
 
-                h('h2', { id: 's6' }, 'How do you keep your hotel accurate in AI over time?'),
+                h('h2', { id: 's6', 'data-reveal': 'off' }, 'How do you keep your hotel accurate in AI over time?'),
                 h('p', null, 'The way AI tools are trained and learn is always changing, just like search algorithms are always changing. So you can’t treat this exercise as a ‘one and done’.'),
                 h('p', null, 'Establish a rhythm of re-running your audit on a regular cadence. Every few months is recommended as this is manageable from a time and effort perspective, and allows enough change to happen to make it worthwhile.'),
                 h('p', null, 'Run an extra check after anything that changes the facts such as a renovation, a rebrand, or a major repricing, so you can ensure that the AI assistants aren’t describing a version of your hotel that no longer exists.'),
 
-                h('h2', { id: 's7' }, 'What’s the difference between being found by AI and being bookable through AI?'),
+                h('h2', { id: 's7', 'data-reveal': 'off' }, 'What’s the difference between being found by AI and being bookable through AI?'),
                 h('p', null, 'Everything above gets your hotel found and described accurately, and it does so through media you own and control. It’s something many properties neglect and is half the battle if you get it right.'),
                 h('p', null, 'Being bookable through AI; putting your live rates and real availability directly into the assistants so a conversation can become a confirmed reservation, is an infrastructure challenge rather than a content one. This is where SiteMinder’s AI distribution comes in.'),
 
@@ -173,7 +187,7 @@
                   doneText: 'Thanks for subscribing to the SiteMinder Industry Newsletter.'
                 }),
                 h('div', { className: 'art-side-box' },
-                  h('h3', null, 'See how SiteMinder gives hotels unbeatable revenue results'),
+                  h('h3', { 'data-reveal': 'off' }, 'See how SiteMinder gives hotels unbeatable revenue results'),
                   h('div', null, btn('wd', 'secondary', 'Watch demo'))
                 )
               )
@@ -195,20 +209,20 @@
 
         h('section', { className: 'sm-band-tint sm-pad-80', 'aria-label': 'Other articles from the Resource Centre' },
           h('div', { className: 'sm-container' },
-            h('h2', { style: { margin: 0, fontFamily: 'var(--font-display)', fontSize: '32px', lineHeight: '40px' } }, 'Other articles from the Resource Centre'),
+            h('h2', { 'data-reveal': 'off', style: { margin: 0, fontFamily: 'var(--font-display)', fontSize: '32px', lineHeight: '40px' } }, 'Other articles from the Resource Centre'),
             h('div', { className: 'rel-grid' },
-              h('a', { className: 'rel-card', href: 'https://www.siteminder.com/r/hotel-hacienda-la-venta/' },
-                h('h3', null, 'Hotel Hacienda La Venta increases daily bookings and adopts data-based revenue strategy after implementing SiteMinder’s platform'),
+              h('a', { className: 'rel-card', href: './case-study-minor-hotels-qatar.html' },
+                h('h3', { 'data-reveal': 'off' }, 'Hotel Hacienda La Venta increases daily bookings and adopts data-based revenue strategy after implementing SiteMinder’s platform'),
                 h('p', null, 'Learn how Hotel Hacienda La Venta in Querétaro generated 90+ bookings in four months with SiteMinder GDS and moved to data-based pricing across more channels.'),
                 h('span', null, 'Read more →')
               ),
-              h('a', { className: 'rel-card', href: 'https://www.siteminder.com/r/hotel-success-stories-by-city/' },
-                h('h3', null, 'SiteMinder hotel success stories in 80+ cities worldwide'),
+              h('a', { className: 'rel-card', href: './blog-hotel-ai-visibility.html' },
+                h('h3', { 'data-reveal': 'off' }, 'SiteMinder hotel success stories in 80+ cities worldwide'),
                 h('p', null, 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.'),
                 h('span', null, 'Read more →')
               ),
-              h('a', { className: 'rel-card', href: 'https://www.siteminder.com/r/ai-hotel-booking-distribution/' },
-                h('h3', null, 'How AI books hotels: A guide for hotel operators'),
+              h('a', { className: 'rel-card', href: './blog-hotel-ai-visibility.html' },
+                h('h3', { 'data-reveal': 'off' }, 'How AI books hotels: A guide for hotel operators'),
                 h('p', null, 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.'),
                 h('span', null, 'Read more →')
               )

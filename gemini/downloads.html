@@ -33,7 +33,21 @@
 (function () {
   var S = window.SMUI, h = React.createElement;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   var ITEMS = [
     {
@@ -41,7 +55,7 @@
       cat: 'Infographics',
       title: 'SiteMinder’s check-in: The hotel industry headlines you might have missed in October',
       desc: 'Catch-up on all the latest hotel industry headlines and hospitality news in our monthly \'check-in\' infographic.',
-      href: 'https://www.siteminder.com/downloads/siteminders-check-in-hotel-industry-headlines/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/02.png',
@@ -55,70 +69,70 @@
       cat: 'eBooks',
       title: 'Your ultimate A-to-Z guide to SiteMinder',
       desc: 'Download this free ebook to learn all about SiteMinder and how your hotel can attract the right guests, at the right, price, every time.',
-      href: 'https://www.siteminder.com/downloads/a-z-guide-siteminder/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/04.jpg',
       cat: 'Infographics',
       title: '10 ways that SiteMinder’s platform helps get new hotels up and running successfully',
       desc: 'Discover how SiteMinder helps new hotels capture demand, with 450+ OTA connections, day-one direct bookings, and AI-powered dynamic pricing.',
-      href: 'https://www.siteminder.com/downloads/10-ways-siteminders-platform-helps-new-hotels/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/05.jpg',
       cat: 'eBooks',
       title: 'A pre-opening guide and checklist for new hotels [Free download]',
       desc: 'Opening a new hotel? This guide and checklist covers distribution, tech, pricing, marketing, and crucial 12-month countdown.',
-      href: 'https://www.siteminder.com/downloads/pre-opening-guide-checklist-new-hotels/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/06.png',
       cat: 'eBooks',
       title: 'How SiteMinder helps your hotel harness the power of AI [Cheatsheet]',
       desc: 'Get SiteMinder\'s free AI cheatsheet and learn how to boost discoverability, price smarter, and grow revenue at your hotel.',
-      href: 'https://www.siteminder.com/downloads/hotel-ai-cheatsheet/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/07.png',
       cat: 'eBooks',
       title: 'Concert events playbook: A revenue optimisation guide for hoteliers',
       desc: 'Download now to explore 18 key tips and strategies to capture more demand at your hotel from concerts and other revenue driving events.',
-      href: 'https://www.siteminder.com/downloads/concert-events-playbook/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/08.png',
       cat: 'eBooks',
       title: 'AI for hotels (part 2): A hotelier’s guide to AI agents',
       desc: 'Download and discover how AI agents can be used within your hotel operations, helping you automate, save time, analyse performance, and more.',
-      href: 'https://www.siteminder.com/downloads/hoteliers-guide-ai-agents/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/09.png',
       cat: 'eBooks',
       title: 'Comparing global ‘response gaps’: What SiteMinder’s research reveals about large hotel brands',
       desc: 'SiteMinder\'s global \'response gap\' revealed key findings about how large hotels operate and where crucial revenue opportunities exist.',
-      href: 'https://www.siteminder.com/downloads/global-response-gaps-large-hotel-brands/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/10.jpg',
       cat: 'eBooks',
       title: 'The 2026-27 hotel wedding revenue playbook: 10 strategies that increase conversion and average spend',
       desc: 'This comprehensive playbook reveals exactly how your hotel can leverage the biggest wedding trends to increase event sales conversion, boost average spend, and maximize TRevPAR, RPA, and RevPAM.',
-      href: 'https://www.siteminder.com/downloads/hotel-wedding-revenue-playbook/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/11.png',
       cat: 'eBooks',
       title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for holiday parks and camping sites',
       desc: 'Explore SiteMinder’s Changing Traveller Report 2026 for holiday parks and camping sites and uncover the key preferences and trends that will unlock revenue.',
-      href: 'https://www.siteminder.com/downloads/siteminders-changing-traveller-report-holiday-parks-camping-sites/'
+      href: './download-boutique-distribution-check.html'
     },
     {
       image: './media/downloads/12.png',
       cat: 'eBooks',
       title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for Hotel Groups and Chains',
       desc: 'Explore SiteMinder’s Changing Traveller Report 2026 for groups and chains and uncover the key preferences and trends that will unlock revenue.',
-      href: 'https://www.siteminder.com/downloads/siteminder-changing-traveller-report-for-groups-and-chains/'
+      href: './download-boutique-distribution-check.html'
     }
   ];
 
@@ -151,7 +165,7 @@
                   ),
                   h('div', { className: 'arch-body' },
                     h('div', null, h(S.Badge, { color: 'brand', size: 'sm' }, item.cat)),
-                    h('h2', { className: 'arch-title' }, item.title),
+                    h('h3', { className: 'arch-title', 'data-reveal': 'off' }, item.title),
                     h('p', { className: 'arch-desc' }, item.desc),
                     h('span', { className: 'arch-cta' }, 'Read more →')
                   )

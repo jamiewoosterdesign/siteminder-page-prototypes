@@ -25,7 +25,21 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, M = H.M;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   function PageContent() {
     return h('div', { className: 'cs-wrap' },
@@ -66,17 +80,17 @@
               h('p', null, 'Part of Minor Hotels, the property describes itself as ideal for business travellers, families, couples and solo travellers. It is one of five Minor Hotels properties in Qatar, alongside Banana Island Resort Doha by Anantara, Souq Waqif Boutique Hotels by Tivoli, Al Najada Doha Hotel by Tivoli and Souq Al Wakra Hotel Qatar by Tivoli.'),
               h('p', null, 'We spoke with Mohammad Ashraf, the Assistant eCommerce Manager at Al Najada Doha Hotel Apartments by Oaks, about SiteMinder’s role in optimising the brand’s strategy.'),
 
-              h('h2', null, 'Operations across multiple properties automated and simplified in one place'),
+              h('h2', { 'data-reveal': 'off' }, 'Operations across multiple properties automated and simplified in one place'),
               h('p', null, 'The team uses SiteMinder to manage rates, availability and distribution across all its channels, making everyday more efficient.'),
               h('blockquote', { className: 'cs-quote' }, '“The system is easy to use, and once you get familiar with it, managing the different channels becomes much more straightforward.”'),
               h('p', null, 'The team manages all five of its Minor Hotels’ properties in Qatar through SiteMinder’s platform, allowing for greater control and flexibility when setting distribution and revenue strategies.'),
               h('blockquote', { className: 'cs-quote' }, '“It is easy to switch between the different properties, which makes it much simpler when we need to check rates, availability, or make changes across our hotels. Having everything accessible from one platform is definitely a big advantage for our team.”'),
 
-              h('h2', null, 'Quick, simple support when it’s needed'),
+              h('h2', { 'data-reveal': 'off' }, 'Quick, simple support when it’s needed'),
               h('p', null, 'Mohammad rates SiteMinder’s support team highly, while also relying on the AI chatbot for quick responses.'),
               h('blockquote', { className: 'cs-quote' }, '“Whenever I have a question or face an issue, they are very helpful and respond quickly. The AI chatbot has also been supporting me very fast whenever I need a quick answer or assistance. Having this kind of support available is very useful, especially when dealing with something that needs to be resolved quickly.”'),
 
-              h('h2', null, 'A platform that keeps improving'),
+              h('h2', { 'data-reveal': 'off' }, 'A platform that keeps improving'),
               h('p', null, 'Mohammad makes note of the fact that SiteMinder’s team continues to improve the platform and introduce new features over time.'),
               h('blockquote', { className: 'cs-quote' }, '“From our side, having a system that keeps developing and listening to the needs of hotels is important. It gives us confidence that the platform will continue to become more useful and practical for our daily work.”'),
               h('p', null, 'Mohammad would definitely recommend SiteMinder to hotels looking for a reliable distribution solution.'),

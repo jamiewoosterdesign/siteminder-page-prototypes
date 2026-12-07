@@ -26,7 +26,21 @@
 (function () {
   var S = window.SMUI, h = React.createElement;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   var COUNTRIES = ['Australia', 'Canada', 'France', 'Germany', 'Indonesia', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Thailand', 'United Kingdom', 'United States', 'Other'];
   var JOB_TITLES = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];

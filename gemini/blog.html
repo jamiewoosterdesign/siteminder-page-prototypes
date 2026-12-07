@@ -34,7 +34,18 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, btn = H.btn;
 
-  S.setLinkResolver(function (path) { return 'https://www.siteminder.com' + path; });
+  var LOCAL = {
+    '/investors/contact/': './investors-contact.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
+    '/downloads/': './downloads.html',
+    '/events/': './events.html',
+    '/blog/': './blog.html',
+    '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
+    '/case-studies/': './case-studies.html'
+  };
+  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
 
   var ARTICLES = [
     {
@@ -49,77 +60,77 @@
       cat: 'Groups and Chains',
       title: 'SiteMinder hotel success stories in 80+ cities worldwide',
       desc: 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.',
-      href: 'https://www.siteminder.com/r/hotel-success-stories-by-city/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/03.jpg',
       cat: 'AI',
       title: 'How AI books hotels: A guide for hotel operators',
       desc: 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.',
-      href: 'https://www.siteminder.com/r/ai-hotel-booking-distribution/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/04.png',
       cat: 'AI',
       title: 'AI development at SiteMinder: A look under the hood of the hotel industry’s most powerful distribution and revenue platform',
       desc: 'Discover how SiteMinder, the hotel industry’s leading platform, is using AI to power internal development and produce smarter distribution and pricing solutions for customers.',
-      href: 'https://www.siteminder.com/r/ai-development-siteminder/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/05.png',
       cat: 'AI',
       title: 'Why SiteMinder is positioned to win in an AI-led hospitality industry',
       desc: 'SiteMinder is using AI as a growth opportunity, optimising and expanding its capabilities to deliver better solutions to hoteliers.',
-      href: 'https://www.siteminder.com/r/ai/siteminder-ai-led-hospitality/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/06.png',
       cat: 'AI',
       title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 3)',
       desc: 'Join SiteMinder and hotel industry experts for part three of our series, delving into how hoteliers and travellers are navigating the rise of AI.',
-      href: 'https://www.siteminder.com/r/exploring-frontier-ai-hotel-industry-part-3/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/07.png',
       cat: 'Hotel Trends & Advice',
       title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 2)',
       desc: 'Join SiteMinder and hotel industry experts for part two of our series, delving into how hoteliers and travellers are navigating the rise of AI.',
-      href: 'https://www.siteminder.com/r/exploring-frontier-ai-hotel-industry-part-2/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/08.jpg',
       cat: 'Hotel Distribution',
       title: 'Micro hotel vs traditional hotel: Guide for hotel owners',
       desc: 'What is a micro hotel? A micro hotel is a property where guest rooms typically measure 150 square feet or less; roughly half the size of traditional hotel rooms, balanced by well-designed communal spaces.',
-      href: 'https://www.siteminder.com/r/micro-hotel/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/09.png',
       cat: 'Technology',
       title: 'Comparison of ThinkReservations alternative: ThinkReservations vs SiteMinder',
       desc: 'Compare ThinkReservations and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel.',
-      href: 'https://www.siteminder.com/r/comparison/thinkreservations/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/10.png',
       cat: 'Technology',
       title: 'Comparison of Smoobu alternative: Smoobu vs SiteMinder',
       desc: 'Compare Smoobu and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel business.',
-      href: 'https://www.siteminder.com/r/comparison/smoobu/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/11.png',
       cat: 'Groups and Chains',
       title: 'Sustainable business travel: Strategies for multi-property hotels',
       desc: 'Learn how your hotel can implement smart, scalable, strategies to support sustainable business travel and attract more corporate guests.',
-      href: 'https://www.siteminder.com/r/sustainable-business-travel/'
+      href: './blog-hotel-ai-visibility.html'
     },
     {
       image: './media/blog/12.jpg',
       cat: 'Groups and Chains',
       title: 'Travel wholesalers: Complete guide for hotels',
       desc: 'Travel wholesalers can be a beneficial distribution option for hoteliers when used strategically. Learn more here.',
-      href: 'https://www.siteminder.com/r/travel-wholesalers/'
+      href: './blog-hotel-ai-visibility.html'
     }
   ];
 
@@ -132,7 +143,7 @@
 
     return h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Our latest articles' },
       h('div', { className: 'sm-container' },
-        h('h2', { className: 'arch-head' }, 'Our latest articles'),
+        h('h2', { className: 'arch-head', 'data-reveal': 'off' }, 'Our latest articles'),
         h('div', { className: 'arch-bar' },
           h(S.Tabs, {
             type: 'brand',
@@ -149,7 +160,7 @@
               ),
               h('div', { className: 'arch-body' },
                 h('div', null, h(S.Badge, { color: 'brand', size: 'sm' }, item.cat)),
-                h('h3', { className: 'arch-title' }, item.title),
+                h('h3', { className: 'arch-title', 'data-reveal': 'off' }, item.title),
                 h('p', { className: 'arch-desc' }, item.desc),
                 h('span', { className: 'arch-cta' }, 'Read more →')
               )
@@ -178,14 +189,14 @@
         h(S.ContactLinks, {
           title: 'All Articles',
           items: [
-            { label: 'Read more on ai', text: 'AI', href: '/r/ai/' },
-            { label: 'Read more on comparison', text: 'Comparison', href: '/r/comparison/' },
-            { label: 'Read more on groups and chains', text: 'Groups and Chains', href: '/r/groupsandchains/' },
-            { label: 'Read more on hotel commerce', text: 'Hotel Commerce', href: '/r/hotel-commerce/' },
-            { label: 'Read more on hotel distribution', text: 'Hotel Distribution', href: '/r/hotel-distribution/' },
-            { label: 'Learn about hotel industry trends', text: 'Hotel Trends & Advice', href: '/r/trends-advice/' },
-            { label: 'Learn about hotel marketing', text: 'Marketing', href: '/r/marketing/' },
-            { label: 'Read more on technology', text: 'Technology', href: '/r/technology/' }
+            { label: 'Read more on ai', text: 'AI', href: './blog.html' },
+            { label: 'Read more on comparison', text: 'Comparison', href: './blog.html' },
+            { label: 'Read more on groups and chains', text: 'Groups and Chains', href: './blog.html' },
+            { label: 'Read more on hotel commerce', text: 'Hotel Commerce', href: './blog.html' },
+            { label: 'Read more on hotel distribution', text: 'Hotel Distribution', href: './blog.html' },
+            { label: 'Learn about hotel industry trends', text: 'Hotel Trends & Advice', href: './blog.html' },
+            { label: 'Learn about hotel marketing', text: 'Marketing', href: './blog.html' },
+            { label: 'Read more on technology', text: 'Technology', href: './blog.html' }
           ]
         }),
 
