@@ -67,7 +67,7 @@
     '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
     '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   // Same formula as the live calculator: room nights booked over 30 days / (rooms x 30), rounded down; "..." when it can't be worked out.
   function occupancyRate(nights, rooms) {
     var n = parseFloat(nights), r = parseFloat(rooms);

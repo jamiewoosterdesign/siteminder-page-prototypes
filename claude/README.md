@@ -42,7 +42,7 @@ Eleven siteminder.com pages rebuilt as standalone HTML with the live SiteMinder 
 | Occupancy calculator | `occ-article` | No long-form prose component. |
 | Downloads | `dl-list` | No listing card that shows image + title + description + link at the image's own ratio. |
 | Careers: jobs | `jobs-board` | No filterable, grouped list of linked rows; `Directory` needs logos and has no href or grouping. |
-| Case studies | `cs-list` | No archive list (horizontal card + excerpt + search + pagination). |
+| Case studies | `cs-list` | No archive list (horizontal card + excerpt + pagination). Search is the kit SubNav `search` option, inline on the Regions row. |
 | Blog | `blog-posts` | `ArticleCards` has no excerpt, crops images, no linked heading; `MediaCards` has no href. |
 | Download detail | `bdc-body` | No article body + sticky lead form layout. |
 | Blog post | `post` | No article body + sidebar layout. |

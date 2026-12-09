@@ -30,7 +30,7 @@
     '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
     '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var MAIN = [
     { icon: UI('mail'), title: 'Investor relations: get in touch', text: 'siteminder.com/investor-relations/get-in-touch/', href: '/claude/investors-get-in-touch.html' },
     { icon: UI('chart'), title: 'Occupancy rate calculator', text: 'siteminder.com/calculate-your-occupancy-rate/', href: '/claude/occupancy-calculator.html' },

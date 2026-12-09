@@ -10,10 +10,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Custom section: case study list (search + horizontal story cards). Nothing in the kit is a vertical
+/* Custom section: case study list (horizontal story cards; search lives in the SubNav). Nothing in the kit is a vertical
    list of link cards with image beside title, excerpt and "Read more" at the image's own aspect ratio. */
 .cs-list { background: var(--bg-primary); }
-.cs-list-search { display: flex; justify-content: center; margin-bottom: var(--spacing-5xl); }
 .cs-list-items { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: flex; flex-direction: column; gap: var(--spacing-3xl); }
 .cs-card { display: grid; grid-template-columns: 316px 1fr; gap: var(--spacing-4xl); align-items: start; padding: var(--spacing-3xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); text-decoration: none; color: inherit; transition: box-shadow .2s ease, border-color .2s ease; }
 .cs-card:hover { border-color: var(--border-primary); box-shadow: var(--shadow-md); }
@@ -53,7 +52,7 @@
     '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
     '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var link = function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); };
 
   var IMG = '/claude/media/case-studies/';
@@ -129,14 +128,12 @@
           h('span', { className: 'cs-card-more' }, 'Read more'))));
   }
 
-  function StudyList() {
-    var st = React.useState(''), q = st[0], setQ = st[1];
+  function StudyList(p) {
+    var q = p.q;
     var needle = q.trim().toLowerCase();
     var shown = STUDIES.filter(function (s) { return !needle || (s.title + ' ' + s.text).toLowerCase().indexOf(needle) !== -1; });
     return h('section', { className: 'cs-list sm-pad-80' },
       h('div', { className: 'sm-container' },
-        h('div', { className: 'cs-list-search', role: 'search' },
-          h(S.InputField, { label: 'Search', placeholder: 'Search', type: 'search', iconLeading: H.I.search, value: q, onChange: function (e) { setQ(e.target.value); } })),
         shown.length
           ? h('ul', { className: 'cs-list-items' }, shown.map(function (s, i) { return h(StudyCard, { key: s.path, s: s, i: i }); }))
           : h('p', { className: 'cs-list-empty', role: 'status' }, 'No results'),
@@ -145,12 +142,13 @@
   }
 
   function PageContent() {
+    var st = React.useState(''), q = st[0], setQ = st[1];
     return h(S.Page, { brand: 'corporate' },
       h(S.PageHero, { layout: 'centered', title: 'Case Studies',
         text: 'With SiteMinder, rooms are booked, inventory is updated, margins are maximised and hoteliers tend to guests, not technology. Read these hotel case studies to see how some of our customers achieved their potential.',
         actions: [btn('tour', 'primary', 'Take a product tour', { href: link('/watch-demo/') }), btn('contact', 'secondary', 'Contact us', { href: link('/contact/') })] }),
-      h(S.SubNav, { title: 'Regions', label: 'Regions', items: REGIONS }),
-      h(StudyList)
+      h(S.SubNav, { label: 'Regions', items: REGIONS, search: { label: 'Search case studies', placeholder: 'Search', value: q, onChange: setQ } }),
+      h(StudyList, { q: q })
     );
   }
 

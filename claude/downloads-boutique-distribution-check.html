@@ -63,7 +63,7 @@
     '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   // The kit also passes absolute URLs (e.g. https://authx.siteminder.com/) through the resolver: leave those as they are.
-  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var link = function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); };
 
   var IMG = '/claude/media/download-boutique-distribution-check/';

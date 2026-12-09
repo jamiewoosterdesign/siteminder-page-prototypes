@@ -60,7 +60,7 @@
     '/case-studies/minor-hotels-qatar-properties/': '/claude/case-study-minor-hotels-qatar-properties.html',
     '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var link = function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); };
 
   var IMG = '/claude/media/downloads/';
