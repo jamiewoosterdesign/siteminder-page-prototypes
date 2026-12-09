@@ -26,11 +26,7 @@
 .post-body li::marker { color: var(--text-brand-secondary); }
 
 .post-share { margin-bottom: var(--spacing-5xl); }
-.post-share h4 { margin: 0 0 var(--spacing-lg); font: 600 16px/24px var(--font-body); color: var(--text-primary); }
-.post-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); }
-.post-share-row a.post-share-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--bg-brand-solid); }
-.post-share-row a.post-share-icon img { width: 18px; height: 18px; }
-.post-share-row a.post-share-badge img { display: block; width: 150px; height: auto; }
+.post-share-badge img { display: block; width: 150px; height: auto; }
 
 .post-toc { margin: var(--spacing-5xl) 0; padding: var(--spacing-4xl); border-radius: var(--radius-xl); background: var(--bg-secondary); }
 .post-toc p { margin: 0 0 var(--spacing-xl); font: 400 20px/28px var(--font-display); color: var(--text-primary); }
@@ -120,20 +116,15 @@
   var POST_TITLE = 'How to check and fix what AI says about your hotel';
 
   function Share() {
-    function icon(href, label, file) {
-      return h('a', { key: file, className: 'post-share-icon', href: href, target: '_blank', rel: 'noopener', 'aria-label': label, title: label }, h('img', { src: IMG + file, alt: '' }));
-    }
-    return h('div', { className: 'post-share' },
-      h('h4', null, 'Share this'),
-      h('div', { className: 'post-share-row' },
-        icon('https://www.facebook.com/sharer/sharer.php?u=' + POST_URL + '&quote=' + encodeURIComponent(POST_TITLE), 'Share on Facebook', 'share-facebook.svg'),
-        icon('https://twitter.com/intent/tweet?url=' + POST_URL + '&text=' + encodeURIComponent(POST_TITLE), 'Share on X (Twitter)', 'share-x.svg'),
-        icon('https://www.linkedin.com/shareArticle?mini=true&url=' + POST_URL + '&title=' + encodeURIComponent(POST_TITLE), 'Share on LinkedIn', 'share-linkedin.svg'),
-        icon('mailto:?subject=' + encodeURIComponent(POST_TITLE) + '&body=' + encodeURIComponent(POST_TITLE) + '%0A' + POST_URL, 'Share by email', 'share-email.svg'),
-        h('a', { className: 'post-share-badge', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
-          h('img', { src: IMG + 'google-preferred-source.png', width: 338, height: 107, alt: 'Add How to check and fix what AI says about your hotel as a preferred source on Google' }))
-      )
-    );
+    var t = encodeURIComponent(POST_TITLE);
+    return h(S.SocialIcons, { className: 'post-share', label: 'Share this', items: [
+      { network: 'facebook', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + POST_URL + '&quote=' + t },
+      { network: 'x', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + POST_URL + '&text=' + t },
+      { network: 'linkedin', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + POST_URL + '&title=' + t },
+      { network: 'email', label: 'Share by email', href: 'mailto:?subject=' + t + '&body=' + t + '%0A' + POST_URL }
+    ] },
+      h('a', { className: 'post-share-badge', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
+        h('img', { src: IMG + 'google-preferred-source.png', width: 338, height: 107, alt: 'Add How to check and fix what AI says about your hotel as a preferred source on Google' })));
   }
 
   function Toc() {

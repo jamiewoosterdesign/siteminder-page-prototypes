@@ -23,13 +23,7 @@
 .bdc-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); max-width: 640px; }
 .bdc-copy p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
 .bdc-copy p strong { color: var(--text-primary); font-weight: 600; }
-.bdc-share { display: flex; flex-direction: column; gap: var(--spacing-lg); margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
-.bdc-share h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
-.bdc-share ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); margin: 0; padding: 0; list-style: none; }
-.bdc-share-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--bg-brand-solid); }
-.bdc-share-icon img { display: block; width: 16px; height: 16px; }
-.bdc-share-icon:hover { background: var(--bg-brand-solid_hover); }
-.bdc-share-icon:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.bdc-share { margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
 .bdc-form { position: sticky; top: 96px; }
 @media (max-width: 1100px) { .bdc-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
 @media (max-width: 900px) {
@@ -74,25 +68,18 @@
   var JOBS = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];
 
   var SHARE = [
-    { icon: 'share-facebook.svg', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '&quote=' + encodeURIComponent(TITLE) },
-    { icon: 'share-x.svg', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(TITLE) },
-    { icon: 'share-linkedin.svg', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(TITLE) },
-    { icon: null, label: 'Share via Email', href: 'mailto:?subject=' + encodeURIComponent(TITLE) + '&body=' + encodeURIComponent(TITLE + '\n' + PAGE_URL) }
+    { network: 'facebook', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '&quote=' + encodeURIComponent(TITLE) },
+    { network: 'x', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(TITLE) },
+    { network: 'linkedin', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(TITLE) },
+    { network: 'email', label: 'Share via Email', href: 'mailto:?subject=' + encodeURIComponent(TITLE) + '&body=' + encodeURIComponent(TITLE + '\n' + PAGE_URL) }
   ];
 
   function DownloadBody() {
     return h('section', { className: 'bdc-body', 'aria-label': 'About this download' },
       h('div', { className: 'sm-container bdc-grid' },
         h('div', { className: 'bdc-copy' },
-          h('div', { className: 'bdc-share' },
-            h('h2', null, 'Share this'),
-            h('ul', null,
-              SHARE.map(function (s) {
-                return h('li', { key: s.label },
-                  h('a', { className: 'bdc-share-icon', href: s.href, title: s.label, 'aria-label': s.label, target: '_blank', rel: 'noopener noreferrer' },
-                    s.icon ? h('img', { src: IMG + s.icon, alt: '', width: 16, height: 16 }) : h('span', { style: { color: 'var(--text-white)', display: 'inline-flex' } }, H.UI('mail', 16))));
-              }),
-              h('li', null, h('a', { className: 'sm-text-link', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }, 'Add The 3-step boutique distribution check [Free download] as a preferred source on Google')))),
+          h(S.SocialIcons, { className: 'bdc-share', label: 'Share this', items: SHARE },
+            h('a', { className: 'sm-text-link', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }, 'Add The 3-step boutique distribution check [Free download] as a preferred source on Google')),
           h('p', null, 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.'),
           h('p', null, 'It covers:'),
           h(S.CheckList, { size: 'md', items: ['Your channel mix and discoverability', 'Your pricing and revenue readiness', 'Your tech stack and operational efficiency'] }),

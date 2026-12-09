@@ -31,7 +31,7 @@ Eleven siteminder.com pages rebuilt as standalone HTML with the live SiteMinder 
 - Investor FAQ answers start collapsed (kit `Faq` is accordion-only); on live they are all open.
 - Events uses a 3-up card grid; live uses image-left rows (the kit has no list-row card).
 - The careers job list is a snapshot of the live Ashby feed on 7 December 2026, so it will go stale. Each role links to its external Ashby page.
-- Share links on the case study and FITUR event pages are text labels, because the kit has no social icons. The blog post and download detail pages use the live share SVGs.
+- Every share row (blog post, case study, download detail, FITUR event) is the kit's `SocialIcons` (mono: white on SiteMinder blue), with the live pages' share labels as each icon's accessible name and the Google preferred-source link after the icons (a badge image, except on the download detail page, where it is a text link as on the live page). On the case study and the event, the live pages' text links became icons.
 - Live quirks reproduced word for word: the blog post byline really reads "By juhlian.pimping@siteminder.com", and the FITUR banner and body copy give different stand numbers and dates.
 
 ## Custom sections (nothing in the kit fitted)
@@ -60,11 +60,12 @@ Eleven siteminder.com pages rebuilt as standalone HTML with the live SiteMinder 
 5. `/download/src/FormControls.jsx`, linked from FormControls.md, returns 404 (reported by one agent; not re-checked).
 
 **Missing components (each needed by several of these pages)**
-- **Article / rich-text body** (h2–h4, paragraphs, lists, inline links, figures, blockquote, callout), plus a **main + sidebar** layout, an **article meta / byline** and a **share row**. The blog post, case study, event, download detail and calculator pages all needed one.
+- **Article / rich-text body** (h2–h4, paragraphs, lists, inline links, figures, blockquote, callout), plus a **main + sidebar** layout and an **article meta / byline** (the share row is now the kit's `SocialIcons`). The blog post, case study, event, download detail and calculator pages all needed one.
 - **Listing / archive card:** image (at its own ratio) + title + excerpt + date/meta + Read more, in a grid or as horizontal rows, with linked category filters and link-based pagination. Downloads, events, blog and case studies all hand-built this.
 - **Calculator / interactive tool** block.
 - **Full-width linked promo banner** (image or video at its own ratio).
-- **Social icons** (Facebook, X, LinkedIn, Instagram, YouTube, email), plus calendar, location-pin and chevron-right icons. `SiteFooter` draws the social icons internally but doesn't expose them.
+- ~~**Social icons**~~: now in the kit as `SocialIcons` (added 9 Dec 2026, mono / white / brand). Still missing: calendar, location-pin and chevron-right icons.
+- ~~**Link colour in copy**~~: a plain link inside copy used to fall back to the browser's blue and visited purple ("Posted in Resources" on the blog post). Fixed in the kit on 9 Dec 2026: plain links are now `text-link` blue.
 
 **Component limits**
 - `MediaCards` items take no `href`; `ArticleCards` has no excerpt or meta field, its heading falls back to the invented "Latest news.", and it crops to 424/270 and 16/10 with `object-fit: cover`. Fixed-ratio crops on `MediaCards` / `ArticleCards` / `FeatureCards` cut text baked into banners.

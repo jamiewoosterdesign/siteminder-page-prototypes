@@ -19,18 +19,16 @@
 .csd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--spacing-7xl); align-items: start; }
 .csd-body { font-family: var(--font-body); font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
 .csd-body p { margin: 0 0 var(--spacing-3xl); }
-.csd-body p a, .csd-share ul a { color: var(--text-link); text-decoration: underline; }
-.csd-body p a:hover, .csd-share ul a:hover { color: var(--text-link_hover); }
+.csd-body p a { color: var(--text-link); text-decoration: underline; }
+.csd-body p a:hover { color: var(--text-link_hover); }
 .csd-body strong { font-weight: 600; color: var(--text-primary); }
 .csd-body h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 40px; letter-spacing: -0.01em; color: var(--text-primary); margin: var(--spacing-6xl) 0 var(--spacing-3xl); }
 .csd-figure { margin: var(--spacing-5xl) 0; }
 .csd-figure img { display: block; width: auto; max-width: 100%; height: auto; border-radius: var(--radius-xl); }
 .csd-quote { margin: var(--spacing-4xl) 0; padding: var(--spacing-md) 0 var(--spacing-md) var(--spacing-3xl); border-left: 4px solid var(--border-brand); font-family: var(--font-display); font-size: 24px; line-height: 32px; color: var(--text-primary); }
 .csd-quote p { margin: 0; }
-.csd-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-lg) var(--spacing-3xl); padding-bottom: var(--spacing-3xl); margin-bottom: var(--spacing-4xl); border-bottom: 1px solid var(--border-secondary); }
-.csd-share h4 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--text-primary); }
-.csd-share ul { display: flex; flex-wrap: wrap; gap: var(--spacing-md) var(--spacing-xl); margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; }
-.csd-share img { display: block; width: 150px; height: auto; }
+.csd-share { padding-bottom: var(--spacing-3xl); margin-bottom: var(--spacing-4xl); border-bottom: 1px solid var(--border-secondary); }
+.csd-share-badge img { display: block; width: 150px; height: auto; }
 .csd-cta { margin-top: var(--spacing-6xl); padding: var(--spacing-5xl); border-radius: var(--radius-3xl); background: var(--bg-brand-secondary); }
 .csd-cta h2 { margin-top: 0; }
 .csd-cta .sm-checklist { margin: 0 0 var(--spacing-4xl); padding: 0; }
@@ -88,17 +86,15 @@
   function fig(k, src, w, hh) { return h('figure', { key: k, className: 'csd-figure' }, h('img', { src: IMG + src, alt: '', width: w, height: hh, loading: 'lazy' })); }
 
   function Share() {
-    var links = [
-      ['Share on Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE_URL + '&quote=' + enc(TITLE)],
-      ['Share on X (Twitter)', 'https://twitter.com/intent/tweet?url=' + PAGE_URL + '&text=' + enc(TITLE)],
-      ['Share on LinkedIn', 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE_URL + '&title=' + enc(TITLE)],
-      ['Share via Email', 'mailto:?subject=' + enc(TITLE) + '&body=' + enc(TITLE) + '%0A' + PAGE_URL]
-    ];
     return h('div', { className: 'csd-share' },
-      h('h4', null, 'Share this'),
-      h('ul', null, links.map(function (l) { return h('li', { key: l[0] }, a(l[1], l[0], true)); })),
-      h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener', 'aria-label': 'Add ' + TITLE + ' as a preferred source on Google' },
-        h('img', { src: IMG + 'google-preferred-source-badge.png', alt: 'Add ' + TITLE + ' as a preferred source on Google', width: 338, height: 107 })));
+      h(S.SocialIcons, { label: 'Share this', layout: 'inline', items: [
+        { network: 'facebook', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE_URL + '&quote=' + enc(TITLE) },
+        { network: 'x', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + PAGE_URL + '&text=' + enc(TITLE) },
+        { network: 'linkedin', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE_URL + '&title=' + enc(TITLE) },
+        { network: 'email', label: 'Share via Email', href: 'mailto:?subject=' + enc(TITLE) + '&body=' + enc(TITLE) + '%0A' + PAGE_URL }
+      ] },
+        h('a', { className: 'csd-share-badge', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
+          h('img', { src: IMG + 'google-preferred-source-badge.png', alt: 'Add ' + TITLE + ' as a preferred source on Google', width: 338, height: 107 }))));
   }
 
   function Article() {

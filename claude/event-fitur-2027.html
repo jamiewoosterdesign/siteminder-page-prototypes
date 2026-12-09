@@ -19,9 +19,6 @@
 .evt-facts a { color: var(--text-brand-secondary); }
 .evt-list { margin: 0 0 var(--spacing-3xl); }
 .evt-share { margin-top: var(--spacing-4xl); padding-top: var(--spacing-4xl); border-top: 1px solid var(--border-secondary); }
-.evt-share h4 { margin: 0 0 var(--spacing-lg); font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
-.evt-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xl); }
-.evt-share-row a.evt-net { font-size: 16px; line-height: 24px; color: var(--text-brand-secondary); }
 .evt-badge { display: block; width: 150px; height: auto; }
 .evt-links { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin-top: var(--spacing-4xl); }
 .evt-form { position: sticky; top: 96px; }
@@ -59,10 +56,10 @@
 
   var PAGE = 'https://www.siteminder.com/events/fitur-2027/';
   var SHARE = [
-    { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE + '&quote=Fitur' },
-    { label: 'Twitter', href: 'https://twitter.com/intent/tweet?url=' + PAGE + '&text=Fitur' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE + '&title=Fitur' },
-    { label: 'Email', href: 'mailto:?subject=Fitur&body=Fitur%0A' + PAGE }
+    { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE + '&quote=Fitur' },
+    { network: 'x', label: 'Twitter', href: 'https://twitter.com/intent/tweet?url=' + PAGE + '&text=Fitur' },
+    { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE + '&title=Fitur' },
+    { network: 'email', label: 'Email', href: 'mailto:?subject=Fitur&body=Fitur%0A' + PAGE }
   ];
 
   function EventDetails() {
@@ -80,12 +77,9 @@
           ] })),
           h('p', null, 'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you.'),
           h('p', null, 'Complete the form to book your appointment.'),
-          h('div', { className: 'evt-share' },
-            h('h4', null, 'Share this'),
-            h('div', { className: 'evt-share-row' },
-              SHARE.map(function (s) { return h('a', { key: s.label, className: 'evt-net', href: s.href, target: '_blank', rel: 'noopener' }, s.label); }),
-              h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
-                h('img', { className: 'evt-badge', src: '/claude/media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add Fitur as a preferred source on Google' })))),
+          h(S.SocialIcons, { className: 'evt-share', label: 'Share this', items: SHARE },
+            h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
+              h('img', { className: 'evt-badge', src: '/claude/media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add Fitur as a preferred source on Google' }))),
           h('div', { className: 'evt-links' },
             h(S.Button, { hierarchy: 'primary', size: 'cta', href: '/claude/blog.html' }, 'Explore our resources'),
             h(S.Button, { hierarchy: 'secondary', size: 'cta', href: '/claude/events.html' }, 'See all events'))),
