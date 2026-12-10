@@ -56,7 +56,7 @@ Eleven siteminder.com pages rebuilt as standalone HTML with the live SiteMinder 
 1. **The starter's link resolver breaks absolute URLs.** `SiteNav` and `SiteFooter` pass absolute URLs (authx Log in, App Store, Billing, Preferences, every social link) through `setLinkResolver`. The starter's `'https://www.siteminder.com' + path` turns them into `https://www.siteminder.comhttps://…`. Any page copied from the starter ships 9 broken links. Fix the starter, or have the kit only resolve paths that start with `/`.
 2. **`btn()` / `Button` only resolve hrefs for Get started and Watch demo.** Any other button given a site path (`{ href: '/contact/' }`) renders the raw relative href, so it breaks off the live domain.
 3. **`INVESTOR_NAV` doesn't match live:** wrong hrefs for Get in touch (`/investor-relations/contact/`), ESG and ASX announcements, plus sentence-case labels and descriptions the live menu doesn't have.
-4. **`index.d.ts` is behind the docs:** `MediaFrameProps` is missing `ratio`, `force`, `layers` and `frame`; `SubNav` is missing `title` and `href`; `FormCardField.type` doesn't allow `number`.
+4. **`index.d.ts` is behind the docs:** `MediaFrameProps` is missing `ratio`, `force`, `layers` and `frame`; `SubNav` is missing `title` and `href`. (`FormCardField.type` now allows `number` and `textarea`.)
 5. `/download/src/FormControls.jsx`, linked from FormControls.md, returns 404 (reported by one agent; not re-checked).
 
 **Missing components (each needed by several of these pages)**
@@ -71,7 +71,7 @@ Eleven siteminder.com pages rebuilt as standalone HTML with the live SiteMinder 
 - `MediaCards` items take no `href`; `ArticleCards` has no excerpt or meta field, its heading falls back to the invented "Latest news.", and it crops to 424/270 and 16/10 with `object-fit: cover`. Fixed-ratio crops on `MediaCards` / `ArticleCards` / `FeatureCards` cut text baked into banners.
 - `Pagination` renders buttons only (no `href`), always shows page ±1 and adds Previous/Next labels.
 - `InputField` / `SelectField` are capped at 320px with no full-width option and no visually-hidden label. `SelectField` greys a real `''` "All" option as a placeholder.
-- `FormCard` has no default value for selects, no required consent and no docs on the pre-ticked consent box; its default `doneText` is kit copy.
+- `FormCard` now has style variants (fixed in the kit, 10 Dec). The pages use `tint` (download), `dark` (event) and `white` (blog and case study sidebars); the pink → blue bar is the `partners` variant, for partner pages only. It still has no default value for selects, no required consent and no docs on the pre-ticked consent box; its default `doneText` is kit copy.
 - `Faq` has no expanded/static mode and no inline-link style. `SubNav` has no centred variant and no mobile-only title. `IconCards` actions always sit above the cards. `CtaBand` has no media, navy or checklist variant. `PageHero` centered drops the spacing between multi-paragraph text and has no 2-up cards.
 - **No closer for pages without CTA copy.** Rule 6 expects `CtaBand`, but listing, article and event pages on the live site end without one.
 - Type sizes aren't CSS variables, so custom sections hard-code px values from the type scale.

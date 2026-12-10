@@ -143,11 +143,12 @@
   function Sidebar() {
     return h('aside', { className: 'csd-side', 'aria-label': 'Newsletter and demo' },
       h(S.FormCard, {
+        variant: 'white',
         title: 'Subscribe to the SiteMinder Industry Newsletter',
         text: 'Get the latest trends and advice delivered straight to your inbox',
         fields: [
           { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
-          { name: 'Country', label: 'Select your Country', type: 'select', options: COUNTRIES }
+          { name: 'Country', label: 'Country', type: 'select', placeholder: 'Select your country', options: COUNTRIES }
         ],
         consent: ['By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our ', a('https://siteminder.com/legal/privacy', 'privacy policy', true), '. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.'],
         submitLabel: 'Subscribe',

@@ -85,14 +85,15 @@
             h(S.Button, { hierarchy: 'secondary', size: 'cta', href: '/claude/events.html' }, 'See all events'))),
         h('div', { className: 'evt-form' },
           h(S.FormCard, {
+            variant: 'dark',
             title: 'Book an appointment',
             fields: [
-              { name: 'FirstName', label: 'First Name', autoComplete: 'given-name' },
-              { name: 'LastName', label: 'Last Name', autoComplete: 'family-name' },
+              { name: 'FirstName', label: 'First name', half: true, autoComplete: 'given-name' },
+              { name: 'LastName', label: 'Last name', half: true, autoComplete: 'family-name' },
               { name: 'Email', label: 'Email', type: 'email', autoComplete: 'email' },
-              { name: 'Phone', label: 'Phone Number', type: 'tel', autoComplete: 'tel' },
+              { name: 'Phone', label: 'Phone number', type: 'tel', autoComplete: 'tel' },
               { name: 'Company', label: 'Company name', autoComplete: 'organization' },
-              { name: 'Country', label: 'Select your Country', type: 'select', options: COUNTRIES }
+              { name: 'Country', label: 'Country', type: 'select', placeholder: 'Select your country', options: COUNTRIES }
             ],
             consent: 'By clicking you agree to allow SiteMinder and its partners to periodically send you newsletters, webinar invites, industry thought leadership and offers, and otherwise use your data in accordance with our privacy policy. You can withdraw your consent at any time by clicking unsubscribe on all SiteMinder or partner emails.',
             submitLabel: 'Submit',
