@@ -14,7 +14,7 @@
    MediaCards crops to 424x250 and takes no href. Download banners carry baked-in text (~2.6:1), so they
    are shown at their own aspect ratio here. Mirrors the live layout: 4 featured cards 2-up, then the rest as
    image-left rows. Built from kit tokens, sm-container and sm-text-link. */
-.dl-list { padding-block: var(--spacing-7xl) var(--spacing-9xl); font-family: var(--font-body); }
+.dl-list { padding-block: var(--spacing-7xl) 0; font-family: var(--font-body); }
 .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
 .dl-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .dl-card:hover { transform: translateY(-2px); box-shadow: var(--elevation-2-card); }
@@ -31,7 +31,7 @@
 .dl-pager { display: flex; justify-content: center; margin-top: var(--spacing-7xl); }
 
 @media (max-width: 760px) {
-  .dl-list { padding-block: var(--spacing-4xl) var(--spacing-7xl); }
+  .dl-list { padding-block: var(--spacing-4xl) 0; }
   .dl-grid { grid-template-columns: 1fr; }
   .dl-rows .dl-card { grid-template-columns: 1fr; }
   .dl-rows .dl-card img { width: 100%; margin-left: 0; border-radius: 0; }
@@ -114,7 +114,8 @@
         { label: 'eBooks', href: '/downloads-category/ebooks/' },
         { label: 'Infographics', href: '/downloads-category/infographics/' },
         { label: 'Videos', href: '/downloads-category/videos/' }] }),
-      h(DownloadList)
+      h(DownloadList),
+      h(S.CtaBand, { title: 'Unlock the full revenue potential of your hotel.', text: 'See how SiteMinder helps you attract the right guests, at the right price, every time.' })
     );
   }
 

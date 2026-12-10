@@ -11,11 +11,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
+/* Corporate rule: headlines in solid corporate grey (the kit's own Corporate headline fill), not the live multiline H1 gradient. */
+.csd-page { --site-h1-fill: linear-gradient(var(--text-primary), var(--text-primary)); --headline-fill-home: linear-gradient(var(--text-primary), var(--text-primary)); }
 /* Hero meta line link (content passed into PageHero text, not a kit restyle). */
 .csd-meta-link { color: var(--text-link); text-decoration: none; }
 .csd-meta-link:hover { color: var(--text-link_hover); text-decoration: underline; }
 /* Custom section: case study article body + sidebar (the kit has no long-form article / post layout). Built from kit tokens. */
-.csd-article { padding-top: var(--spacing-5xl); padding-bottom: var(--spacing-8xl); }
+.csd-article { padding-top: var(--spacing-5xl); padding-bottom: var(--spacing-5xl); }
 .csd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--spacing-7xl); align-items: start; }
 .csd-body { font-family: var(--font-body); font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
 .csd-body p { margin: 0 0 var(--spacing-3xl); }
@@ -29,10 +31,6 @@
 .csd-quote p { margin: 0; }
 .csd-share { padding-bottom: var(--spacing-3xl); margin-bottom: var(--spacing-4xl); border-bottom: 1px solid var(--border-secondary); }
 .csd-share-badge img { display: block; width: 150px; height: auto; }
-.csd-cta { margin-top: var(--spacing-6xl); padding: var(--spacing-5xl); border-radius: var(--radius-3xl); background: var(--bg-brand-secondary); }
-.csd-cta h2 { margin-top: 0; }
-.csd-cta .sm-checks { margin: 0 0 var(--spacing-4xl); padding: 0; }
-.csd-cta-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); }
 .csd-side { display: flex; flex-direction: column; gap: var(--spacing-4xl); }
 .csd-side-img { display: block; }
 .csd-side-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); }
@@ -43,13 +41,11 @@
   .csd-side { max-width: 560px; }
 }
 @media (max-width: 760px) {
-  .csd-article { padding-top: var(--spacing-4xl); padding-bottom: var(--spacing-6xl); }
+  .csd-article { padding-top: var(--spacing-4xl); padding-bottom: var(--spacing-4xl); }
   .csd-body { font-size: 16px; line-height: 24px; }
   .csd-body h2 { font-size: 28px; line-height: 36px; margin-top: var(--spacing-5xl); }
   .csd-quote { font-size: 20px; line-height: 30px; padding-left: var(--spacing-xl); }
-  .csd-cta { padding: var(--spacing-3xl); }
-  .csd-cta-actions { flex-direction: column; align-items: stretch; }
-}
+    }
 </style>
 </head>
 <body>
@@ -57,7 +53,7 @@
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, MA = H.MA, UI = H.UI, KI = H.KI;
 
   var LOCAL = {
     '/investor-relations/get-in-touch/': '/claude/investors-get-in-touch.html',
@@ -112,7 +108,6 @@
       p('o4', 'The team manages all five of its Minor Hotels’ properties in Qatar through SiteMinder’s platform, allowing for greater control and flexibility when setting distribution and revenue strategies.'),
       p('o5', '“It is easy to switch between the different properties, which makes it much simpler when we need to check rates, availability, or make changes across our hotels,” says Mohammad.'),
       h('blockquote', { className: 'csd-quote' }, h('p', null, '“Having everything accessible from one platform is definitely a big advantage for our team.”')),
-      fig('f2', 'restaurant.avif', 1130, 500),
 
       h('h2', null, 'Quick, simple support when it’s needed'),
       p('s1', 'Mohammad rates SiteMinder’s support team highly, while also relying on the AI chatbot for quick responses.'),
@@ -125,18 +120,7 @@
       p('k3', '“Overall, my experience has been very positive, and it has made our distribution operations much easier and more streamlined.”'),
       p('k4', 'Mohammad would definitely recommend SiteMinder to hotels looking for a reliable distribution solution.'),
       p('k5', '“The platform, the ease of switching between our five properties, and the helpful support team make our daily work much easier. We are happy with the service and the partnership.”'),
-      p('k6', h('em', null, 'Thank you, Mohammad, for your generous feedback and we look forward to continuing to support the team in improving results for the business.')),
-
-      h('div', { className: 'csd-cta' },
-        h('h2', null, 'Run every property from one platform, like Minor Hotels in Qatar'),
-        p('c1', 'Five hotels across Qatar, one SiteMinder login. Minor Hotels’ team switches between Al Najada, Banana Island Resort, Souq Waqif and Souq Al Wakra to check rates and make changes, without juggling separate systems. Your portfolio can work the same way.'),
-        h(S.CheckList, { size: 'sm', items: [
-          [h('strong', { key: 'b' }, 'Switch between properties with ease:'), ' Check rates, availability and restrictions across every hotel in your group from a single platform.'],
-          [h('strong', { key: 'b' }, 'Manage every channel in one place:'), ' Use SiteMinder’s channel manager to update your distribution channels together, and save time in the daily routine.'],
-          [h('strong', { key: 'b' }, 'Get quick help when you need it:'), ' Reach a responsive support team and AI chatbot whenever a question or issue comes up.']] }),
-        h('div', { className: 'csd-cta-actions' },
-          btn('g', 'primary', 'Get started'),
-          btn('w', 'secondary', 'Watch a demo', { href: SM + '/watch-demo/' })))
+      p('k6', h('em', null, 'Thank you, Mohammad, for your generous feedback and we look forward to continuing to support the team in improving results for the business.'))
     );
   }
 
@@ -165,7 +149,7 @@
   }
 
   function PageContent() {
-    return h(S.Page, { brand: 'corporate' },
+    return h('div', { className: 'csd-page' }, h(S.Page, { brand: 'corporate' },
       h(S.SubNav, { label: 'Resources', items: [
         { label: 'All Articles', href: '/r/' },
         { label: 'Revenue Management', href: '/r/hotel-distribution/hotel-revenue-management/' },
@@ -180,9 +164,36 @@
         text: [h(React.Fragment, { key: 'm' }, 'Posted in ', h('a', { href: '/claude/case-studies.html', className: 'csd-meta-link' }, 'Case Studies'), '  Last updated 4/12/2026')],
         media: h(S.MediaFrame, { photo: IMG + 'hero-pool.avif', size: 'photo', ratio: '1920 / 1000', alt: '' }) }),
 
+      /* Customer quote up front, before the article copy (kit QuoteSplit). */
+      h(S.QuoteSplit, {
+        photo: IMG + 'restaurant.avif',
+        photoAlt: 'All-day dining restaurant at Al Najada Doha Hotel Apartments by Oaks',
+        quote: '“SiteMinder has been a great partner for managing our hotel distribution. It provides a reliable and user-friendly way to manage rates, availability, and multiple distribution channels from one platform. It saves us a lot of time in our daily work.”',
+        name: 'Mohammad Ashraf',
+        role: 'Assistant eCommerce Manager at Al Najada Doha Hotel Apartments by Oaks'
+      }),
+
       h('section', { className: 'csd-article' },
-        h('div', { className: 'sm-container csd-grid' }, h(Article), h(Sidebar)))
-    );
+        h('div', { className: 'sm-container csd-grid' }, h(Article), h(Sidebar))),
+
+      /* Product animation under the copy: AS16 Portfolio at a glance (multi-property). force shows it under Corporate. */
+      h(S.FeatureRow, {
+        align: 'start',
+        title: 'Run every property from one platform, like Minor Hotels in Qatar',
+        text: 'Five hotels across Qatar, one SiteMinder login. Minor Hotels’ team switches between Al Najada, Banana Island Resort, Souq Waqif and Souq Al Wakra to check rates and make changes, without juggling separate systems. Your portfolio can work the same way.',
+        items: [
+          { icon: UI('building'), title: 'Switch between properties with ease', text: 'Check rates, availability and restrictions across every hotel in your group from a single platform.' },
+          { icon: KI('globe'), title: 'Manage every channel in one place', text: 'Use SiteMinder’s channel manager to update your distribution channels together, and save time in the daily routine.' },
+          { icon: UI('comms'), title: 'Get quick help when you need it', text: 'Reach a responsive support team and AI chatbot whenever a question or issue comes up.' }
+        ],
+        media: MA('AS16', { force: true, photo: IMG + 'apartment-living-room.avif', alt: 'Portfolio at a glance across multiple properties' })
+      }),
+
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Rates, availability and every channel, managed from one platform.'
+      })
+    ));
   }
 
   ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));

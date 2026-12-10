@@ -11,6 +11,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
+/* User rule for corporate pages: titles are solid corporate grey, never a gradient.
+   Token-level override only (the kit hero reads --headline-fill); no kit component CSS is touched. */
+:root, [data-theme="corporate"] { --headline-fill: linear-gradient(var(--text-primary), var(--text-primary)); }
 /* Custom section: job listings (filter bar + roles grouped by department).
    No kit component lists linked rows grouped under headings with dropdown filters
    (Directory is a logo-card grid with search and no item links). Built from kit tokens,
@@ -155,8 +158,15 @@
 
   function PageContent() {
     return h(S.Page, { brand: 'corporate' },
-      h(S.PageHero, { layout: 'centered', title: 'Careers at SiteMinder', text: 'Join us as we continue to grow as the world’s leading revenue platform for hotels.' }),
-      h(JobsBoard)
+      // Hero matches the live Careers page (kit 'careersmain' template): split PageHero with the PhotoColumns gallery.
+      h(S.PageHero, {
+        layout: 'split',
+        title: 'Careers at SiteMinder',
+        text: 'Join us as we continue to grow as the world’s leading revenue platform for hotels.',
+        media: h(S.PhotoColumns, { photos: [M('careers/team-01.webp'), M('careers/team-02.webp'), M('careers/sales-team-at-work.webp'), M('careers/team-04.webp'), M('careers/team-05.webp'), M('careers/culture.webp')] })
+      }),
+      h(JobsBoard),
+      h(S.CtaBand, { title: 'Behind every growing hotel is a team growing with it.', text: 'Come be part of the team shaping the future of hotel technology.' })
     );
   }
 

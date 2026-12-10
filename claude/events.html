@@ -9,6 +9,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+  /* Events list sits on plain white: only the hero keeps the kit's blue page-top fade. */
+  .ev-list { background: var(--base-white); }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -46,7 +50,7 @@
       h(S.PageHero, { layout: 'centered', title: 'Events', text: 'Join us, online or offline, for local guidance, expertise and insights.' }),
 
       // Event cards. MediaFrame keeps the banners' own 1340 / 698 ratio so no baked-in text is cropped.
-      h(S.MediaCards, { items: EVENTS.map(function (e) {
+      h(S.MediaCards, { className: 'ev-list', items: EVENTS.map(function (e) {
         return {
           media: h('a', { href: e.href, 'aria-label': e.title }, h(S.MediaFrame, { size: 'card', ratio: '1340 / 698', photo: e.img, alt: e.title + ' event banner' })),
           title: h('a', { href: e.href, style: { color: 'inherit', textDecoration: 'none' } }, e.title),

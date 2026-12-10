@@ -84,7 +84,10 @@
         { q: 'When did SiteMinder Limited list on the ASX?', a: 'We began trading on the ASX on Monday, 8 November 2021.' },
         { q: 'When does SiteMinder Limited’s fiscal year end?', a: 'We operate on the Australian financial year, beginning 1 July and ending 30 June.' },
         { q: 'Where can I get the latest company news on SiteMinder Limited?', a: ['All our ASX announcements can be found ', a('l2', '/investor-relations/asx-announcements/', 'here'), '. For all other announcements on our product developments, people appointments, trend analyses and thought leadership reports, please visit our ', a('l3', '/news/', 'Media Centre'), '.'] }
-      ] })
+      ] }),
+
+      // Closer: the generic kit CTA banner (as on the homepage) with its default Get started + Watch demo actions.
+      h(S.CtaBand, { title: 'Put your hotel in demand.', text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.' })
     );
   }
 

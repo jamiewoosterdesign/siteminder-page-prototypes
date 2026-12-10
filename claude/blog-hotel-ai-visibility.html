@@ -312,15 +312,6 @@
       }),
       h(S.SubNav, { label: 'Resource categories', items: CATS }),
       h(Article),
-      // Live navy promo band ("Every room filled…"), in its live position before the related articles.
-      // NavyBand is the kit's navy copy + right-hand slot band; the aside is the live promo image at its own ratio.
-      h(S.NavyBand, {
-        title: 'Every room filled with precision, revenue and the ideal guest.',
-        actions: [btn('wd', 'white', 'Watch demo')],
-        aside: h('picture', null,
-          h('source', { media: '(max-width: 1099px)', srcSet: IMG + 'promo-band-mobile.png', width: 686, height: 539 }),
-          h('img', { src: IMG + 'promo-band.png', width: 840, height: 840, alt: '', style: { display: 'block', width: '100%', height: 'auto' } }))
-      }),
       h(S.MediaCards, {
         title: 'Other articles from the Resource Centre',
         items: [
@@ -328,6 +319,11 @@
           related(SM + '/r/hotel-success-stories-by-city/', 'related-success-stories.jpg', 'SiteMinder hotel success stories in 80+ cities worldwide', 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.'),
           related(SM + '/r/ai-hotel-booking-distribution/', 'related-how-ai-books-hotels.jpg', 'How AI books hotels: A guide for hotel operators', 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.')
         ]
+      }),
+      // Closing banner: kit CtaBand with its default actions (Get started + Watch demo), replacing the old navy promo band.
+      h(S.CtaBand, {
+        title: 'Every room filled with precision, revenue and the ideal guest.',
+        text: 'See how SiteMinder puts your hotel in demand.'
       })
     );
   }

@@ -148,7 +148,8 @@
         text: 'With SiteMinder, rooms are booked, inventory is updated, margins are maximised and hoteliers tend to guests, not technology. Read these hotel case studies to see how some of our customers achieved their potential.',
         actions: [btn('tour', 'primary', 'Take a product tour', { href: link('/watch-demo/') }), btn('contact', 'secondary', 'Contact us', { href: link('/contact/') })] }),
       h(S.SubNav, { label: 'Regions', items: REGIONS, search: { label: 'Search case studies', placeholder: 'Search', value: q, onChange: setQ } }),
-      h(StudyList, { q: q })
+      h(StudyList, { q: q }),
+      h(S.CtaBand, { title: 'Ready to achieve your hotel\u2019s potential?', text: 'See how SiteMinder puts your hotel in demand.' })
     );
   }
 

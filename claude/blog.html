@@ -10,9 +10,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* CUSTOM: blog-posts — article card grid (title + excerpt + Read more, image at its own aspect ratio).
+/* CUSTOM: blog-posts — article card grid (category Badge + title + excerpt + Read more).
    Kit ArticleCards has no excerpt / read-more per card and crops every image to 424/270 (featured 16/10),
-   which cuts the text baked into the live feature images (e.g. "Exploring the frontier of AI..."). */
+   which cuts the text baked into the live feature images (e.g. "Exploring the frontier of AI...").
+   Cards use one media box ratio so rows line up; graphics with baked-in text are contained, photos fill. */
 .blog-posts { font-family: var(--font-body); }
 .blog-posts + .blog-posts { padding-top: 0 !important; }
 .blog-posts-title { margin: 0 0 var(--spacing-4xl); font: 400 44px/56px var(--font-display); color: var(--text-primary); }
@@ -24,15 +25,18 @@
 .blog-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .blog-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .blog-card:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
-.blog-card-media { display: block; width: 100%; height: auto; }
+.blog-card-media { display: block; aspect-ratio: 885 / 340; overflow: hidden; background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); }
+.blog-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.blog-card-media.is-contain img { object-fit: contain; }
+.blog-card-badge { display: flex; }
 .blog-card-copy { display: flex; flex-direction: column; flex: 1; gap: var(--spacing-lg); padding: var(--spacing-3xl); }
-.blog-card h3 { margin: 0; font: 400 24px/32px var(--font-display); color: var(--text-primary); }
+.blog-card h3 { margin: 0; font: 500 22px/30px var(--font-display); color: var(--text-primary); }
 .blog-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
 .blog-card-more { margin-top: auto; display: inline-flex; align-items: center; gap: var(--spacing-xs); font-size: 16px; line-height: 24px; color: var(--text-link); }
 .blog-card-more img { width: 16px; height: 16px; }
 .blog-card:hover .blog-card-more { text-decoration: underline; }
 /* Inside blog-posts: the live page's linked banner videos (copy baked into the video), shown at their own ratio. */
-.blog-banner { display: block; margin-bottom: var(--section-pad); border-radius: var(--radius-xl); overflow: hidden; }
+.blog-banner { display: block; margin-bottom: var(--section-pad); border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-secondary); }
 .blog-banner video { display: block; width: 100%; height: auto; }
 @media (max-width: 1100px) { .blog-posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
@@ -40,7 +44,7 @@
   .blog-posts-grid, .blog-posts-grid.is-2 { grid-template-columns: 1fr; }
   .blog-card-copy { padding: var(--spacing-2xl); }
   .blog-banner { margin-bottom: var(--section-pad-mobile); }
-  .blog-card h3 { font-size: 20px; line-height: 30px; }
+  .blog-card h3 { font-size: 20px; line-height: 28px; }
 }
 </style>
 </head>
@@ -73,8 +77,10 @@
   function Card(a) {
     return h('li', null,
       h('a', { className: 'blog-card', href: link(a.path) },
-        a.img ? h('img', { className: 'blog-card-media', src: IMG(a.img[0]), width: a.img[1], height: a.img[2], alt: a.alt || '', loading: 'lazy' }) : null,
+        a.img ? h('span', { className: 'blog-card-media' + (/\.png$/.test(a.img[0]) ? ' is-contain' : '') },
+          h('img', { src: IMG(a.img[0]), width: a.img[1], height: a.img[2], alt: a.alt || '', loading: 'lazy' })) : null,
         h('span', { className: 'blog-card-copy' },
+          a.cat ? h('span', { className: 'blog-card-badge' }, h(S.Badge, { color: 'brand', size: 'sm' }, a.cat)) : null,
           h('h3', null, a.title),
           h('p', null, a.text),
           h('span', { className: 'blog-card-more' }, 'Read more', h('img', { src: CHEV, alt: '', 'aria-hidden': 'true' })))));
@@ -88,52 +94,52 @@
           h('video', { src: b.src, width: b.w, height: b.h, autoPlay: true, muted: true, loop: true, playsInline: true })) : null,
         h('h2', { className: 'blog-posts-title' },
           p.href ? h('a', { href: p.href }, p.title, h('img', { src: CHEV, alt: '', 'aria-hidden': 'true' })) : p.title),
-        h('ul', { className: 'blog-posts-grid' + (p.cols === 2 ? ' is-2' : '') }, p.items.map(function (a, i) { return h(Card, Object.assign({ key: i }, a)); }))));
+        h('ul', { className: 'blog-posts-grid' + (p.cols === 2 ? ' is-2' : '') }, p.items.map(function (a, i) { return h(Card, Object.assign({ key: i, cat: p.cat }, a)); }))));
   }
 
   var LATEST = [
-    { path: '/r/hotel-ai-visibility/', img: ['latest-ai-visibility.jpg', 885, 400], title: 'How to check and fix what AI says about your hotel', text: 'Is AI describing your hotel accurately? Learn how to audit ChatGPT, Gemini and Perplexity, then fix your site, listings and reviews with this quick guide.' },
-    { path: '/r/hotel-success-stories-by-city/', img: ['latest-success-stories.jpg', 885, 400], title: 'SiteMinder hotel success stories in 80+ cities worldwide', text: 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.' },
-    { path: '/r/ai-hotel-booking-distribution/', img: ['latest-ai-books.jpg', 885, 400], title: 'How AI books hotels: A guide for hotel operators', text: 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.' },
-    { path: '/r/ai-development-siteminder/', img: ['latest-ai-development.png', 1770, 680], title: 'AI development at SiteMinder: A look under the hood of the hotel industry’s most powerful distribution and revenue platform', text: 'Discover how SiteMinder, the hotel industry’s leading platform, is using AI to power internal development and produce smarter distribution and pricing solutions for customers.' }
+    { path: '/r/hotel-ai-visibility/', img: ['latest-ai-visibility.jpg', 885, 400], cat: 'AI', title: 'How to check and fix what AI says about your hotel', text: 'Is AI describing your hotel accurately? Learn how to audit ChatGPT, Gemini and Perplexity, then fix your site, listings and reviews with this quick guide.' },
+    { path: '/r/hotel-success-stories-by-city/', img: ['latest-success-stories.jpg', 885, 400], cat: 'Groups and Chains', title: 'SiteMinder hotel success stories in 80+ cities worldwide', text: 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.' },
+    { path: '/r/ai-hotel-booking-distribution/', img: ['latest-ai-books.jpg', 885, 400], cat: 'AI', title: 'How AI books hotels: A guide for hotel operators', text: 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.' },
+    { path: '/r/ai-development-siteminder/', img: ['latest-ai-development.png', 1770, 680], cat: 'AI', title: 'AI development at SiteMinder: A look under the hood of the hotel industry’s most powerful distribution and revenue platform', text: 'Discover how SiteMinder, the hotel industry’s leading platform, is using AI to power internal development and produce smarter distribution and pricing solutions for customers.' }
   ];
 
   var GROUPS = [
-    { title: 'Read more on ai', href: SM + '/r/ai/', items: [
+    { title: 'Read more on ai', cat: 'AI', href: SM + '/r/ai/', items: [
       { path: '/r/ai/siteminder-ai-led-hospitality/', img: ['ai-positioned.png', 885, 340], title: 'Why SiteMinder is positioned to win in an AI-led hospitality industry', text: 'SiteMinder is using AI as a growth opportunity, optimising and expanding its capabilities to deliver better solutions to hoteliers.' },
       { path: '/r/exploring-frontier-ai-hotel-industry-part-3/', img: ['ai-frontier-3.png', 1770, 680], title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 3)', text: 'Join SiteMinder and hotel industry experts for part three of our series, delving into how hoteliers and travellers are navigating the rise of AI.' },
       { path: '/r/exploring-frontier-ai-hotel-industry-part-2/', img: ['ai-frontier-2.png', 1770, 680], title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 2)', text: 'Join SiteMinder and hotel industry experts for part two of our series, delving into how hoteliers and travellers are navigating the rise of AI.' }] },
     { banner: { href: 'https://sm.siteminder.com/SM_Blog.html', label: 'Subscribe for weekly updates', src: SM + '/wp-content/uploads/2023/01/blog-subscribe-cta.mp4', w: 1574, h: 372 },
-      title: 'Read more on comparison', href: SM + '/r/comparison/', items: [
+      title: 'Read more on comparison', cat: 'Comparison', href: SM + '/r/comparison/', items: [
       { path: '/r/micro-hotel/', img: ['micro-hotel.jpg', 2120, 1414], alt: 'Image of a micro hotel exterior showing windows and balconies', title: 'Micro hotel vs traditional hotel: Guide for hotel owners', text: 'What is a micro hotel? A micro hotel is a property where guest rooms typically measure 150 square feet or less; roughly half the size of traditional hotel rooms, balanced by well-designed communal spaces. The concept prioritises efficient private sleeping areas with essential amenities (quality bed, compact bathroom, smart storage) while shifting the broader guest […]' },
       { path: '/r/comparison/thinkreservations/', img: ['thinkreservations.png', 885, 360], title: 'Comparison of ThinkReservations alternative: ThinkReservations vs SiteMinder', text: 'Compare ThinkReservations and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel.' },
       { path: '/r/comparison/smoobu/', img: ['smoobu.png', 885, 360], title: 'Comparison of Smoobu alternative: Smoobu vs SiteMinder', text: 'Compare Smoobu and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel business.' }] },
-    { title: 'Read more on groups and chains', href: SM + '/r/groupsandchains/', items: [
+    { title: 'Read more on groups and chains', cat: 'Groups and Chains', href: SM + '/r/groupsandchains/', items: [
       { path: '/r/sustainable-business-travel/', img: ['sustainable-travel.png', 885, 360], title: 'Sustainable business travel: Strategies for multi-property hotels', text: 'Learn how your hotel can implement smart, scalable, strategies to support sustainable business travel and attract more corporate guests.' },
       { path: '/r/travel-wholesalers/', img: ['wholesalers.jpg', 885, 400], title: 'Travel wholesalers: Complete guide for hotels', text: 'Travel wholesalers can be a beneficial distribution option for hoteliers when used strategically. Learn more here.' },
       { path: '/case-studies/pphe-hotel-group-multi-property/', img: ['pphe.jpg', 1200, 602], alt: 'PPHE-social-image', title: 'PPHE Hotel Group embraces nimble new approach with SiteMinder Multi-Property', text: 'PPHE’s distribution team has turned to SiteMinder, which enables its hotels to load, manage and distribute their rates centrally.' }] },
     { banner: { href: SM + '/tag/ebook/', label: 'View our library now', src: SM + '/wp-content/uploads/2022/07/blog-ebook-cta.mp4', w: 4240, h: 1000 },
-      title: 'Read more on hotel commerce', href: SM + '/r/hotel-commerce/', items: [
+      title: 'Read more on hotel commerce', cat: 'Hotel Commerce', href: SM + '/r/hotel-commerce/', items: [
       { path: '/r/hotel-pos-system/', img: ['pos.jpg', 2000, 1334], title: 'Hotel POS system: Scaling your hotel operations', text: 'This blog will tell you all you need to know about hotel POS software, including how the right system can help you optimise operations and scale your business.' },
       { path: '/r/hotel-price-monitoring/', img: ['price-monitoring.jpg', 885, 450], alt: 'hotel price monitoring on laptop', title: 'Hotel price monitoring: How to track hotel prices', text: 'Learn more about hotel price monitoring, why hotel price tracking is important for managers, and how hotels can easily monitor room prices.' },
       { path: '/r/discount-pricing/', img: ['discount-pricing.jpg', 885, 450], alt: 'discount pricing in hotels', title: 'What is discount pricing? Strategy and examples for hotels', text: 'Learn about discount pricing for hotels and strategies for setting competitive rates, attracting more guests, and boosting room revenue.' }] },
-    { title: 'Read more on hotel distribution', href: SM + '/r/hotel-distribution/', items: [
+    { title: 'Read more on hotel distribution', cat: 'Hotel Distribution', href: SM + '/r/hotel-distribution/', items: [
       { path: '/r/google-ai-mode-hotels/', img: ['google-ai-mode.jpg', 2121, 1414], alt: 'Smiling woman using her phone.', title: 'How to get your hotel featured in Google AI Mode results (using Google Hotel Ads)', text: 'Learn how hotels get featured in Google AI Mode with bookable rates and direct links. Discover why Google Hotel Ads integration is essential for visibility.' },
       { path: '/r/no-show-hotel/', img: ['no-show.jpg', 2121, 1414], alt: 'Stressed hotel manager looking at his computer display.', title: 'Ghost booking: How to reduce no show hotel bookings', text: 'No show hotel guests create serious challenges for operators. See how technology & stricter policies can transform risk into opportunity.' },
       { path: '/r/shaping-demand/', img: ['shaping-demand.png', 1770, 680], title: 'Shaping demand: SiteMinder’s fresh approach crystallises guest acquisition and revenue management for hoteliers', text: 'SiteMinder is the only guest acquisition and revenue management platform that shows hoteliers market shifts and lets them act instantly - turning insights into revenue.' }] },
-    { title: 'Learn about hotel industry trends', href: SM + '/r/trends-advice/', items: [
+    { title: 'Learn about hotel industry trends', cat: 'Hotel Trends & Advice', href: SM + '/r/trends-advice/', items: [
       { path: '/r/tiktok-go/', img: ['tiktok-go.png', 885, 340], title: 'TikTok GO: What does it mean for your hotel’s guest acquisition strategy?', text: 'Discover what TikTok GO means for your hotel\'s guest acquisition strategy, including how it works and how to optimise your hotel’s channel mix to maximise revenue.' },
       { path: '/r/exploring-frontier-ai-hotel-industry-part-1/', img: ['ai-frontier-1.png', 1770, 680], title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 1)', text: 'Join SiteMinder and hotel industry experts for a three-part series, delving into how hoteliers and travellers are navigating the rise of AI.' },
       { path: '/r/mice-hotel/', img: ['mice.jpg', 2120, 1414], alt: 'Corporate attendees registering for a conference.', title: 'MICE Hotels: A complete guide for hotel owners', text: 'What is a MICE hotel? A MICE hotel is a property designed to host Meetings, Incentives, Conferences, and Exhibitions—the four pillars of corporate event travel. These hotels offer purpose-built spaces and services that business guests need: conference rooms, breakout areas, event technology like AV systems, and on-site accommodation for attendees. The acronym has nothing to […]' }] },
-    { title: 'Learn about hotel marketing', href: SM + '/r/marketing/', items: [
+    { title: 'Learn about hotel marketing', cat: 'Marketing', href: SM + '/r/marketing/', items: [
       { path: '/r/hotel-ad/', img: ['hotel-ad.png', 885, 360], title: 'Hotel ad: Monitoring, compliance and parity', text: 'Develop a successful hotel ad strategy that balances rate parity, compliance, and monitoring across multiple channels & properties.' },
       { path: '/r/hotel-sales-manager/', img: ['sales-manager.png', 885, 360], title: 'Hotel sales manager: Job skills and responsibilities', text: 'Maximise the potential of a hotel sales manager at your hotel or chain, from implementing effective sales tactics to using the right tools.' },
       { path: '/r/hotel-subscription/', img: ['subscription.png', 885, 360], title: 'Hotel subscription: Plans, models, and trends', text: 'This guide dives into pricing, marketing, and implementation strategies to help you build a successful hotel subscription service.' }] },
-    { title: 'Read more on SiteMinder turns 15', href: SM + '/r/siteminder-turns-15/', items: [
+    { title: 'Read more on SiteMinder turns 15', cat: 'SiteMinder turns 15', href: SM + '/r/siteminder-turns-15/', items: [
       { path: '/r/siteminder-turns-15/remote-customer-properties/', img: ['remote.jpeg', 1770, 680], title: 'Checking into far away lands: 15 of our more remote customer properties', text: 'Starting out in 2006, we could never have imagined some of the corners of the globe that we would reach As part of our 15th birthday celebrations, below is a selection of 15 of our more remote SiteMinder customers. Ranguana Caye (Ranguana Caye, Belize) A private two-acre island on the edge of the Belize Barrier […]' },
       { path: '/r/siteminder-turns-15/unique-customer-properties/', img: ['unique.jpeg', 1770, 680], title: 'From glass igloos to living museums: 15 of our more unique customer properties', text: 'With tens of thousands of hotels located across 150 countries around the world, we love that every one of the properties we work alongside is different As part of our 15th birthday celebrations, below is a selection of 15 of our more unique SiteMinder customers. Kakslauttanen, Arctic Resort (Saariselkä, Finland) A family-run group of igloos […]' },
       { path: '/r/siteminder-turns-15/eco-friendly-customer-properties/', img: ['eco.jpeg', 1770, 680], title: 'Introducing the changemakers: 15 of our more eco-friendly customer properties', text: 'With SiteMinder customers doing their bit for the planet in every continent around the world, meet some properties at the forefront of sustainability and conservation As part of our 15th birthday celebrations, below is a selection of 15 of our more eco-friendly SiteMinder customers. Easter Island Eco Lodge (Easter Island, Chile) Inspired by Rapa Nui tradition […]' }] },
-    { title: 'Read more on technology', href: SM + '/r/technology/', items: [
+    { title: 'Read more on technology', cat: 'Technology', href: SM + '/r/technology/', items: [
       { path: '/r/passkeys-hotel-owners-managers/', img: ['passkeys.png', 885, 360], title: 'Passkeys explained: The complete security guide for hotel owners and managers', text: 'Learn why passkeys are important, how they work, and how to set up passkeys on your SiteMinder account to remain secure.' },
       { path: '/r/agentic-ai-for-hotels/', img: ['agentic-ai.jpg', 2210, 1357], alt: 'A finger about to press on a digital screen representing a system', title: 'Agentic AI for hotels: What it is, how it works, and what it means for your property', text: 'What is agentic AI? Agentic AI is artificial intelligence that can take action on its own to complete work and achieve specific goals for your hotel. Instead of simply generating text or images when you prompt it, an AI agent is a digital asset that can plan, execute, and complete multi-step tasks without needing your […]' },
       { path: '/r/what-do-hotels-do-with-unsold-rooms/', img: ['unsold-rooms.jpg', 2121, 1414], alt: 'Clean and properly prepared hotel bed', title: 'What do hotels do with unsold rooms? A guide for hotel owners', text: 'Struggling with low occupancy? Explore what hotels do with unsold rooms to reduce waste and increase cash flow.' }] }
@@ -156,7 +162,8 @@
         actions: [btn('sub', 'primary', 'Subscribe for weekly updates', { href: 'https://sm.siteminder.com/sm_blog.html' }), btn('w', 'secondary', 'Watch Demo', { href: link('/watch-demo/') })] }),
       h(S.SubNav, { title: 'Resources', label: 'Resource categories', items: CATS }),
       h(Posts, { title: 'Our latest articles', cols: 2, items: LATEST }),
-      GROUPS.map(function (g, i) { return h(Posts, Object.assign({ key: i }, g)); })
+      GROUPS.map(function (g, i) { return h(Posts, Object.assign({ key: i }, g)); }),
+      h(S.CtaBand, { title: 'Put your hotel in demand.', text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.' })
     );
   }
 

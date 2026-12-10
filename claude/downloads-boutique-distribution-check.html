@@ -10,28 +10,39 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Hero eyebrow meta: "Posted in eBooks" + "Last updated" date as two items in the kit Eyebrow. */
-.bdc-meta { display: inline-flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); }
-.bdc-meta a { color: inherit; }
-
-/* Custom section: gated download body. Article copy on the left, the kit FormCard on the right (sticky on desktop).
-   No kit component pairs long-form body copy + list with a lead form: FeatureRow needs its own heading and a media
-   slot sized for photos, and a PageHero FormCard with 8 fields runs below the first screen. Built from kit tokens,
-   sm-container, CheckList and FormCard. */
+/* CUSTOM: post header + gated download body, laid out like the live blog-style download page:
+   title, "Posted in" meta, banner image, share row, then the article copy, with the lead form in a sticky
+   right-hand column. The kit has no article / blog-post header (PageHero is a split or centred hero with the
+   gradient title), so this is built from kit tokens, sm-container, Badge, MediaFrame, SocialIcons, CheckList
+   and FormCard. Title is solid text-primary (corporate: no gradient), weight 400. */
 .bdc-body { padding-block: var(--spacing-7xl) var(--spacing-9xl); font-family: var(--font-body); }
-.bdc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--spacing-8xl); align-items: start; }
-.bdc-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); max-width: 640px; }
+.bdc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--spacing-8xl); align-items: start; }
+.bdc-main { min-width: 0; max-width: 760px; }
+.bdc-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-5xl); }
+.bdc-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.bdc-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+.bdc-lead { margin: 0; font-size: 20px; line-height: 28px; color: var(--text-tertiary); }
+.bdc-media { margin-bottom: var(--spacing-4xl); }
+.bdc-share { margin-bottom: var(--spacing-4xl); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
+.bdc-badge { display: block; width: 150px; height: auto; }
+.bdc-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); }
 .bdc-copy p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
 .bdc-copy p strong { color: var(--text-primary); font-weight: 600; }
-.bdc-share { margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
 .bdc-form { position: sticky; top: 96px; }
-@media (max-width: 1100px) { .bdc-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+@media (max-width: 1100px) {
+  .bdc-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .bdc-title { font-size: 38px; line-height: 46px; }
+}
 @media (max-width: 900px) {
   .bdc-grid { grid-template-columns: 1fr; }
+  .bdc-main { max-width: none; }
   .bdc-form { position: static; }
 }
 @media (max-width: 760px) {
   .bdc-body { padding-block: var(--spacing-4xl) var(--spacing-7xl); }
+  .bdc-head { margin-bottom: var(--spacing-4xl); }
+  .bdc-title { font-size: 32px; line-height: 40px; letter-spacing: -0.01em; }
+  .bdc-lead { font-size: 18px; line-height: 26px; }
   .bdc-copy p { font-size: 16px; line-height: 24px; }
 }
 </style>
@@ -62,29 +73,40 @@
 
   var IMG = '/claude/media/download-boutique-distribution-check/';
   var PAGE_URL = 'https://www.siteminder.com/downloads/boutique-distribution-check/';
-  var TITLE = 'The 3-step boutique distribution check [Free download]';
+  var TITLE = 'The 3-step boutique distribution check';
+  var SHARE_TITLE = TITLE + ' [Free download]';
 
   var COUNTRIES = ["Australia", "Canada", "France", "Germany", "Indonesia", "Ireland", "Italy", "Portugal", "Spain", "Thailand", "United Kingdom", "United States", "Afghanistan", "Aland Islands", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Ascension Island", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bonaire, Saint Eustatius and Saba", "Bosnia and Herzegovina", "Botswana", "Brazil", "British Indian Ocean Territory", "Brunei Darussalam", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Cape Verde", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo", "Congo, Democratic Republic", "Cook Islands", "Costa Rica", "Cote d'Ivoire", "Croatia", "Cuba", "Curacao", "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands (Malvinas)", "Faroe Islands", "Fiji", "Finland", "French Guiana", "French Polynesia", "French Southern Territories", "Gabon", "Gambia", "Georgia", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Holy See (Vatican City State)", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Iran", "Iraq", "Isle of Man", "Israel", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macau", "Macedonia", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestinian Territory", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn", "Poland", "Puerto Rico", "Qatar", "Reunion", "Romania", "Russia", "Rwanda", "Saint Barthelemy", "Saint Helena", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin (French part)", "Saint Pierre and Miquelon", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Sint Maarten (Dutch part)", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and Sandwich Islands", "South Korea", "Sri Lanka", "Sudan", "Suriname", "Svalbard and Jan Mayen", "Swaziland", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Timor-Leste", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tristan da Cunha", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Virgin Islands, British", "Virgin Islands, U.S.", "Wallis and Futuna", "Yemen", "Zambia", "Zimbabwe"];
   var JOBS = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];
 
   var SHARE = [
-    { network: 'facebook', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '&quote=' + encodeURIComponent(TITLE) },
-    { network: 'x', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(TITLE) },
-    { network: 'linkedin', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(TITLE) },
-    { network: 'email', label: 'Share via Email', href: 'mailto:?subject=' + encodeURIComponent(TITLE) + '&body=' + encodeURIComponent(TITLE + '\n' + PAGE_URL) }
+    { network: 'facebook', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '&quote=' + encodeURIComponent(SHARE_TITLE) },
+    { network: 'x', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(SHARE_TITLE) },
+    { network: 'linkedin', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(SHARE_TITLE) },
+    { network: 'email', label: 'Share via Email', href: 'mailto:?subject=' + encodeURIComponent(SHARE_TITLE) + '&body=' + encodeURIComponent(SHARE_TITLE + '\n' + PAGE_URL) }
   ];
 
   function DownloadBody() {
     return h('section', { className: 'bdc-body', 'aria-label': 'About this download' },
       h('div', { className: 'sm-container bdc-grid' },
-        h('div', { className: 'bdc-copy' },
+        h('div', { className: 'bdc-main' },
+          h('header', { className: 'bdc-head' },
+            h(S.Badge, { color: 'brand', size: 'lg' }, 'Free download'),
+            h('h1', { className: 'bdc-title' }, TITLE),
+            h('p', { className: 'bdc-meta' },
+              h('span', null, 'Posted in ', h('a', { href: link('/downloads-category/ebooks/') }, 'eBooks')),
+              h('span', null, 'Last updated 1/07/2026')),
+            h('p', { className: 'bdc-lead' }, 'Download this quick 3-step check to spot where your property may be losing visibility, revenue or time.')),
+          h(S.MediaFrame, { className: 'bdc-media', photo: IMG + 'banner.png', size: 'photo', ratio: '1770 / 680', alt: 'SiteMinder and hop: The 3-Step Boutique Distribution Check' }),
           h(S.SocialIcons, { className: 'bdc-share', label: 'Share this', items: SHARE },
-            h('a', { className: 'sm-text-link', href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }, 'Add The 3-step boutique distribution check [Free download] as a preferred source on Google')),
+            h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' },
+              h('img', { className: 'bdc-badge', src: IMG + 'google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add SiteMinder as a preferred source on Google' }))),
+        h('div', { className: 'bdc-copy' },
           h('p', null, 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.'),
           h('p', null, 'It covers:'),
           h(S.CheckList, { size: 'md', items: ['Your channel mix and discoverability', 'Your pricing and revenue readiness', 'Your tech stack and operational efficiency'] }),
           h('p', null, 'By discovering gaps and solving them, you can turn small wins into big success for your boutique accommodation business.'),
-          h('p', null, h('strong', null, 'Simply fill in the form to get your copy.'))),
+          h('p', null, h('strong', null, 'Simply fill in the form to get your copy.')))),
         h('div', { className: 'bdc-form' },
           h(S.FormCard, {
             variant: 'tint',
@@ -107,15 +129,6 @@
 
   function PageContent() {
     return h(S.Page, { brand: 'corporate' },
-      h(S.PageHero, {
-        layout: 'split',
-        eyebrow: h('span', { className: 'bdc-meta' },
-          h('span', null, 'Posted in ', h('a', { href: link('/downloads-category/ebooks/') }, 'eBooks')),
-          h('span', null, 'Last updated 1/07/2026')),
-        title: TITLE,
-        text: 'Download this quick 3-step check to spot where your property may be losing visibility, revenue or time.',
-        media: h(S.MediaFrame, { photo: IMG + 'banner.png', size: 'photo', ratio: '1770 / 680', alt: 'SiteMinder and hop: The 3-Step Boutique Distribution Check' })
-      }),
       h(S.SubNav, { label: 'Download categories', items: [
         { label: 'All', href: '/downloads/' },
         { label: 'eBooks', href: '/downloads-category/ebooks/' },

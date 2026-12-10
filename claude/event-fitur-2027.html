@@ -10,24 +10,40 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Custom section: event details beside the appointment form (no kit component pairs long-form copy with a FormCard). Built from kit tokens. */
-.evt-detail-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--spacing-7xl, 72px); align-items: start; }
-.evt-copy { color: var(--text-tertiary); font-family: var(--font-body); font-size: 18px; line-height: 28px; }
-.evt-copy p { margin: 0 0 var(--spacing-3xl); }
-.evt-copy strong { color: var(--text-primary); font-weight: 600; }
-.evt-facts { margin: 0 0 var(--spacing-4xl); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: var(--text-primary); }
-.evt-facts a { color: var(--text-brand-secondary); }
-.evt-list { margin: 0 0 var(--spacing-3xl); }
-.evt-share { margin-top: var(--spacing-4xl); padding-top: var(--spacing-4xl); border-top: 1px solid var(--border-secondary); }
+/* CUSTOM: event header + details, laid out like the live siteminder.com event page: title, date and venue,
+   the event banner, then the event copy and share row, with the appointment form in a sticky right-hand column.
+   The kit has no event / article header (PageHero is a split or centred hero with the gradient title), so this is
+   built from kit tokens, sm-container, MediaFrame, CheckList, SocialIcons, Button and FormCard.
+   Title is solid text-primary (corporate: no gradient), weight 400. Same pattern as the downloads sub page. */
+.evt-body { padding-block: var(--spacing-7xl) var(--spacing-9xl); font-family: var(--font-body); }
+.evt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--spacing-8xl); align-items: start; }
+.evt-main { min-width: 0; max-width: 760px; }
+.evt-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-5xl); }
+.evt-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.evt-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.evt-meta strong { color: var(--text-primary); font-weight: 600; }
+.evt-media { margin-bottom: var(--spacing-4xl); }
+.evt-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.evt-copy p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.evt-copy p strong { color: var(--text-primary); font-weight: 600; }
+.evt-share { margin-top: var(--spacing-4xl); padding-top: var(--spacing-3xl); border-top: 1px solid var(--border-secondary); }
 .evt-badge { display: block; width: 150px; height: auto; }
 .evt-links { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin-top: var(--spacing-4xl); }
 .evt-form { position: sticky; top: 96px; }
-@media (max-width: 1000px) {
-  .evt-detail-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+@media (max-width: 1100px) {
+  .evt-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .evt-title { font-size: 38px; line-height: 46px; }
+}
+@media (max-width: 900px) {
+  .evt-grid { grid-template-columns: 1fr; }
+  .evt-main { max-width: none; }
   .evt-form { position: static; }
 }
 @media (max-width: 760px) {
-  .evt-copy { font-size: 16px; line-height: 24px; }
+  .evt-body { padding-block: var(--spacing-4xl) var(--spacing-7xl); }
+  .evt-head { margin-bottom: var(--spacing-4xl); }
+  .evt-title { font-size: 32px; line-height: 40px; letter-spacing: -0.01em; }
+  .evt-meta, .evt-copy p { font-size: 16px; line-height: 24px; }
 }
 </style>
 </head>
@@ -63,23 +79,30 @@
   ];
 
   function EventDetails() {
-    return h('section', { className: 'evt-detail sm-pad-80' },
-      h('div', { className: 'sm-container evt-detail-grid' },
-        h('div', { className: 'evt-copy' },
-          h('p', { className: 'evt-facts' }, 'FITUR', h('br'), 'January 20 - January 22', h('br'), 'IFEMA Madrid', h('br'),
-            h('a', { href: 'https://www.ifema.es/en/fitur', target: '_blank', rel: 'noopener' }, 'www.ifema.es/en/fitur')),
-          h('p', null, 'SiteMinder will be exhibiting at ', h('strong', null, 'FITUR Madrid'), ', one of the biggest events on the global travel calendar. Visit our team at ', h('strong', null, 'Hall 12, Stand# 12D16'), ' to hear how our leading hotel distribution and revenue platform can help you fill more rooms at better rates.'),
-          h('p', null, 'Book a meeting with our team to discuss:'),
-          h('div', { className: 'evt-list' }, h(S.CheckList, { size: 'sm', items: [
-            'How SiteMinder can help your hotel attract more demand and drive more bookings.',
-            'Our latest products and innovations, built to streamline your workflows and improve performance.',
-            'Local trends and insights tailored to your market.'
-          ] })),
-          h('p', null, 'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you.'),
-          h('p', null, 'Complete the form to book your appointment.'),
+    return h('section', { className: 'evt-body', 'aria-label': 'Fitur event details' },
+      h('div', { className: 'sm-container evt-grid' },
+        h('div', { className: 'evt-main' },
+          h('header', { className: 'evt-head' },
+            h('h1', { className: 'evt-title' }, 'Fitur'),
+            h('p', { className: 'evt-meta' },
+              h('span', null, h('strong', null, 'January 20 - January 22')),
+              h('span', null, 'IFEMA Madrid'),
+              h('span', null, 'Hall 12, Stand# 12D16'),
+              h('a', { href: 'https://www.ifema.es/en/fitur', target: '_blank', rel: 'noopener noreferrer' }, 'www.ifema.es/en/fitur'))),
+          h(S.MediaFrame, { className: 'evt-media', photo: '/claude/media/event-fitur-2027/fitur-banner.png', size: 'photo', ratio: '1340 / 698', alt: 'Fitur' }),
+          h('div', { className: 'evt-copy' },
+            h('p', null, 'SiteMinder will be exhibiting at ', h('strong', null, 'FITUR Madrid'), ', one of the biggest events on the global travel calendar. Visit our team at ', h('strong', null, 'Hall 12, Stand# 12D16'), ' to hear how our leading hotel distribution and revenue platform can help you fill more rooms at better rates.'),
+            h('p', null, 'Book a meeting with our team to discuss:'),
+            h(S.CheckList, { size: 'md', items: [
+              'How SiteMinder can help your hotel attract more demand and drive more bookings.',
+              'Our latest products and innovations, built to streamline your workflows and improve performance.',
+              'Local trends and insights tailored to your market.'
+            ] }),
+            h('p', null, 'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you.'),
+            h('p', null, h('strong', null, 'Complete the form to book your appointment.'))),
           h(S.SocialIcons, { className: 'evt-share', label: 'Share this', items: SHARE },
-            h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener' },
-              h('img', { className: 'evt-badge', src: '/claude/media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add Fitur as a preferred source on Google' }))),
+            h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' },
+              h('img', { className: 'evt-badge', src: '/claude/media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add SiteMinder as a preferred source on Google' }))),
           h('div', { className: 'evt-links' },
             h(S.Button, { hierarchy: 'primary', size: 'cta', href: '/claude/blog.html' }, 'Explore our resources'),
             h(S.Button, { hierarchy: 'secondary', size: 'cta', href: '/claude/events.html' }, 'See all events'))),
@@ -103,8 +126,6 @@
 
   function PageContent() {
     return h(S.Page, { brand: 'corporate' },
-      h(S.PageHero, { layout: 'split', title: 'Fitur', text: 'January 20 - January 22',
-        media: h(S.MediaFrame, { photo: '/claude/media/event-fitur-2027/fitur-banner.png', size: 'photo', ratio: '1340 / 698', alt: 'Fitur' }) }),
       h(EventDetails)
     );
   }
