@@ -10,14 +10,36 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-.sub-wrap { --headline-fill-home: var(--site-h1-fill); }
-.sub-sec { background: var(--bg-primary); }
-.sub-grid { display: grid; grid-template-columns: 1fr 480px; gap: 56px; align-items: start; }
-.sub-copy { display: flex; flex-direction: column; gap: 20px; }
-.sub-copy p { margin: 0; font-size: 17px; line-height: 27px; color: var(--text-tertiary); }
-.sub-frame { border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; background: var(--bg-secondary); }
-.sub-frame img { width: 100%; height: auto; display: block; }
-@media (max-width: 980px) { .sub-grid { grid-template-columns: 1fr; gap: 36px; } }
+.bdc-body { padding-block: var(--spacing-7xl) var(--spacing-9xl); font-family: var(--font-body); background: var(--bg-primary); }
+.bdc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--spacing-8xl); align-items: start; }
+.bdc-main { min-width: 0; max-width: 760px; }
+.bdc-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-5xl); }
+.bdc-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.bdc-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+.bdc-lead { margin: 0; font-size: 20px; line-height: 28px; color: var(--text-tertiary); }
+.bdc-media { margin-bottom: var(--spacing-4xl); }
+.bdc-share { margin-bottom: var(--spacing-4xl); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
+.bdc-badge { display: block; width: 150px; height: auto; }
+.bdc-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.bdc-copy p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.bdc-copy p strong { color: var(--text-primary); font-weight: 600; }
+.bdc-form { position: sticky; top: 96px; }
+@media (max-width: 1100px) {
+  .bdc-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .bdc-title { font-size: 38px; line-height: 46px; }
+}
+@media (max-width: 900px) {
+  .bdc-grid { grid-template-columns: 1fr; }
+  .bdc-main { max-width: none; }
+  .bdc-form { position: static; }
+}
+@media (max-width: 760px) {
+  .bdc-body { padding-block: var(--spacing-4xl) var(--spacing-7xl); }
+  .bdc-head { margin-bottom: var(--spacing-4xl); }
+  .bdc-title { font-size: 32px; line-height: 40px; letter-spacing: -0.01em; }
+  .bdc-lead { font-size: 18px; line-height: 26px; }
+  .bdc-copy p { font-size: 16px; line-height: 24px; }
+}
 </style>
 </head>
 <body>
@@ -38,76 +60,85 @@
     '/careers/roles/': './careers-roles.html',
     '/careers/': './careers-roles.html',
     '/jobs/': './careers-roles.html',
-    '/case-studies/': './case-studies.html'
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './download-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('/gemini/') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  });
+
+  var IMG = './media/download-boutique-distribution-check/';
+  var PAGE_URL = 'https://www.siteminder.com/downloads/boutique-distribution-check/';
+  var TITLE = 'The 3-step boutique distribution check';
+  var SHARE_TITLE = TITLE + ' [Free download]';
 
   var COUNTRIES = ['Australia', 'Canada', 'France', 'Germany', 'Indonesia', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Thailand', 'United Kingdom', 'United States', 'Other'];
-  var JOB_TITLES = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];
+  var JOBS = ['Front desk/Reception', 'Hotel Manager', 'CEO/Owner', 'Investor', 'Marketing', 'Sales', 'Revenue Management', 'Operations/IT', 'Student', 'Partner', 'Other'];
+
+  var SHARE = [
+    { network: 'facebook', label: 'Share on Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL) + '&quote=' + encodeURIComponent(SHARE_TITLE) },
+    { network: 'x', label: 'Share on X (Twitter)', href: 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(SHARE_TITLE) },
+    { network: 'linkedin', label: 'Share on LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(SHARE_TITLE) },
+    { network: 'email', label: 'Share via Email', href: 'mailto:?subject=' + encodeURIComponent(SHARE_TITLE) + '&body=' + encodeURIComponent(SHARE_TITLE + '\n' + PAGE_URL) }
+  ];
+
+  function DownloadBody() {
+    return h('section', { className: 'bdc-body', 'aria-label': 'About this download' },
+      h('div', { className: 'sm-container bdc-grid' },
+        h('div', { className: 'bdc-main' },
+          h('header', { className: 'bdc-head' },
+            h(S.Badge, { color: 'brand', size: 'lg' }, 'Free download'),
+            h('h1', { className: 'bdc-title', 'data-reveal': 'off' }, TITLE),
+            h('p', { className: 'bdc-meta' },
+              h('span', null, 'Posted in ', h('a', { href: './downloads.html' }, 'eBooks')),
+              h('span', null, 'Last updated 1/07/2026')),
+            h('p', { className: 'bdc-lead' }, 'Download this quick 3-step check to spot where your property may be losing visibility, revenue or time.')),
+          h(S.MediaFrame, { className: 'bdc-media', photo: IMG + 'banner.png', size: 'photo', ratio: '1770 / 680', alt: 'SiteMinder and hop: The 3-Step Boutique Distribution Check' }),
+          h(S.SocialIcons, { className: 'bdc-share', label: 'Share this', items: SHARE },
+            h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' },
+              h('img', { className: 'bdc-badge', src: IMG + 'google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add SiteMinder as a preferred source on Google' }))),
+          h('div', { className: 'bdc-copy' },
+            h('p', null, 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.'),
+            h('p', null, 'It covers:'),
+            h(S.CheckList, { size: 'md', items: ['Your channel mix and discoverability', 'Your pricing and revenue readiness', 'Your tech stack and operational efficiency'] }),
+            h('p', null, 'By discovering gaps and solving them, you can turn small wins into big success for your boutique accommodation business.'),
+            h('p', null, h('strong', null, 'Simply fill in the form to get your copy.')))),
+        h('div', { className: 'bdc-form' },
+          h(S.FormCard, {
+            variant: 'dark',
+            title: 'Fill in the form to get your free checklist',
+            fields: [
+              { name: 'FirstName', label: 'First name', required: true, half: true, autoComplete: 'given-name' },
+              { name: 'LastName', label: 'Last name', required: true, half: true, autoComplete: 'family-name' },
+              { name: 'Email', label: 'Work email', type: 'email', required: true, autoComplete: 'email' },
+              { name: 'Phone', label: 'Phone number', type: 'tel', required: true, half: true, autoComplete: 'tel' },
+              { name: 'Company', label: 'Company name', required: true, half: true, autoComplete: 'organization' },
+              { name: 'Number_of_rooms__c_account', label: 'Number of rooms', type: 'number', required: true, half: true },
+              { name: 'Country', label: 'Country', type: 'select', required: true, half: true, placeholder: 'Select your country', options: COUNTRIES },
+              { name: 'Title', label: 'Job title', type: 'select', placeholder: 'Select your role', options: JOBS }
+            ],
+            consent: h(React.Fragment, null, 'By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our ', h('a', { href: 'https://www.siteminder.com/legal/privacy/', target: '_blank', rel: 'noopener noreferrer' }, 'privacy policy'), '. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.'),
+            submitLabel: 'Submit',
+            onSubmit: function () {}
+          }))));
+  }
 
   function PageContent() {
-    return h('div', { className: 'sub-wrap' },
-      h(S.Page, { brand: 'product' },
-
-        h(S.PageHero, {
-          layout: 'centered',
-          eyebrow: 'Posted in eBooks · Last updated 1/07/2026',
-          title: 'The 3-step boutique distribution check [Free download]',
-          text: 'Download this quick 3-step check to spot where your property may be losing visibility, revenue or time.'
-        }),
-
-        h('section', { className: 'sub-sec sm-pad-80', 'aria-label': 'Download details and form' },
-          h('div', { className: 'sm-container' },
-            h('div', { style: { marginBottom: '28px' } },
-              h(S.Breadcrumbs, {
-                items: [
-                  { label: 'Downloads', href: './downloads.html' },
-                  { label: 'eBooks', href: './downloads.html' },
-                  { label: 'The 3-step boutique distribution check' }
-                ]
-              })
-            ),
-            h('div', { className: 'sub-grid' },
-              h('div', { className: 'sub-copy' },
-                h('div', { className: 'sub-frame' },
-                  h('img', { src: './media/downloads/02.png', alt: 'The 3-step boutique distribution check [Free download]' })
-                ),
-                h('p', null, 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.'),
-                h('p', null, 'It covers:'),
-                h(S.CheckList, {
-                  color: 'Brand',
-                  items: [
-                    'Your channel mix and discoverability',
-                    'Your pricing and revenue readiness',
-                    'Your tech stack and operational efficiency'
-                  ]
-                }),
-                h('p', null, 'By discovering gaps and solving them, you can turn small wins into big success for your boutique accommodation business.'),
-                h('p', null, 'Simply fill in the form to get your copy.')
-              ),
-
-              h(S.FormCard, {
-                title: 'Fill in the form to get your free checklist',
-                fields: [
-                  { name: 'FirstName', label: 'First Name', type: 'text', required: true, autoComplete: 'given-name' },
-                  { name: 'LastName', label: 'Last Name', type: 'text', required: true, autoComplete: 'family-name' },
-                  { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
-                  { name: 'Phone', label: 'Phone Number', type: 'tel', required: true, autoComplete: 'tel' },
-                  { name: 'Company', label: 'Company name', type: 'text', required: true, autoComplete: 'organization' },
-                  { name: 'Number_of_rooms__c_account', label: 'Number of rooms', type: 'text', required: true },
-                  { name: 'Country', label: 'Select your Country', type: 'select', required: true, options: COUNTRIES },
-                  { name: 'Title', label: 'Job Title', type: 'select', options: JOB_TITLES }
-                ],
-                consent: 'By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our privacy policy. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.',
-                submitLabel: 'Submit',
-                doneText: 'Thank you. Your copy of The 3-step boutique distribution check is ready.'
-              })
-            )
-          )
-        ),
-
-        h(S.CtaBand, { title: 'Turn small wins into big success for your boutique accommodation business.', text: null })
-      )
+    return h(S.Page, { brand: 'corporate' },
+      h(S.SubNav, { label: 'Download categories', items: [
+        { label: 'All', href: './downloads.html' },
+        { label: 'eBooks', href: './downloads.html', active: true },
+        { label: 'Infographics', href: './downloads.html' },
+        { label: 'Videos', href: './downloads.html' }] }),
+      h(DownloadBody),
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
     );
   }
 

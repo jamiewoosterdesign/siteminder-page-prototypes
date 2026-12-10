@@ -10,11 +10,36 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-.fitur-wrap { --headline-fill-home: var(--site-h1-fill); }
-.fitur-banner { background: var(--bg-primary); }
-.fitur-frame { border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; background: var(--bg-secondary); }
-.fitur-frame img { width: 100%; height: auto; display: block; }
-.fitur-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+.evt-body { padding-block: var(--spacing-7xl) var(--spacing-9xl); font-family: var(--font-body); background: var(--bg-primary); }
+.evt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--spacing-8xl); align-items: start; }
+.evt-main { min-width: 0; max-width: 760px; }
+.evt-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-5xl); }
+.evt-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.evt-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.evt-meta strong { color: var(--text-primary); font-weight: 600; }
+.evt-media { margin-bottom: var(--spacing-4xl); }
+.evt-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.evt-copy p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+.evt-copy p strong { color: var(--text-primary); font-weight: 600; }
+.evt-share { margin-top: var(--spacing-4xl); padding-top: var(--spacing-3xl); border-top: 1px solid var(--border-secondary); }
+.evt-badge { display: block; width: 150px; height: auto; }
+.evt-links { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin-top: var(--spacing-4xl); }
+.evt-form { position: sticky; top: 96px; }
+@media (max-width: 1100px) {
+  .evt-grid { gap: var(--spacing-5xl); grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .evt-title { font-size: 38px; line-height: 46px; }
+}
+@media (max-width: 900px) {
+  .evt-grid { grid-template-columns: 1fr; }
+  .evt-main { max-width: none; }
+  .evt-form { position: static; }
+}
+@media (max-width: 760px) {
+  .evt-body { padding-block: var(--spacing-4xl) var(--spacing-7xl); }
+  .evt-head { margin-bottom: var(--spacing-4xl); }
+  .evt-title { font-size: 32px; line-height: 40px; letter-spacing: -0.01em; }
+  .evt-meta, .evt-copy p { font-size: 16px; line-height: 24px; }
+}
 </style>
 </head>
 <body>
@@ -22,7 +47,6 @@
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS;
 
   var LOCAL = {
     '/investor-relations/get-in-touch/': './investors-contact.html',
@@ -36,79 +60,79 @@
     '/careers/roles/': './careers-roles.html',
     '/careers/': './careers-roles.html',
     '/jobs/': './careers-roles.html',
-    '/case-studies/': './case-studies.html'
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './download-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('/gemini/') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  });
 
   var COUNTRIES = ['Australia', 'Canada', 'France', 'Germany', 'Indonesia', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Thailand', 'United Kingdom', 'United States', 'Other'];
+  var PAGE = 'https://www.siteminder.com/events/fitur-2027/';
+  var SHARE = [
+    { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + PAGE + '&quote=Fitur' },
+    { network: 'x', label: 'Twitter', href: 'https://twitter.com/intent/tweet?url=' + PAGE + '&text=Fitur' },
+    { network: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + PAGE + '&title=Fitur' },
+    { network: 'email', label: 'Email', href: 'mailto:?subject=Fitur&body=Fitur%0A' + PAGE }
+  ];
 
-  function PageContent() {
-    return h('div', { className: 'fitur-wrap' },
-      h(S.Page, { brand: 'corporate' },
-
-        h(S.PageHero, {
-          layout: 'split',
-          eyebrow: 'January 20 - January 22 · IFEMA Madrid · Hall 12, Stand# 12D16',
-          title: 'Fitur',
-          text: [
-            'SiteMinder will be exhibiting at FITUR Madrid, one of the biggest events on the global travel calendar. Visit our team at Hall 12, Stand# 12D16 to hear how our leading hotel distribution and revenue platform can help you fill more rooms at better rates.',
-            'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you. Complete the form to book your appointment.'
-          ],
-          trust: h('div', null,
-            h(S.CheckList, {
-              color: 'Brand',
-              items: [
-                'How SiteMinder can help your hotel attract more demand and drive more bookings.',
-                'Our latest products and innovations, built to streamline your workflows and improve performance.',
-                'Local trends and insights tailored to your market.'
-              ]
-            }),
-            h('div', { className: 'fitur-meta' },
-              h('a', { className: 'sm-text-link', href: 'https://www.ifema.es/en/fitur', target: '_blank', rel: 'noopener noreferrer' }, 'www.ifema.es/en/fitur')
-            )
-          ),
-          media: h(S.FormCard, {
+  function EventDetails() {
+    return h('section', { className: 'evt-body', 'aria-label': 'Fitur event details' },
+      h('div', { className: 'sm-container evt-grid' },
+        h('div', { className: 'evt-main' },
+          h('header', { className: 'evt-head' },
+            h('h1', { className: 'evt-title', 'data-reveal': 'off' }, 'Fitur'),
+            h('p', { className: 'evt-meta' },
+              h('span', null, h('strong', null, 'January 20 - January 22')),
+              h('span', null, 'IFEMA Madrid'),
+              h('span', null, 'Hall 12, Stand# 12D16'),
+              h('a', { href: 'https://www.ifema.es/en/fitur', target: '_blank', rel: 'noopener noreferrer' }, 'www.ifema.es/en/fitur'))),
+          h(S.MediaFrame, { className: 'evt-media', photo: './media/event-fitur-2027/fitur-banner.png', size: 'photo', ratio: '1340 / 698', alt: 'Fitur' }),
+          h('div', { className: 'evt-copy' },
+            h('p', null, 'SiteMinder will be exhibiting at ', h('strong', null, 'FITUR Madrid'), ', one of the biggest events on the global travel calendar. Visit our team at ', h('strong', null, 'Hall 12, Stand# 12D16'), ' to hear how our leading hotel distribution and revenue platform can help you fill more rooms at better rates.'),
+            h('p', null, 'Book a meeting with our team to discuss:'),
+            h(S.CheckList, { size: 'md', items: [
+              'How SiteMinder can help your hotel attract more demand and drive more bookings.',
+              'Our latest products and innovations, built to streamline your workflows and improve performance.',
+              'Local trends and insights tailored to your market.'
+            ] }),
+            h('p', null, 'Stop by the stand for a coffee and something sweet, or book a time in advance so we can make sure the right person from our team is available to meet with you.'),
+            h('p', null, h('strong', null, 'Complete the form to book your appointment.'))),
+          h(S.SocialIcons, { className: 'evt-share', label: 'Share this', items: SHARE },
+            h('a', { href: 'https://google.com/preferences/source?q=https://www.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' },
+              h('img', { className: 'evt-badge', src: './media/event-fitur-2027/google-preferred-source-badge.png', width: 338, height: 107, alt: 'Add SiteMinder as a preferred source on Google' }))),
+          h('div', { className: 'evt-links' },
+            h(S.Button, { hierarchy: 'primary', size: 'cta', href: './blog.html' }, 'Explore our resources'),
+            h(S.Button, { hierarchy: 'secondary', size: 'cta', href: './events.html' }, 'See all events'))),
+        h('div', { className: 'evt-form' },
+          h(S.FormCard, {
+            variant: 'dark',
             title: 'Book an appointment',
             fields: [
-              { name: 'FirstName', label: 'First Name', type: 'text', required: true, autoComplete: 'given-name' },
-              { name: 'LastName', label: 'Last Name', type: 'text', required: true, autoComplete: 'family-name' },
-              { name: 'Email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
-              { name: 'Phone', label: 'Phone Number', type: 'tel', required: true, autoComplete: 'tel' },
-              { name: 'Company', label: 'Company name', type: 'text', required: true, autoComplete: 'organization' },
-              { name: 'Country', label: 'Select your Country', type: 'select', required: true, options: COUNTRIES }
+              { name: 'FirstName', label: 'First name', half: true, autoComplete: 'given-name' },
+              { name: 'LastName', label: 'Last name', half: true, autoComplete: 'family-name' },
+              { name: 'Email', label: 'Email', type: 'email', autoComplete: 'email' },
+              { name: 'Phone', label: 'Phone number', type: 'tel', autoComplete: 'tel' },
+              { name: 'Company', label: 'Company name', autoComplete: 'organization' },
+              { name: 'Country', label: 'Country', type: 'select', placeholder: 'Select your country', options: COUNTRIES }
             ],
             consent: 'By clicking you agree to allow SiteMinder and its partners to periodically send you newsletters, webinar invites, industry thought leadership and offers, and otherwise use your data in accordance with our privacy policy. You can withdraw your consent at any time by clicking unsubscribe on all SiteMinder or partner emails.',
             submitLabel: 'Submit',
-            doneText: 'Thank you. Your FITUR Madrid appointment request has been received.'
-          })
-        }),
+            onSubmit: function () {}
+          }))));
+  }
 
-        h('section', { className: 'fitur-banner sm-pad-80', 'aria-label': 'Event banner' },
-          h('div', { className: 'sm-container' },
-            h('div', { style: { marginBottom: '20px' } },
-              h(S.Breadcrumbs, {
-                items: [
-                  { label: 'Events', href: './events.html' },
-                  { label: 'Fitur' }
-                ]
-              })
-            ),
-            h('div', { className: 'fitur-frame' },
-              h('img', { src: './media/events/01.png', alt: 'Fitur' })
-            )
-          )
-        ),
-
-        h(S.ContactLinks, {
-          title: 'More from SiteMinder',
-          items: [
-            { label: 'Explore our resources', text: 'Hotel commerce guides, trends and advice.', href: './blog.html' },
-            { label: 'See all events', text: 'Browse all upcoming hospitality trade shows and events.', href: './events.html' }
-          ]
-        }),
-
-        h(S.CtaBand, { title: 'Meet our team at FITUR Madrid.', text: null })
-      )
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate' },
+      h(EventDetails),
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
     );
   }
 

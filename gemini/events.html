@@ -10,20 +10,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Custom section: wide-banner event cards preserving 1340x698 banner aspect ratio without cropping */
-.ev-wrap { --headline-fill-home: var(--site-h1-fill); }
-.arch-sec { background: var(--bg-primary); }
-.arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-.arch-card { display: flex; flex-direction: column; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
-.arch-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
-.arch-media { background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); aspect-ratio: 1340 / 698; overflow: hidden; }
-.arch-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.arch-body { padding: 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.arch-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
-.arch-title { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 32px; letter-spacing: -0.015em; color: var(--text-primary); }
-.arch-loc { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
-.arch-cta { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--text-brand-secondary); }
-@media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; gap: 24px; } .arch-body { padding: 22px; } }
+/* Events list sits on plain white: only the hero keeps the kit's blue page-top fade. */
+.ev-list { background: var(--base-white); }
+.ev-social-band { background: var(--base-white); padding-bottom: var(--spacing-5xl); }
 </style>
 </head>
 <body>
@@ -44,50 +33,48 @@
     '/careers/roles/': './careers-roles.html',
     '/careers/': './careers-roles.html',
     '/jobs/': './careers-roles.html',
-    '/case-studies/': './case-studies.html'
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './download-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('/gemini/') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  });
 
   var EVENTS = [
-    { image: './media/events/01.png', date: 'January 20 - January 22', location: 'Madrid, Spain', title: 'Fitur', href: './event-fitur-2027.html' },
-    { image: './media/events/02.png', date: 'February 24 - February 25', location: 'London, UK', title: 'NoVacancy London', href: './event-fitur-2027.html' },
-    { image: './media/events/03.jpg', date: 'March 2 - March 3', location: 'Amsterdam, Netherlands', title: 'Independent Hotel Show Amsterdam', href: './event-fitur-2027.html' },
-    { image: './media/events/04.jpg', date: 'March 3 - March 7', location: 'Lisbon, Portugal', title: 'Better Tourism Lisbon Travel Market', href: './event-fitur-2027.html' },
-    { image: './media/events/05.jpg', date: 'March 12 - March 16', location: 'Hamburg, Germany', title: 'Internorga', href: './event-fitur-2027.html' }
+    { title: 'Fitur', date: 'January 20 - January 22', place: 'Madrid, Spain', href: './event-fitur-2027.html', img: './media/events/fitur.png' },
+    { title: 'NoVacancy London', date: 'February 24 - February 25', place: 'London, UK', href: './event-fitur-2027.html', img: './media/events/novacancy-london.png' },
+    { title: 'Independent Hotel Show Amsterdam', date: 'March 2 - March 3', place: 'Amsterdam, Netherlands', href: './event-fitur-2027.html', img: './media/events/independent-hotel-show-amsterdam.jpg' },
+    { title: 'Better Tourism Lisbon Travel Market', date: 'March 3 - March 7', place: 'Lisbon, Portugal', href: './event-fitur-2027.html', img: './media/events/btl-lisbon.jpg' },
+    { title: 'Internorga', date: 'March 12 - March 16', place: 'Hamburg, Germany', href: './event-fitur-2027.html', img: './media/events/internorga.jpg' }
   ];
 
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
+    return h(S.Page, { brand: 'corporate' },
 
-      h(S.PageHero, {
-        layout: 'centered',
-        title: 'Events',
-        text: 'Join us, online or offline, for local guidance, expertise and insights.'
-      }),
+      h(S.PageHero, { layout: 'centered', title: 'Events', text: 'Join us, online or offline, for local guidance, expertise and insights.' }),
 
-      h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Events' },
+      h(S.MediaCards, { className: 'ev-list', items: EVENTS.map(function (e) {
+        return {
+          media: h('a', { href: e.href, 'aria-label': e.title }, h(S.MediaFrame, { size: 'card', ratio: '1340 / 698', photo: e.img, alt: e.title + ' event banner' })),
+          title: h('a', { href: e.href, style: { color: 'inherit', textDecoration: 'none' } }, e.title),
+          text: h(React.Fragment, null,
+            h('time', null, e.date), h('br'), e.place, h('br'),
+            h('a', { className: 'sm-text-link', href: e.href }, 'Read more', h('span', { 'aria-hidden': 'true' }, ' →')))
+        };
+      }) }),
+
+      h('section', { className: 'ev-social-band', 'aria-label': 'Follow SiteMinder' },
         h('div', { className: 'sm-container' },
-          h('div', { className: 'arch-grid' },
-            EVENTS.map(function (ev, i) {
-              return h('a', { key: i, className: 'arch-card', href: ev.href },
-                h('div', { className: 'arch-media' },
-                  h('img', { src: ev.image, alt: ev.title })
-                ),
-                h('div', { className: 'arch-body' },
-                  h('div', { className: 'arch-meta' },
-                    h(S.Badge, { color: 'brand', size: 'sm' }, ev.date)
-                  ),
-                  h('h3', { className: 'arch-title', 'data-reveal': 'off' }, ev.title),
-                  h('p', { className: 'arch-loc' }, ev.location),
-                  h('span', { className: 'arch-cta' }, 'Read more →')
-                )
-              );
-            })
-          )
-        )
-      ),
+          h(S.SocialIcons, { label: 'Follow SiteMinder', layout: 'inline' }))),
 
-      h(S.CtaBand, { title: 'Join us, online or offline, for local guidance, expertise and insights.', text: null })
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
     );
   }
 

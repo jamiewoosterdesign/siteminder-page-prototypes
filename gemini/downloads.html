@@ -10,21 +10,30 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Custom section: wide-banner downloads grid preserving 885x340 thumbnail ratio, full excerpts, and clear card boundaries */
-.dl-wrap { --headline-fill-home: var(--site-h1-fill); }
-.arch-sec { background: var(--bg-primary); }
-.arch-bar { margin-bottom: 36px; display: flex; justify-content: center; }
-.arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-.arch-card { display: flex; flex-direction: column; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
-.arch-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
-.arch-media { background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); aspect-ratio: 885 / 340; overflow: hidden; }
-.arch-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.arch-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.arch-title { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 30px; letter-spacing: -0.015em; color: var(--text-primary); }
-.arch-desc { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
-.arch-cta { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--text-brand-secondary); }
-.arch-empty { text-align: center; padding: 48px 24px; color: var(--text-tertiary); font-size: 16px; }
-@media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; gap: 24px; } .arch-body { padding: 22px; } }
+.dl-list { padding-block: var(--spacing-7xl) 0; font-family: var(--font-body); }
+.dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+.dl-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.dl-card:hover { transform: translateY(-2px); box-shadow: var(--elevation-2-card); }
+.dl-card:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.dl-card img { display: block; width: 100%; height: auto; }
+.dl-card-copy { display: flex; flex: 1; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-3xl); }
+.dl-card h3 { margin: 0; font: 400 24px/32px var(--font-display); color: var(--text-primary); }
+.dl-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+.dl-card .sm-text-link { margin-top: auto; }
+.dl-card:hover h3 { text-decoration: underline; }
+.dl-rows { display: flex; flex-direction: column; gap: var(--spacing-3xl); margin: var(--spacing-3xl) 0 0; padding: 0; list-style: none; }
+.dl-rows .dl-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
+.dl-rows .dl-card img { width: calc(100% - var(--spacing-3xl)); margin-left: var(--spacing-3xl); border-radius: var(--radius-md); }
+.dl-pager { display: flex; justify-content: center; margin-top: var(--spacing-7xl); }
+
+@media (max-width: 760px) {
+  .dl-list { padding-block: var(--spacing-4xl) 0; }
+  .dl-grid { grid-template-columns: 1fr; }
+  .dl-rows .dl-card { grid-template-columns: 1fr; }
+  .dl-rows .dl-card img { width: 100%; margin-left: 0; border-radius: 0; }
+  .dl-card-copy { padding: var(--spacing-2xl); }
+  .dl-card h3 { font-size: 20px; line-height: 30px; }
+}
 </style>
 </head>
 <body>
@@ -45,156 +54,73 @@
     '/careers/roles/': './careers-roles.html',
     '/careers/': './careers-roles.html',
     '/jobs/': './careers-roles.html',
-    '/case-studies/': './case-studies.html'
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './download-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('/gemini/') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  });
 
+  var IMG = './media/downloads/';
   var ITEMS = [
-    {
-      image: './media/downloads/01.jpg',
-      cat: 'Infographics',
-      title: 'SiteMinder’s check-in: The hotel industry headlines you might have missed in October',
-      desc: 'Catch-up on all the latest hotel industry headlines and hospitality news in our monthly \'check-in\' infographic.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/02.png',
-      cat: 'eBooks',
-      title: 'The 3-step boutique distribution check [Free download]',
-      desc: 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/03.png',
-      cat: 'eBooks',
-      title: 'Your ultimate A-to-Z guide to SiteMinder',
-      desc: 'Download this free ebook to learn all about SiteMinder and how your hotel can attract the right guests, at the right, price, every time.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/04.jpg',
-      cat: 'Infographics',
-      title: '10 ways that SiteMinder’s platform helps get new hotels up and running successfully',
-      desc: 'Discover how SiteMinder helps new hotels capture demand, with 450+ OTA connections, day-one direct bookings, and AI-powered dynamic pricing.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/05.jpg',
-      cat: 'eBooks',
-      title: 'A pre-opening guide and checklist for new hotels [Free download]',
-      desc: 'Opening a new hotel? This guide and checklist covers distribution, tech, pricing, marketing, and crucial 12-month countdown.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/06.png',
-      cat: 'eBooks',
-      title: 'How SiteMinder helps your hotel harness the power of AI [Cheatsheet]',
-      desc: 'Get SiteMinder\'s free AI cheatsheet and learn how to boost discoverability, price smarter, and grow revenue at your hotel.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/07.png',
-      cat: 'eBooks',
-      title: 'Concert events playbook: A revenue optimisation guide for hoteliers',
-      desc: 'Download now to explore 18 key tips and strategies to capture more demand at your hotel from concerts and other revenue driving events.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/08.png',
-      cat: 'eBooks',
-      title: 'AI for hotels (part 2): A hotelier’s guide to AI agents',
-      desc: 'Download and discover how AI agents can be used within your hotel operations, helping you automate, save time, analyse performance, and more.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/09.png',
-      cat: 'eBooks',
-      title: 'Comparing global ‘response gaps’: What SiteMinder’s research reveals about large hotel brands',
-      desc: 'SiteMinder\'s global \'response gap\' revealed key findings about how large hotels operate and where crucial revenue opportunities exist.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/10.jpg',
-      cat: 'eBooks',
-      title: 'The 2026-27 hotel wedding revenue playbook: 10 strategies that increase conversion and average spend',
-      desc: 'This comprehensive playbook reveals exactly how your hotel can leverage the biggest wedding trends to increase event sales conversion, boost average spend, and maximize TRevPAR, RPA, and RevPAM.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/11.png',
-      cat: 'eBooks',
-      title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for holiday parks and camping sites',
-      desc: 'Explore SiteMinder’s Changing Traveller Report 2026 for holiday parks and camping sites and uncover the key preferences and trends that will unlock revenue.',
-      href: './download-boutique-distribution-check.html'
-    },
-    {
-      image: './media/downloads/12.png',
-      cat: 'eBooks',
-      title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for Hotel Groups and Chains',
-      desc: 'Explore SiteMinder’s Changing Traveller Report 2026 for groups and chains and uncover the key preferences and trends that will unlock revenue.',
-      href: './download-boutique-distribution-check.html'
-    }
+    { img: 'check-in-november.jpg', title: 'SiteMinder’s check-in: The hotel industry headlines you might have missed in November', text: 'Catch-up on all the latest hotel industry headlines and hospitality news in our monthly \'check-in\' infographic.' },
+    { img: 'boutique-distribution-check.png', title: 'The 3-step boutique distribution check [Free download]', text: 'In just a few minutes, this checklist will help you assess whether your current setup is supporting stronger performance or creating unnecessary complexity.' },
+    { img: 'a-z-guide.png', title: 'Your ultimate A-to-Z guide to SiteMinder', text: 'Download this free ebook to learn all about SiteMinder and how your hotel can attract the right guests, at the right, price, every time.' },
+    { img: 'new-hotels-10-ways.jpg', title: '10 ways that SiteMinder’s platform helps get new hotels up and running successfully', text: 'Discover how SiteMinder helps new hotels capture demand, with 450+ OTA connections, day-one direct bookings, and AI-powered dynamic pricing.' },
+    { img: 'pre-opening-checklist.jpg', title: 'A pre-opening guide and checklist for new hotels [Free download]', text: 'Opening a new hotel? This guide and checklist covers distribution, tech, pricing, marketing, and crucial 12-month countdown.' },
+    { img: 'ai-cheatsheet.png', title: 'How SiteMinder helps your hotel harness the power of AI [Cheatsheet]', text: 'Get SiteMinder\'s free AI cheatsheet and learn how to boost discoverability, price smarter, and grow revenue at your hotel.' },
+    { img: 'concert-playbook.png', title: 'Concert events playbook: A revenue optimisation guide for hoteliers', text: 'Download now to explore 18 key tips and strategies to capture more demand at your hotel from concerts and other revenue driving events.' },
+    { img: 'ai-agents-guide.png', title: 'AI for hotels (part 2): A hotelier’s guide to AI agents', text: 'Download and discover how AI agents can be used within your hotel operations, helping you automate, save time, analyse performance, and more.' },
+    { img: 'response-gaps.png', title: 'Comparing global ‘response gaps’: What SiteMinder’s research reveals about large hotel brands', text: 'SiteMinder\'s global \'response gap\' revealed key findings about how large hotels operate and where crucial revenue opportunities exist.' },
+    { img: 'wedding-playbook.jpg', title: 'The 2026-27 hotel wedding revenue playbook: 10 strategies that increase conversion and average spend', text: 'This comprehensive playbook reveals exactly how your hotel can leverage the biggest wedding trends to increase event sales conversion, boost average spend, and maximize TRevPAR, RPA, and RevPAM.' },
+    { img: 'ctr-parks-camps.png', title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for holiday parks and camping sites', text: 'Explore SiteMinder’s Changing Traveller Report 2026 for holiday parks and camping sites and uncover the key preferences and trends that will unlock revenue.' },
+    { img: 'ctr-groups-chains.png', title: 'SiteMinder’s Changing Traveller Report 2026: Key findings for Hotel Groups and Chains', text: 'Explore SiteMinder’s Changing Traveller Report 2026 for groups and chains and uncover the key preferences and trends that will unlock revenue.' },
+    { img: 'ai-prompts-ebook.png', title: 'AI for hotels: Practical prompts to save time and elevate guest experiences [Free ebook]', text: 'Make AI work for your hotel. This eBook is packed with real-world use cases, prompt examples & a step-by-step guide to applying AI at your hotel.' },
+    { img: 'srwb-howard-phung.png', title: 'Standard Room With Breakfast #4 (Part 3/3): Howard Phung', text: 'Episode #4, part 3, of SiteMinder\'s very own podcast, \'Standard Room with Breakfast\', featuring Howard Phung, founder of HP AI Consulting.' },
+    { img: 'roi-tip-sheet.png', title: 'Maximising hotel ROI: An expert tip sheet to making the most out of your business', text: 'Understanding and maximising ROI at your hotel is vital for business success, which is why we asked our expert partners all about it.' }
   ];
+  var SIZES = { 'boutique-distribution-check.png': [1770, 680], 'concert-playbook.png': [1770, 680], 'ctr-groups-chains.png': [1770, 680], 'ctr-parks-camps.png': [1770, 680], 'response-gaps.png': [2655, 1020], 'roi-tip-sheet.png': [1200, 460], 'ai-prompts-ebook.png': [885, 339] };
 
-  function DownloadsGrid() {
-    var tabState = React.useState('All');
-    var active = tabState[0], setActive = tabState[1];
-    var shown = active === 'All' ? ITEMS : ITEMS.filter(function (x) { return x.cat === active; });
+  function card(it, i) {
+    var wh = SIZES[it.img] || [885, 340];
+    return h('li', { key: i },
+      h('a', { className: 'dl-card', href: './download-boutique-distribution-check.html' },
+        h('img', { src: IMG + it.img, alt: '', width: wh[0], height: wh[1], loading: i < 4 ? 'eager' : 'lazy' }),
+        h('div', { className: 'dl-card-copy' },
+          h('h3', { 'data-reveal': 'off' }, it.title),
+          h('p', null, it.text),
+          h('span', { className: 'sm-text-link' }, 'Read more'))));
+  }
 
-    return h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Downloads' },
+  function DownloadList() {
+    return h('section', { className: 'dl-list' },
       h('div', { className: 'sm-container' },
-        h('div', { className: 'arch-bar' },
-          h(S.Tabs, {
-            type: 'brand',
-            value: active,
-            onChange: setActive,
-            tabs: [
-              { value: 'All', label: 'All' },
-              { value: 'eBooks', label: 'eBooks' },
-              { value: 'Infographics', label: 'Infographics' },
-              { value: 'Videos', label: 'Videos' }
-            ]
-          })
-        ),
-        shown.length
-          ? h('div', { className: 'arch-grid' },
-              shown.map(function (item, i) {
-                return h('a', { key: i, className: 'arch-card', href: item.href },
-                  h('div', { className: 'arch-media' },
-                    h('img', { src: item.image, alt: item.title })
-                  ),
-                  h('div', { className: 'arch-body' },
-                    h('div', null, h(S.Badge, { color: 'brand', size: 'sm' }, item.cat)),
-                    h('h3', { className: 'arch-title', 'data-reveal': 'off' }, item.title),
-                    h('p', { className: 'arch-desc' }, item.desc),
-                    h('span', { className: 'arch-cta' }, 'Read more →')
-                  )
-                );
-              })
-            )
-          : h('p', { className: 'arch-empty' }, 'No items in this category on page 1.')
-      )
-    );
+        h('ul', { className: 'dl-grid' }, ITEMS.slice(0, 4).map(card)),
+        h('ul', { className: 'dl-rows' }, ITEMS.slice(4).map(function (it, i) { return card(it, i + 4); })),
+        h('div', { className: 'dl-pager' },
+          h(S.Pagination, { page: 1, total: 5, label: 'Downloads pages', onChange: function () {} }))));
   }
 
   function PageContent() {
-    return h('div', { className: 'dl-wrap' },
-      h(S.Page, { brand: 'product' },
-
-        h(S.PageHero, {
-          layout: 'centered',
-          title: 'Welcome to SiteMinder Downloads',
-          text: [
-            'Discover helpful ebooks, cheatsheets, infographics, and videos to unlock the full revenue potential of your hotel or accommodation business.',
-            'Specifically crafted for hoteliers, these free downloads can aid you in your daily operations, strategic planning, and interactions with guests.',
-            'Happy reading!'
-          ]
-        }),
-
-        h(DownloadsGrid),
-
-        h(S.CtaBand, { title: 'Unlock the full revenue potential of your hotel or accommodation business.', text: null })
-      )
+    return h(S.Page, { brand: 'corporate' },
+      h(S.PageHero, { layout: 'centered', title: 'Welcome to SiteMinder Downloads', text: [
+        'Discover helpful ebooks, cheatsheets, infographics, and videos to unlock the full revenue potential of your hotel or accommodation business.',
+        'Specifically crafted for hoteliers, these free downloads can aid you in your daily operations, strategic planning, and interactions with guests.',
+        'Happy reading!'] }),
+      h(S.SubNav, { label: 'Download categories', items: [
+        { label: 'All', href: './downloads.html', active: true },
+        { label: 'eBooks', href: './downloads.html' },
+        { label: 'Infographics', href: './downloads.html' },
+        { label: 'Videos', href: './downloads.html' }] }),
+      h(DownloadList),
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
     );
   }
 

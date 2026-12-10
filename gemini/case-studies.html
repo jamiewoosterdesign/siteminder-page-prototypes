@@ -10,21 +10,24 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Custom section: case study cards with region tabs, search, uncropped images, full excerpts, and clear card spacing */
-.arch-sec { background: var(--bg-primary); }
-.arch-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
-.arch-tabs { overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
-.arch-search { width: 280px; max-width: 100%; }
-.arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-.arch-card { display: flex; flex-direction: column; background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); overflow: hidden; text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
-.arch-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15, 23, 42, .08); }
-.arch-media { background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); aspect-ratio: 16 / 9; overflow: hidden; }
-.arch-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.arch-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.arch-title { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 30px; letter-spacing: -0.015em; color: var(--text-primary); }
-.arch-desc { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
-.arch-cta { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--text-brand-secondary); }
-@media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; gap: 24px; } .arch-body { padding: 22px; } .arch-search { width: 100%; } }
+.cs-list { background: var(--bg-primary); }
+.cs-list-items { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: flex; flex-direction: column; gap: var(--spacing-3xl); }
+.cs-card { display: grid; grid-template-columns: 316px 1fr; gap: var(--spacing-4xl); align-items: start; padding: var(--spacing-3xl); background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); text-decoration: none; color: inherit; transition: box-shadow .2s ease, border-color .2s ease; }
+.cs-card:hover { border-color: var(--border-primary); box-shadow: var(--shadow-md); }
+.cs-card:focus-visible { outline: 2px solid var(--fg-brand-primary); outline-offset: 2px; }
+.cs-card-media { margin: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-secondary); }
+.cs-card-media img { display: block; width: 100%; height: auto; }
+.cs-card-body { display: flex; flex-direction: column; gap: var(--spacing-xl); min-width: 0; }
+.cs-card-title { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 400; color: var(--text-brand-secondary); }
+.cs-card-text { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--text-primary); }
+.cs-card-more { font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--text-link); }
+.cs-card:hover .cs-card-more { text-decoration: underline; }
+.cs-list-empty { text-align: center; font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+.cs-list-pages { display: flex; justify-content: center; margin-top: var(--spacing-5xl); }
+@media (max-width: 760px) {
+  .cs-card { grid-template-columns: 1fr; gap: var(--spacing-3xl); padding: var(--spacing-xl); }
+  .cs-card-title { font-size: 20px; line-height: 30px; }
+}
 </style>
 </head>
 <body>
@@ -35,7 +38,9 @@
   var H = window.SMUI_HELPERS, M = H.M, btn = H.btn;
 
   var LOCAL = {
+    '/investor-relations/get-in-touch/': './investors-contact.html',
     '/investors/contact/': './investors-contact.html',
+    '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
     '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
     '/downloads/': './downloads.html',
     '/events/': './events.html',
@@ -43,167 +48,113 @@
     '/r/': './blog.html',
     '/careers/roles/': './careers-roles.html',
     '/careers/': './careers-roles.html',
-    '/case-studies/': './case-studies.html'
+    '/jobs/': './careers-roles.html',
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './download-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  S.setLinkResolver(function (path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('/gemini/') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  });
 
-  var STORIES = [
-    {
-      image: M('pool-villa@1x.webp'),
-      region: 'Asia',
+  var IMG = './media/case-studies/';
+  var STUDIES = [
+    { img: IMG + 'minor-hotels-qatar.avif', w: 1920, hgt: 1000, alt: '',
       title: 'Minor Hotels’ Qatar properties streamline distribution with SiteMinder’s platform',
-      desc: 'Learn how Minor Hotels\' five Qatar properties, including Al Najada Doha Hotel Apartments by Oaks, manage rates and channels from one platform using SiteMinder\'s platform.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: M('skky-hotel-1200.webp'),
-      region: 'ANZ-Pacific',
+      text: 'Learn how Minor Hotels\' five Qatar properties, including Al Najada Doha Hotel Apartments by Oaks, manage rates and channels from one platform using SiteMinder\'s platform.' },
+    { img: M('skky-hotel-1200.webp'), w: 1200, hgt: 800, alt: '',
       title: 'SiteMinder enables Vulcan Hotel to stay focused on guests while competing with major brands',
-      desc: 'Learn how Sydney\'s Vulcan Hotel competes with major brands and frees a small team for guests using SiteMinder\'s channel manager and PMS integration.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: M('coastal-resort@1x.webp'),
-      region: 'ANZ-Pacific',
+      text: 'Learn how Sydney\'s Vulcan Hotel competes with major brands and frees a small team for guests using SiteMinder\'s channel manager and PMS integration.' },
+    { img: M('coastal-resort@1x.webp'), w: 1200, hgt: 800, alt: '',
       title: 'Seasons Botanic Gardens builds a distribution strategy that grows direct bookings with SiteMinder',
-      desc: 'Learn how Seasons Botanic Gardens grew direct bookings and automated occupancy-based rate controls in Melbourne using SiteMinder\'s channel manager and GDS.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/04.webp',
-      region: 'Europe',
+      text: 'Learn how Seasons Botanic Gardens grew direct bookings and automated occupancy-based rate controls in Melbourne using SiteMinder\'s channel manager and GDS.' },
+    { img: IMG + 'oku-andalusia.webp', w: 1024, hgt: 768, alt: '',
       title: 'How OKU Andalusia powers real-time rate execution with SiteMinder’s UltraSync',
-      desc: 'Set along the shores of La Alcaidesa on the southern Andalusian coast, overlooking the Mediterranean Sea and the Rock of Gibraltar, OKU Andalusia is a five-star lifestyle retreat designed for mindful luxury.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/05.png',
-      region: 'ANZ-Pacific',
+      text: 'A luxury sanctuary defined by thoughtful precision Set along the shores of La Alcaidesa on the southern Andalusian coast, overlooking the Mediterranean Sea and the Rock of Gibraltar, OKU Andalusia is a five-star lifestyle retreat designed for mindful luxury. With minimalist architecture, private pool suites, wellness spaces, and destination dining, the property offers guests an […]' },
+    { img: IMG + 'yering-gorge.png', w: 885, hgt: 400, alt: '',
       title: 'How Yering Gorge Cottages simplified distribution and widened its reach with SiteMinder and RevenYou',
-      desc: 'Learn how Yarra Valley retreat Yering Gorge Cottages centralised distribution, reached wholesale and inbound markets, and grew bookings and revenue with SiteMinder.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/06.jpg',
-      region: 'Asia',
+      text: 'Learn how Yarra Valley retreat Yering Gorge Cottages centralised distribution, reached wholesale and inbound markets, and grew bookings and revenue with SiteMinder.' },
+    { img: IMG + 'imperial-vung-tau.jpg', w: 1024, hgt: 833, alt: '',
       title: 'The IMPERIAL Hotel Vung Tau grows direct website bookings by 200% with SiteMinder',
-      desc: 'Discover how Martini Hotel in Groningen uses SiteMinder to reduce manual work, automate payments, improve distribution control and reach more guests.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: M('lounge@1x.webp'),
-      region: 'Europe',
+      text: 'Discover how Martini Hotel in Groningen uses SiteMinder to reduce manual work, automate payments, improve distribution control and reach more guests.' },
+    { img: M('lounge@1x.webp'), w: 1200, hgt: 800, alt: '',
       title: 'Martini Hotel brings online distribution under greater control with SiteMinder',
-      desc: 'Discover how Martini Hotel in Groningen uses SiteMinder to reduce manual work, automate payments, improve distribution control and reach more guests.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/08.jpg',
-      region: 'Africa',
+      text: 'Discover how Martini Hotel in Groningen uses SiteMinder to reduce manual work, automate payments, improve distribution control and reach more guests.' },
+    { img: IMG + 'cape-town-hollow.jpg', w: 1024, hgt: 461, alt: 'Woman relaxing and enjoying her stay at Cape Town Hollow',
       title: 'Cape Town Hollow Boutique Hotel lifts average room revenue by 19.4% with help from SiteMinder’s Dynamic Revenue Plus',
-      desc: 'Cape Town Hollow Boutique Hotel is a 56-room boutique hotel in the Gardens area of Cape Town, South Africa, opposite the city’s museum and park and surrounded by restaurants.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/09.png',
-      region: 'Europe',
+      text: 'Cape Town Hollow Boutique Hotel is a 56-room boutique hotel in the Gardens area of Cape Town, South Africa, opposite the city’s museum and park and surrounded by restaurants. Set in the shadow of Table Mountain, the four-star hotel offers rooms with views of the mountain, an outdoor pool and an on-site restaurant, Eighty-Ate. The […]' },
+    { img: IMG + 'turia-hotels.png', w: 885, hgt: 400, alt: '',
       title: 'Turia Hotels optimises distribution across three properties thanks to SiteMinder',
-      desc: 'Learn how Turia Hotels runs one distribution strategy across three Spanish hotels with SiteMinder, from a focused channel mix to a direct bookings share now above 20%.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/10.png',
-      region: 'Europe',
+      text: 'Learn how Turia Hotels runs one distribution strategy across three Spanish hotels with SiteMinder, from a focused channel mix to a direct bookings share now above 20%.' },
+    { img: IMG + 'interpals-eco-resort.png', w: 885, hgt: 400, alt: '',
       title: 'Interpals expands its commercial reach and manages more than 600 sites with SiteMinder',
-      desc: 'Discover how Interpals Eco Resort on the Costa Brava centralised 600+ sites and scrapped split inventory using SiteMinder’s booking engine and channel manager.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/11.png',
-      region: 'Asia',
+      text: 'Discover how Interpals Eco Resort on the Costa Brava centralised 600+ sites and scrapped split inventory using SiteMinder’s booking engine and channel manager.' },
+    { img: IMG + 'goose-living.png', w: 885, hgt: 400, alt: '',
       title: 'How Goose Living turned a Bangkok shophouse into a thriving boutique hotel with help from SiteMinder',
-      desc: 'Discover how Goose Living, an 18-room Bangkok boutique hotel, cut overbookings and won more direct bookings with SiteMinder’s channel manager and booking engine.',
-      href: './case-study-minor-hotels-qatar.html'
-    },
-    {
-      image: './media/case-studies/12.png',
-      region: 'Americas',
+      text: 'Discover how Goose Living, an 18-room Bangkok boutique hotel, cut overbookings and won more direct bookings with SiteMinder’s channel manager and booking engine.' },
+    { img: IMG + 'hotel-soleil-pacifico.png', w: 885, hgt: 340, alt: '',
       title: 'Hotel Soleil Pacífico earns 62% of its room revenue direct via SwissHotelier and SiteMinder’s platform',
-      desc: 'Discover how Hotel Soleil Pacífico in Guatemala earns 62% of room revenue direct, using SiteMinder\'s channel manager with SwissHotelier\'s Simple Booking.',
-      href: './case-study-minor-hotels-qatar.html'
-    }
+      text: 'Discover how Hotel Soleil Pacífico in Guatemala earns 62% of room revenue direct, using SiteMinder\'s channel manager with SwissHotelier\'s Simple Booking.' },
+    { img: IMG + 'moana-court-motel.webp', w: 1360, hgt: 901, alt: '',
+      title: '554 Moana Court Motel cuts OTA bookings reliance from 41% to 22% with help from SiteMinder',
+      text: 'A 10-unit NZ motel cut OTA bookings from 41% to 22%, saving on commission while growing revenue. Discover how the Moana Court Motel did it with SiteMinder.' },
+    { img: IMG + 'moov-hotels.png', w: 885, hgt: 400, alt: '',
+      title: 'Moov Hotels transforms distribution and revenue management with significant growth through SiteMinder’s platform',
+      text: 'Learn how Portuguese group Moov Hotels grew revenue and diversified distribution across its portfolio using SiteMinder\'s platform.' },
+    { img: IMG + 'hotel-cidnay.png', w: 885, hgt: 400, alt: '',
+      title: 'Hotel Cidnay simplifies distribution and operations with SiteMinder’s platform',
+      text: 'Find out how Hotel Cidnay centralised distribution, reduced the risk of overbookings, and made more informed decisions using SiteMinder’s channel manager and Insights solutions.' }
   ];
 
-  var REGIONS = ['Show all', 'Africa', 'ANZ-Pacific', 'Americas', 'Asia', 'Europe', 'UK & Ireland'];
+  var REGIONS = [
+    { label: 'Show all', href: './case-studies.html', active: true },
+    { label: 'Africa', href: './case-studies.html' },
+    { label: 'ANZ-Pacific', href: './case-studies.html' },
+    { label: 'Americas', href: './case-studies.html' },
+    { label: 'Asia', href: './case-studies.html' },
+    { label: 'Europe', href: './case-studies.html' },
+    { label: 'UK & Ireland', href: './case-studies.html' }
+  ];
 
-  function CaseStudiesGrid() {
-    var regState = React.useState('Show all');
-    var qState = React.useState('');
-    var reg = regState[0], setReg = regState[1];
-    var q = qState[0].trim().toLowerCase();
-    var shown = STORIES.filter(function (s) {
-      var okReg = reg === 'Show all' || s.region === reg;
-      var okQ = !q || s.title.toLowerCase().indexOf(q) >= 0 || s.desc.toLowerCase().indexOf(q) >= 0;
-      return okReg && okQ;
-    });
+  function StudyCard(p) {
+    var s = p.s;
+    return h('li', null,
+      h('a', { className: 'cs-card', href: './case-study-minor-hotels-qatar.html' },
+        h('figure', { className: 'cs-card-media' },
+          h('img', { src: s.img, alt: s.alt, width: s.w, height: s.hgt, loading: p.i < 3 ? 'eager' : 'lazy' })),
+        h('div', { className: 'cs-card-body' },
+          h('h3', { className: 'cs-card-title', 'data-reveal': 'off' }, s.title),
+          h('p', { className: 'cs-card-text' }, s.text),
+          h('span', { className: 'cs-card-more' }, 'Read more'))));
+  }
 
-    return h('section', { className: 'arch-sec sm-pad-80', 'aria-label': 'Case Studies' },
+  function StudyList(p) {
+    var needle = p.q.trim().toLowerCase();
+    var shown = STUDIES.filter(function (s) { return !needle || (s.title + ' ' + s.text).toLowerCase().indexOf(needle) !== -1; });
+    return h('section', { className: 'cs-list sm-pad-80' },
       h('div', { className: 'sm-container' },
-        h('div', { className: 'arch-controls' },
-          h('div', { className: 'arch-tabs' },
-            h(S.Tabs, {
-              type: 'brand',
-              value: reg,
-              onChange: setReg,
-              tabs: REGIONS.map(function (r) { return { value: r, label: r }; })
-            })
-          ),
-          h('div', { className: 'arch-search' },
-            h(S.InputField, {
-              placeholder: 'Search',
-              value: qState[0],
-              onChange: function (e) { qState[1](e.target.value); },
-              iconLeading: H.KI('search-lg')
-            })
-          )
-        ),
-        h('div', { className: 'arch-grid' },
-          shown.map(function (item, i) {
-            return h('a', { key: i, className: 'arch-card', href: item.href },
-              h('div', { className: 'arch-media' },
-                h('img', { src: item.image, alt: item.title })
-              ),
-              h('div', { className: 'arch-body' },
-                h('div', null, h(S.Badge, { color: 'brand', size: 'sm' }, item.region)),
-                h('h3', { className: 'arch-title', 'data-reveal': 'off' }, item.title),
-                h('p', { className: 'arch-desc' }, item.desc),
-                h('span', { className: 'arch-cta' }, 'Read more →')
-              )
-            );
-          })
-        )
-      )
-    );
+        shown.length
+          ? h('ul', { className: 'cs-list-items' }, shown.map(function (s, i) { return h(StudyCard, { key: i, s: s, i: i }); }))
+          : h('p', { className: 'cs-list-empty', role: 'status' }, 'No results'),
+        h('div', { className: 'cs-list-pages' },
+          h(S.Pagination, { page: 1, total: 15, onChange: function () {} }))));
   }
 
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
-
-      h(S.PageHero, {
-        layout: 'photo',
-        title: 'Case Studies',
+    var st = React.useState(''), q = st[0], setQ = st[1];
+    return h(S.Page, { brand: 'corporate' },
+      h(S.PageHero, { layout: 'centered', title: 'Case Studies',
         text: 'With SiteMinder, rooms are booked, inventory is updated, margins are maximised and hoteliers tend to guests, not technology. Read these hotel case studies to see how some of our customers achieved their potential.',
-        actions: [
-          btn('t', 'primary', 'Take a product tour', { href: '/watch-demo/' }),
-          btn('c', 'secondary', 'Contact us', { href: '/contact/' })
-        ],
-        photo: M('hotel-hero-wide-2048.webp'),
-        photoAlt: 'SiteMinder customer hotel'
-      }),
-
-      h(CaseStudiesGrid),
-
-      h(S.CtaBand, { title: 'Read these hotel case studies to see how some of our customers achieved their potential.', text: null })
+        actions: [btn('tour', 'primary', 'Take a product tour', { href: 'https://www.siteminder.com/watch-demo/' }), btn('contact', 'secondary', 'Contact us', { href: 'https://www.siteminder.com/contact/' })] }),
+      h(S.SubNav, { label: 'Regions', items: REGIONS, search: { label: 'Search case studies', placeholder: 'Search', value: q, onChange: setQ } }),
+      h(StudyList, { q: q }),
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
     );
   }
 

@@ -10,7 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-.inv-choices { padding-top: 16px; padding-bottom: 80px; }
+.ir-inline-link, .ir-inline-link:visited { color: var(--text-link); text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -18,98 +18,77 @@
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS, btn = H.btn, C = H.CONTACT;
+  var H = window.SMUI_HELPERS, UI = H.UI, INVESTOR_NAV = H.INVESTOR_NAV;
 
   var LOCAL = {
     '/investor-relations/get-in-touch/': './investors-contact.html',
+    '/investors/contact/': './investors-contact.html',
     '/calculate-your-occupancy-rate/': './occupancy-calculator.html',
+    '/r/hotel-occupancy-calculator/': './occupancy-calculator.html',
     '/downloads/': './downloads.html',
     '/events/': './events.html',
+    '/blog/': './blog.html',
     '/r/': './blog.html',
+    '/careers/roles/': './careers-roles.html',
+    '/careers/': './careers-roles.html',
     '/jobs/': './careers-roles.html',
-    '/case-studies/': './case-studies.html'
+    '/case-studies/': './case-studies.html',
+    '/downloads/boutique-distribution-check/': './download-boutique-distribution-check.html',
+    '/r/hotel-ai-visibility/': './blog-hotel-ai-visibility.html',
+    '/case-studies/minor-hotels-qatar-properties/': './case-study-minor-hotels-qatar.html',
+    '/events/fitur-2027/': './event-fitur-2027.html'
   };
-  S.setLinkResolver(function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); });
+  function resolve(path) {
+    if (!path || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('/gemini/') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  }
+  S.setLinkResolver(resolve);
+
+  var kitIcon = function (group, i) { return INVESTOR_NAV.items[group].items[i].icon; };
+  var IR_NAV = {
+    title: 'Investor relations',
+    href: '/investor-relations/',
+    items: [
+      { label: 'Financials', items: [
+        { icon: kitIcon(0, 0), label: 'ASX Announcements', href: '/asx-announcements/' },
+        { icon: kitIcon(0, 1), label: 'Reports', href: '/investor-relations/reports/' },
+        { icon: kitIcon(0, 2), label: 'Presentations', href: '/investor-relations/presentations/' }] },
+      { label: 'Governance', items: [
+        { icon: kitIcon(1, 0), label: 'Leadership', href: '/investor-relations/leadership/' },
+        { icon: kitIcon(1, 1), label: 'Board', href: '/investor-relations/board/' },
+        { icon: kitIcon(1, 2), label: 'ESG', href: '/investor-relations/esg-statement/' },
+        { icon: kitIcon(1, 3), label: 'Policies', href: '/investor-relations/policies/' }] },
+      { label: 'Shareholder Information', href: '/investor-relations/shareholder-information/' },
+      { label: 'Get in Touch', href: '/investor-relations/get-in-touch/', active: true }
+    ]
+  };
+
+  var a = function (k, path, label) { return h('a', { key: k, className: 'ir-inline-link', href: resolve(path) }, label); };
 
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
+    return h(S.Page, { brand: 'corporate' },
 
-      h(S.SubNav, H.INVESTOR_NAV),
+      h(S.SubNav, IR_NAV),
 
-      h(S.PageHero, {
-        layout: 'centered',
-        className: 'sm-contact-tint sm-contact-intro',
-        eyebrow: 'Investor relations',
-        title: 'Get in Touch'
-      }),
+      h(S.PageHero, { layout: 'centered', title: 'Get in Touch', cards: [
+        { icon: UI('mail'), title: 'Investor relations', text: 'investor.relations@siteminder.com', href: 'mailto:investor.relations@siteminder.com' },
+        { icon: UI('mail'), title: 'Media enquiries', text: 'media@siteminder.com', href: 'mailto:media@siteminder.com' }
+      ] }),
 
-      h(S.ContactChoices, {
-        className: 'sm-contact-tint inv-choices',
-        items: [
-          {
-            tone: 'sales',
-            icon: h(S.BellIcon),
-            title: 'Investor relations',
-            text: 'investor.relations@siteminder.com',
-            action: btn('ir', 'primary', 'Email Investor relations', { href: 'mailto:investor.relations@siteminder.com' })
-          },
-          {
-            tone: 'support',
-            bg: C.supportBg,
-            bgMobile: C.supportBgMobile,
-            icon: h('img', { src: C.icons.messaging, alt: '' }),
-            title: 'Media enquiries',
-            text: 'media@siteminder.com',
-            action: btn('md', 'white', 'Email Media enquiries', { href: 'mailto:media@siteminder.com' })
-          }
-        ]
-      }),
+      h(S.Faq, { title: 'FAQs', items: [
+        { q: 'How can I buy shares in SiteMinder Limited?', a: 'Our shares are publicly traded on the Australian Securities Exchange (ASX).' },
+        { q: 'What is the ticker code for SiteMinder Limited?', a: 'Our ticker code on the ASX is “SDR”.' },
+        { q: 'Where can I find out about my holdings, update my details, or view my transactions related to SiteMinder Limited shares?', a: ['Please contact our share registry company, Automic Group, using the details on our ', a('l1', '/investor-relations/shareholder-information/', 'Shareholder Information'), ' page.'] },
+        { q: 'Where is SiteMinder Limited headquartered?', a: 'We’re a global company headquartered in Sydney, Australia.' },
+        { q: 'When did SiteMinder Limited list on the ASX?', a: 'We began trading on the ASX on Monday, 8 November 2021.' },
+        { q: 'When does SiteMinder Limited’s fiscal year end?', a: 'We operate on the Australian financial year, beginning 1 July and ending 30 June.' },
+        { q: 'Where can I get the latest company news on SiteMinder Limited?', a: ['All our ASX announcements can be found ', a('l2', '/investor-relations/asx-announcements/', 'here'), '. For all other announcements on our product developments, people appointments, trend analyses and thought leadership reports, please visit our ', a('l3', '/news/', 'Media Centre'), '.'] }
+      ] }),
 
-      h(S.Faq, {
-        title: 'FAQs',
-        items: [
-          {
-            q: 'How can I buy shares in SiteMinder Limited?',
-            a: 'Our shares are publicly traded on the Australian Securities Exchange (ASX).'
-          },
-          {
-            q: 'What is the ticker code for SiteMinder Limited?',
-            a: 'Our ticker code on the ASX is “SDR”.'
-          },
-          {
-            q: 'Where can I find out about my holdings, update my details, or view my transactions related to SiteMinder Limited shares?',
-            a: h('span', null,
-              'Please contact our share registry company, Automic Group, using the details on our ',
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/investor-relations/shareholder-information/' }, 'Shareholder Information'),
-              ' page.'
-            )
-          },
-          {
-            q: 'Where is SiteMinder Limited headquartered?',
-            a: 'We’re a global company headquartered in Sydney, Australia.'
-          },
-          {
-            q: 'When did SiteMinder Limited list on the ASX?',
-            a: 'We began trading on the ASX on Monday, 8 November 2021.'
-          },
-          {
-            q: 'When does SiteMinder Limited’s fiscal year end?',
-            a: 'We operate on the Australian financial year, beginning 1 July and ending 30 June.'
-          },
-          {
-            q: 'Where can I get the latest company news on SiteMinder Limited?',
-            a: h('span', null,
-              'All our ASX announcements can be found ',
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/investor-relations/asx-announcements/' }, 'here'),
-              '. For all other announcements on our product developments, people appointments, trend analyses and thought leadership reports, please visit our ',
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/news/' }, 'Media Centre'),
-              '.'
-            )
-          }
-        ]
-      }),
-
-      h(S.CtaBand, { title: 'Get in Touch', text: null })
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
     );
   }
 
