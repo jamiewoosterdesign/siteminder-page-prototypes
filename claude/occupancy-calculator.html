@@ -15,7 +15,7 @@
 .occ-calc { background: var(--bg-primary); }
 .occ-calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4xl); align-items: stretch; max-width: 1146px; margin-inline: auto; }
 .occ-calc-card { background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; gap: var(--spacing-3xl); }
-.occ-calc-result { background: var(--bg-brand-secondary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-3xl); }
+.occ-calc-result { background: var(--panel-fill, var(--bg-brand-secondary)); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-3xl); }
 .occ-calc-result-text { margin: 0; font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: -0.02em; color: var(--text-primary); }
 .occ-calc-result-text strong { font-weight: 500; color: var(--text-brand-primary); }
 .occ-calc-bar { height: 10px; border-radius: var(--radius-full); background: var(--bg-tertiary); overflow: hidden; }
@@ -198,7 +198,7 @@
   ];
 
   function PageContent() {
-    return h(S.Page, { brand: 'corporate' },
+    return h(S.Page, { brand: 'product' },
       h(S.PageHero, { layout: 'centered', title: 'Calculate your Hotel Occupancy Rate' }),
 
       h(Calculator),
