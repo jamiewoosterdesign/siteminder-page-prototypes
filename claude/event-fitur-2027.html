@@ -19,7 +19,7 @@
 .evt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--spacing-8xl); align-items: start; }
 .evt-main { min-width: 0; max-width: 760px; }
 .evt-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-5xl); }
-.evt-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.evt-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); background: var(--headline-fill); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } /* kit hero title fill: blue gradient settling into grey */
 .evt-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
 .evt-meta strong { color: var(--text-primary); font-weight: 600; }
 .evt-media { margin-bottom: var(--spacing-4xl); }

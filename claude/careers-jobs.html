@@ -11,9 +11,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* User rule for corporate pages: titles are solid corporate grey, never a gradient.
-   Token-level override only (the kit hero reads --headline-fill); no kit component CSS is touched. */
-:root, [data-theme="corporate"] { --headline-fill: linear-gradient(var(--text-primary), var(--text-primary)); }
 /* Custom section: job listings (filter bar + roles grouped by department).
    No kit component lists linked rows grouped under headings with dropdown filters
    (Directory is a logo-card grid with search and no item links). Built from kit tokens,
