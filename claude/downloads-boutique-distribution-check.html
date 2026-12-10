@@ -22,7 +22,7 @@
 .bdc-title { margin: 0; font: 400 44px/52px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); background: var(--headline-fill); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } /* kit hero title fill: blue gradient settling into grey */
 .bdc-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-xl); margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
 .bdc-lead { margin: 0; font-size: 20px; line-height: 28px; color: var(--text-tertiary); }
-.bdc-media { margin-bottom: var(--spacing-4xl); }
+.bdc-media { margin-bottom: var(--spacing-4xl); border-radius: 0; } /* banner.png has its own rounded blue frame baked in: no second radius */
 .bdc-share { margin-bottom: var(--spacing-4xl); padding-bottom: var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); }
 .bdc-badge { display: block; width: 150px; height: auto; }
 .bdc-copy { display: flex; flex-direction: column; gap: var(--spacing-xl); }
@@ -118,7 +118,7 @@
               { name: 'Phone', label: 'Phone number', type: 'tel', required: true, half: true, autoComplete: 'tel' },
               { name: 'Company', label: 'Company name', required: true, half: true, autoComplete: 'organization' },
               { name: 'Number_of_rooms__c_account', label: 'Number of rooms', type: 'number', required: true, half: true },
-              { name: 'Country', label: 'Country', type: 'select', required: true, half: true, placeholder: 'Select your country', options: COUNTRIES },
+              { name: 'Country', label: 'Country', type: 'select', required: true, half: true, placeholder: 'Select country', options: COUNTRIES },
               { name: 'Title', label: 'Job title', type: 'select', placeholder: 'Select your role', options: JOBS }
             ],
             consent: h(React.Fragment, null, 'By clicking you agree to allow SiteMinder to periodically send you newsletters, webinar invites, industry thought leadership and offers via email, SMS or WhatsApp, and otherwise use your data in accordance with our ', h('a', { href: 'https://www.siteminder.com/legal/privacy/', target: '_blank', rel: 'noopener noreferrer' }, 'privacy policy'), '. You can withdraw your consent at any time by clicking unsubscribe on all our emails or in our website footer.'),

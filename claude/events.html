@@ -12,6 +12,8 @@
 <style>
   /* Events list sits on plain white: only the hero keeps the kit's blue page-top fade. */
   .ev-list { background: var(--base-white); }
+  /* Event banners have their own frame and rounded panels baked in: show them square, no second radius. */
+  .ev-banner.sm-media { border-radius: 0; }
 </style>
 </head>
 <body>
@@ -52,7 +54,7 @@
       // Event cards. MediaFrame keeps the banners' own 1340 / 698 ratio so no baked-in text is cropped.
       h(S.MediaCards, { className: 'ev-list', items: EVENTS.map(function (e) {
         return {
-          media: h('a', { href: e.href, 'aria-label': e.title }, h(S.MediaFrame, { size: 'card', ratio: '1340 / 698', photo: e.img, alt: e.title + ' event banner' })),
+          media: h('a', { href: e.href, 'aria-label': e.title }, h(S.MediaFrame, { className: 'ev-banner', size: 'card', ratio: '1340 / 698', photo: e.img, alt: e.title + ' event banner' })),
           title: h('a', { href: e.href, style: { color: 'inherit', textDecoration: 'none' } }, e.title),
           text: h(React.Fragment, null,
             h('time', null, e.date), h('br'), e.place, h('br'),
