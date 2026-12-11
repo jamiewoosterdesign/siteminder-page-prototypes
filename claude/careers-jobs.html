@@ -17,7 +17,7 @@
    sm-container and the kit SelectField. */
 .jobs-board { padding: var(--spacing-5xl) 0 var(--spacing-9xl); font-family: var(--font-body); }
 .jobs-filters { margin-bottom: var(--spacing-5xl); }
-.jobs-filters-title { margin: 0 0 var(--spacing-xl); font: 600 16px/24px var(--font-body); color: var(--text-primary); }
+.jobs-filters-title { margin: 0 0 var(--spacing-xl); font: 600 16px/22px var(--font-body); color: var(--text-primary); }
 .jobs-filters-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-xl); }
 .jobs-dept + .jobs-dept { margin-top: var(--spacing-5xl); }
 .jobs-dept-title { margin: 0 0 var(--spacing-xl); font: 400 24px/32px var(--font-display); color: var(--text-primary); }
@@ -25,11 +25,11 @@
 .jobs-row { display: block; padding: var(--spacing-2xl) var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--base-white); color: inherit; text-decoration: none; transition: box-shadow .2s ease, border-color .2s ease; }
 .jobs-row:hover { border-color: var(--border-brand); box-shadow: var(--elevation-2-card); }
 .jobs-row:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
-.jobs-row-title { margin: 0 0 var(--spacing-xs); font: 400 20px/30px var(--font-body); color: var(--text-primary); }
-.jobs-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+.jobs-row-title { margin: 0 0 var(--spacing-xs); font: 400 20px/27px var(--font-body); color: var(--text-primary); }
+.jobs-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 19px; color: var(--text-tertiary); }
 .jobs-meta li + li::before { content: "\2022"; margin-right: var(--spacing-xs); }
 .jobs-empty-title { margin: 0 0 var(--spacing-md); font: 400 24px/32px var(--font-display); color: var(--text-primary); }
-.jobs-empty-text { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-secondary); }
+.jobs-empty-text { margin: 0; font-size: 18px; line-height: 25px; color: var(--text-secondary); }
 .jobs-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 761px) { .jobs-filters-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (max-width: 1000px) { .jobs-filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -37,7 +37,7 @@
   .jobs-board { padding: var(--spacing-4xl) 0 var(--spacing-6xl); }
   .jobs-filters-grid { grid-template-columns: 1fr; gap: var(--spacing-lg); }
   .jobs-row { padding: var(--spacing-xl) var(--spacing-2xl); }
-  .jobs-row-title { font-size: 18px; line-height: 28px; }
+  .jobs-row-title { font-size: 18px; line-height: 25px; }
 }
 </style>
 </head>
