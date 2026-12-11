@@ -30,6 +30,15 @@
 .csd-share { padding-bottom: var(--spacing-3xl); margin-bottom: var(--spacing-4xl); border-bottom: 1px solid var(--border-secondary); }
 .csd-share-badge img { display: block; width: 150px; height: auto; }
 .csd-side { display: flex; flex-direction: column; gap: var(--spacing-4xl); }
+.post-cta-card { overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-3xl); background: var(--bg-primary); box-shadow: var(--shadow-xs); }
+.post-cta-card-art, .post-cta-card-art img { display: block; width: 100%; height: auto; }
+.post-cta-card-body { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl); padding: var(--spacing-3xl) var(--spacing-3xl) 28px; text-align: center; }
+.post-cta-card-icon { display: block; margin-bottom: calc(var(--spacing-xl) - var(--spacing-3xl)); }
+.post-cta-card h3 { margin: 0; font: 400 24px/28px var(--font-display); color: var(--text-primary); }
+.post-cta-card h3 + p { margin: calc(var(--spacing-md) - var(--spacing-3xl)) 0 0; font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
+.post-cta-card h3.post-cta-card-narrow { max-width: 281px; }
+.post-cta-card-accent { color: var(--text-brand-tertiary, var(--brand-600)); }
+.post-cta-card .sm-btn { align-self: stretch; justify-content: center; }
 .csd-side-img { display: block; }
 .csd-side-img img { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); }
 .csd-side-card { display: flex; flex-direction: column; gap: var(--spacing-xl); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); }
@@ -69,6 +78,7 @@
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
   var IMG = '/claude/media/case-study-minor-hotels-qatar/';
   var SM = 'https://www.siteminder.com';
+  var CTA_IMG = '/claude/media/blog-hotel-ai-visibility/';
   var TITLE = 'Minor Hotels’ Qatar properties streamline distribution with SiteMinder’s platform';
   var PAGE_URL = SM + '/case-studies/minor-hotels-qatar-properties/';
   var enc = encodeURIComponent;
@@ -136,13 +146,20 @@
         submitLabel: 'Subscribe',
         onSubmit: function () {}
       }),
-      h('a', { className: 'csd-side-img', href: SM + '/dynamic-revenue-plus/' },
-        h('img', { src: IMG + 'sidebar-dynamic-revenue-plus.jpg', alt: '', width: 516, height: 516, loading: 'lazy' })),
-      h('div', { className: 'csd-side-card' },
-        h('h3', null, 'See how SiteMinder gives hotels unbeatable revenue results'),
-        h('a', { className: 'csd-side-img', href: SM + '/watch-demo/' },
-          h('img', { src: IMG + 'sidebar-watch-demo.png', alt: 'siteminder watch demo cta', width: 520, height: 380, loading: 'lazy' })),
-        h('div', null, btn('wd', 'secondary', 'Watch demo')))
+      /* Sidebar CTA cards: the same two cards as the blog post (Figma CTA card concepts 4413:32860). */
+      h('div', { className: 'post-cta-card' },
+        h('img', { className: 'post-cta-card-art', src: CTA_IMG + 'promo-dynamic-revenue-plus@2x.webp', width: 358, height: 300, alt: 'SiteMinder mobile app showing dynamic pricing recommendations', loading: 'lazy' }),
+        h('div', { className: 'post-cta-card-body' },
+          h('img', { className: 'post-cta-card-icon', src: CTA_IMG + 'dynamic-revenue-plus-icon.svg', width: 48, height: 48, alt: '' }),
+          h('h3', null, 'Dynamic Revenue ', h('span', { className: 'post-cta-card-accent' }, 'Plus')),
+          h('p', null, 'Tailored pricing recommendations powered by real-time property and market performance'),
+          h(S.Button, { hierarchy: 'primary', size: 'lg', href: SM + '/dynamic-revenue-plus/' }, 'Learn more'))),
+      h('div', { className: 'post-cta-card' },
+        h('a', { className: 'post-cta-card-art', href: SM + '/watch-demo/', 'aria-label': 'Watch the SiteMinder demo' },
+          h('img', { src: CTA_IMG + 'promo-watch-demo@2x.webp', width: 358, height: 232, alt: '', loading: 'lazy' })),
+        h('div', { className: 'post-cta-card-body' },
+          h('h3', { className: 'post-cta-card-narrow' }, 'See how SiteMinder gives hotels unbeatable revenue results.'),
+          h(S.Button, { hierarchy: 'secondary', size: 'lg', href: SM + '/watch-demo/' }, 'Watch demo')))
     );
   }
 
