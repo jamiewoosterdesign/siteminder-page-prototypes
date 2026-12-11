@@ -14,7 +14,25 @@
 <script src="/claude/partners-microsite/shared.js"></script>
 <style>
 /* Ways to Partner only. CUSTOM (kit gap): the route comparison table, the route detail with more than one next step (same pm-rd classes as
-   PM.RouteDetail), the paired secondary routes (Refer, Resell) and the route-aware note under the closing CTA. Kit tokens only. */
+   PM.RouteDetail), the paired secondary routes (Refer, Resell) and the route-aware note under the closing CTA. Kit tokens only.
+   Round 3 look: plain Corporate page (no Partners switch). Partner colour only in: the hero art panel (shared pm-hero-art classes), the
+   Build / Implement animated visuals (PM.Visual) and the ONE bold PM.Band (Refer + Resell as white cards), plus red pill eyebrows on most
+   section heads (Partner routes, Priority, band, Integrations, Resources). */
+
+/* Hero: the shared layered hero art (pm-hero-art) with a team photo card instead of an animation. */
+.wp-hero-photo .sm-media, .wp-hero-photo .sm-media img { border-radius: var(--radius-4xl); }
+
+/* Build / Implement: animated visual in the feature slot. */
+.wp-visual { width: 100%; max-width: 600px; margin-inline: auto; }
+.pm-rd-kicker .pm-pill { margin: 0; }
+
+/* Refer + Resell in the bold band: white cards with a small animated media (AS-series, card slot). */
+.pm-band .wp-pair { gap: var(--spacing-xl); }
+html body .pm-band .wp-sub { padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-4xl); border: 0; border-radius: var(--radius-3xl); box-shadow: var(--shadow-xl); }
+.wp-sub-media { width: 100%; margin-bottom: var(--spacing-3xl); }
+.wp-sub-media .sm-media { width: 100%; height: auto; }
+.wp-sub-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; box-sizing: border-box; padding-inline: var(--spacing-xl); }
+.wp-sub-body .wp-rd-actions { margin-top: auto; padding-top: var(--spacing-3xl); }
 .wp-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
 
 /* Route comparison */
@@ -42,7 +60,7 @@
 .wp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); }
 .wp-sub { display: flex; flex-direction: column; align-items: flex-start; padding: var(--spacing-5xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); font-family: var(--font-body); scroll-margin-top: 140px; }
 .wp-sub .pm-rd-kicker { margin-bottom: var(--spacing-2xl); }
-.wp-sub h2 { margin: 0; font: 400 32px/40px var(--font-display); letter-spacing: -0.01em; color: var(--text-primary); }
+.wp-sub h3.wp-sub-title { margin: 0; font: 400 32px/40px var(--font-display); letter-spacing: -0.01em; color: var(--text-primary); }
 .wp-sub .pm-rd-intro { margin-bottom: var(--spacing-3xl); }
 .wp-sub .pm-rd-block { width: 100%; padding-top: var(--spacing-2xl); border-top: 1px solid var(--border-secondary); }
 .wp-sub .wp-rd-actions { margin-top: var(--spacing-4xl); }
@@ -84,7 +102,9 @@
   .wp-table tbody { grid-template-columns: minmax(0, 1fr); }
   .wp-compare > h3 { font-size: 24px; line-height: 32px; text-align: left; }
   .wp-sub { padding: var(--spacing-3xl); }
-  .wp-sub h2 { font-size: 28px; line-height: 36px; }
+  .wp-sub h3.wp-sub-title { font-size: 28px; line-height: 36px; }
+  html body .pm-band .wp-sub { padding: var(--spacing-md) var(--spacing-md) var(--spacing-3xl); }
+  .wp-sub-body { padding-inline: var(--spacing-md); }
   .wp-rd-actions > .sm-btn, .wp-rd-actions > .pm-handoff { width: 100%; }
   .wp-rd-actions > .sm-btn:not(.pm-action-link), .wp-rd-actions > .pm-handoff > .sm-btn:not(.pm-action-link) { width: 100%; justify-content: center; }
   .wp-rd-links { flex-direction: column; }
@@ -117,8 +137,20 @@
       heroText: 'Build, implement, refer or resell. Explore how your expertise can open new opportunities for your business and help hoteliers thrive.',
       heroCta: 'Explore the partner routes',
       heroLead: 'Technology and connectivity partners: Build with SiteMinder',
-      heroPhotoAlt: 'Two SiteMinder colleagues working together at a laptop',
+      heroPhotoAlt: 'SiteMinder colleagues in a meeting room on a video call with remote teammates',
+      heroChipTitle: 'Build with SiteMinder',
+      heroChipText: 'Technology and connectivity partners',
+      buildVisualAlt: 'Animated product view: one rate update pushed out to every connected channel',
+      implVisualAlt: 'Animated product view: a portfolio health check with each channel connection syncing',
+      bandEyebrow: 'More ways to partner',
+      bandTitle: 'Refer or resell',
+      bandText: 'Two routes that start from the connections you already have: a business connection, or your customer relationships.',
+      referVisualAlt: 'Animated product view: connecting a hotel’s existing technology',
+      resellVisualAlt: 'Animated product view: update once, sync automatically',
 
+      selEyebrow: 'Partner routes',
+      intEyebrow: 'Integrations',
+      relEyebrow: 'Resources',
       selTitle: 'Explore the ways we can work together',
       selText: 'Each route (Build, Implement, Refer, Resell) starts from a different kind of expertise. Compare what it involves and where it can lead before choosing your next step.',
       selCta: 'Compare partner routes',
@@ -187,8 +219,20 @@
       heroText: 'Construir, implementar, referir o revender. Descubre cómo tu experiencia puede abrir nuevas oportunidades para tu negocio y ayudar a los hoteleros a prosperar.',
       heroCta: 'Explora las vías de colaboración',
       heroLead: 'Partners de tecnología y conectividad: construye con SiteMinder',
-      heroPhotoAlt: 'Dos compañeras de SiteMinder trabajando juntas con un portátil',
+      heroPhotoAlt: 'Compañeras de SiteMinder en una sala de reuniones, en videollamada con compañeros en remoto',
+      heroChipTitle: 'Construye con SiteMinder',
+      heroChipText: 'Partners de tecnología y conectividad',
+      buildVisualAlt: 'Vista animada del producto: una actualización de tarifas enviada a todos los canales conectados',
+      implVisualAlt: 'Vista animada del producto: una revisión del estado de la cartera con cada conexión de canal sincronizándose',
+      bandEyebrow: 'Más formas de colaborar',
+      bandTitle: 'Referir o revender',
+      bandText: 'Dos vías que parten de las conexiones que ya tienes: un contacto de negocio o tus relaciones con clientes.',
+      referVisualAlt: 'Vista animada del producto: conectar la tecnología que ya usa un hotel',
+      resellVisualAlt: 'Vista animada del producto: actualiza una vez y se sincroniza automáticamente',
 
+      selEyebrow: 'Vías de colaboración',
+      intEyebrow: 'Integraciones',
+      relEyebrow: 'Recursos',
       selTitle: 'Descubre las formas en que podemos trabajar juntos',
       selText: 'Cada vía (Construir, Implementar, Referir, Revender) parte de un tipo de experiencia distinto. Compara lo que implica y adónde puede llevarte antes de elegir tu siguiente paso.',
       selCta: 'Compara las vías de colaboración',
@@ -293,7 +337,8 @@
       h('div', { className: 'sm-container pm-rd-grid' },
         h('div', { className: 'pm-rd-copy' },
           h('div', { className: 'pm-rd-kicker' }, h('span', { className: 'sm-icon-tile' }, r.icon), h('span', { className: 'sm-sec-eyebrow' }, tx(r.title)),
-            r.priority && p.badge && h(S.Badge, { color: 'purple', size: 'sm' }, p.badge)),
+            // Priority route: the small partner-red pill (one of the page's two pills) instead of the old violet badge.
+            r.priority && p.badge && h(PM.Pill, null, p.badge)),
           h('h2', { id: p.k + '-title' }, p.title),
           h('p', { className: 'pm-rd-intro' }, p.text),
           h('div', { className: 'pm-rd-blocks' }, (p.blocks || []).map(function (b, i) { return h(F, { key: i }, block(b)); })),
@@ -305,17 +350,34 @@
         h('div', { className: 'pm-rd-aside' }, p.aside)));
   }
 
-  /* LOCAL: a secondary route (Refer, Resell) as a card in a pair. Same kicker and block classes as the route detail. */
+  /* LOCAL: a secondary route (Refer, Resell) as a white card inside the bold PM.Band. Same kicker and block classes as the route detail.
+     The band carries the section h2, so the route name is an h3 here and its block heading an h4.
+     media: a small AS-series master animation in a kit card slot (424×250).
+     DELIBERATE EXCEPTION (requested by the user for the partner microsite, Dec 2026): the kit shows animations on Product pages only and
+     MediaFrame shows its photo under Corporate unless you pass force. These card animations pass force: true on purpose (same as PM.Visual). */
   function SubRoute(p) {
     var r = PM.ROUTE[p.k];
     return h('article', { id: p.k, className: 'wp-sub', 'aria-labelledby': p.k + '-title' },
-      h('div', { className: 'pm-rd-kicker' }, h('span', { className: 'sm-icon-tile' }, r.icon), h('span', { className: 'sm-sec-eyebrow' }, tx(r.title))),
-      h('h2', { id: p.k + '-title' }, p.title),
-      h('p', { className: 'pm-rd-intro' }, p.text),
-      p.block && h('div', { className: 'pm-rd-block' }, h('h3', null, p.block.title), h('p', { className: 'wp-rd-block-note' }, p.block.note)),
-      h('div', { className: 'wp-rd-actions' }, p.actions.map(function (a, i) {
-        return h('div', { key: i }, h(PM.Action, Object.assign(i === 0 ? { hierarchy: 'secondary' } : {}, a)));
-      })));
+      p.media && h('div', { className: 'wp-sub-media' }, H.MA(p.media, { force: true, size: 'card', alt: p.mediaAlt })),
+      h('div', { className: 'wp-sub-body' },
+        h('div', { className: 'pm-rd-kicker' }, h('span', { className: 'sm-icon-tile' }, r.icon), h('span', { className: 'sm-sec-eyebrow' }, tx(r.title))),
+        h('h3', { id: p.k + '-title', className: 'wp-sub-title' }, p.title),
+        h('p', { className: 'pm-rd-intro' }, p.text),
+        p.block && h('div', { className: 'pm-rd-block' }, h('h4', null, p.block.title), h('p', { className: 'wp-rd-block-note' }, p.block.note)),
+        h('div', { className: 'wp-rd-actions' }, p.actions.map(function (a, i) {
+          return h('div', { key: i }, h(PM.Action, Object.assign(i === 0 ? { hierarchy: 'primary' } : {}, a)));
+        }))));
+  }
+
+  /* LOCAL: the layered hero art from shared.css (pm-hero-art: partner-gradient panel + card + glass chip), with a team photo in the card
+     instead of an animation, so this page's hero isn't a repeat of Home's. */
+  function HeroPhotoArt(p) {
+    return h('div', { className: 'pm-hero-art wp-hero-photo' },
+      h('div', { className: 'pm-hero-art-panel', 'aria-hidden': 'true' }),
+      h('div', { className: 'pm-hero-art-card' }, h(S.MediaFrame, { photo: p.photo, size: 'photo', ratio: '342 / 428', alt: p.alt })),
+      p.chip && h('div', { className: 'pm-hero-art-chip' },
+        h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, p.chip.icon),
+        h('span', { className: 'pm-hero-art-chip-copy' }, h('strong', null, p.chip.title), p.chip.text && h('span', null, p.chip.text))));
   }
 
   /* LOCAL: the route comparison (CUSTOM, kit gap: the kit has no comparison table). Copy from the brief's route sections. */
@@ -342,27 +404,30 @@
     var enquiry = route ? PM.page('apply', null, { route: route }) : PM.page('apply');
     var logos = PM.PARTNER_LOGOS.map(function (n) { var l = H.LOGO(n); return { src: l.src, alt: n }; });
 
-    return h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() },
+    // Plain Corporate page (no Partners switch). Partner brand ratio: red pills on most section heads; bold partner-gradient moments in the
+    // hero art, the Build / Implement visuals and the ONE bold band (Refer + Resell), with tint / white / blue between.
+    return h(S.Page, { brand: 'corporate', announcement: PM.Announcement() },
 
       PM.Nav({ active: 'ways' }),
 
-      // 1. Intro: leads with technology and connectivity partners (Build first, signposted under the main CTA)
+      // 1. Intro: leads with technology and connectivity partners (Build first, signposted under the main CTA and in the glass chip)
       h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
         title: t('heroTitle'), text: t('heroText'),
         actions: [btn('r', 'primary', t('heroCta'), { href: '#routes' })],
         trust: h(S.Button, { hierarchy: 'link-color', size: 'md', href: '#build', className: 'pm-action-link', iconTrailing: PM.ICONS.chev }, t('heroLead')),
-        media: h(S.MediaFrame, { photo: M('corp-team.webp'), size: 'photo', alt: t('heroPhotoAlt') }) }),
+        media: h(HeroPhotoArt, { photo: M('careers/team-02.webp'), alt: t('heroPhotoAlt'), chip: { icon: H.UI('atom'), title: t('heroChipTitle'), text: t('heroChipText') } }) }),
 
-      // 2. Route selector: four in-page route cards + the comparison
-      h(PM.Section, { id: 'routes', panel: true, labelledBy: 'routes-title' },
-        h(PM.Head, { id: 'routes-title', title: t('selTitle'), text: t('selText'),
+      // 2. Route selector: four in-page route cards + the comparison (neutral tint)
+      h(PM.Section, { id: 'routes', tint: true, labelledBy: 'routes-title' },
+        h(PM.Head, { id: 'routes-title', eyebrow: t('selEyebrow'), pill: true, title: t('selTitle'), text: t('selText'),
           actions: [btn('c', 'primary', t('selCta'), { href: '#compare' })] }),
         h('ul', { className: 'wp-routes', 'aria-label': t('routesLabel') }, PM.ROUTES.map(function (r) {
           return h('li', { key: r.key }, h(PM.RouteCard, { route: r, href: '#' + r.key }));
         })),
         h(Compare)),
 
-      // 3. Build (priority). Journey 1: in-page detail, then the Developer Guide (external handoff)
+      // 3. Build (priority). Journey 1: in-page detail, then the Developer Guide (external handoff). Visual: A02 "One update, every channel"
+      // (integration and sync) on the partner-gradient art panel.
       h(RouteSection, { k: 'build', badge: t('priority'), title: t('buildTitle'), text: t('buildText'),
         blocks: [
           { title: t('blkWho'), text: t('whoBuild') },
@@ -371,9 +436,9 @@
         actions: [
           { label: t('buildCta'), href: PM.LINKS.developer, external: true },
           { label: t('buildApply'), href: PM.LINKS.integrationsApply, external: true, note: t('buildApplyNote') }],
-        aside: h(S.Pattern, { name: 'create-simplicity', pictograph: 'simplicity', className: 'wp-rd-pattern' }) }),
+        aside: h(PM.Visual, { code: 'A02', alt: t('buildVisualAlt'), className: 'wp-visual' }) }),
 
-      // 4. Implement (priority). Partner Hub only for gated materials, labelled.
+      // 4. Implement (priority). Partner Hub only for gated materials, labelled. Visual: A19 "Portfolio health" (connections live and healthy).
       h(RouteSection, { k: 'implement', tint: true, reverse: true, title: t('implTitle'), text: t('implText'),
         blocks: [
           { title: t('blkWho'), text: t('whoImplement') },
@@ -382,30 +447,30 @@
           { label: t('implCta'), href: PM.page('apply', null, { route: 'implement' }) },
           { label: t('implExpert'), href: PM.LINKS.findExpert, external: true },
           { label: t('implHub'), href: PM.LINKS.hub, hub: true, note: t('implHubNote') }],
-        aside: h(S.MediaFrame, { photo: M('careers/your-region-your-market.webp'), size: 'feature', alt: t('implPhotoAlt'), className: 'wp-rd-media' }) }),
+        aside: h(PM.Visual, { code: 'A19', alt: t('implVisualAlt'), className: 'wp-visual' }) }),
 
-      // 5 + 6. Refer and Resell (secondary, visible)
-      h(PM.Section, { id: 'more-routes', className: 'wp-more' },
+      // 5 + 6. Refer and Resell (secondary, visible): THE bold partner-gradient band, each route a white card with a small animation.
+      h(PM.Band, { id: 'more-routes', eyebrow: t('bandEyebrow'), title: t('bandTitle'), text: t('bandText') },
         h('div', { className: 'wp-pair' },
-          h(SubRoute, { k: 'refer', title: t('referTitle'), text: t('referText'),
+          h(SubRoute, { k: 'refer', title: t('referTitle'), text: t('referText'), media: 'AS01', mediaAlt: t('referVisualAlt'),
             block: { title: t('blkAfter'), note: t('referAfter') },
             actions: [
               { label: t('referCta'), href: PM.LINKS.partnerPrograms, external: true },
               { label: t('referSignup'), href: PM.LINKS.partnerSignup, external: true }] }),
-          h(SubRoute, { k: 'resell', title: t('resellTitle'), text: t('resellText'),
+          h(SubRoute, { k: 'resell', title: t('resellTitle'), text: t('resellText'), media: 'AS22', mediaAlt: t('resellVisualAlt'),
             block: { title: t('blkStatus'), note: t('resellStatus') },
             actions: [{ label: t('resellCta'), href: PM.page('apply', null, { route: 'resell' }) }] }))),
 
-      // 7. Integrations Hub preview: kit LogoStrip (split) with the integration categories and a labelled handoff
+      // 7. Integrations Hub preview: kit LogoStrip (split) with the integration categories and a labelled handoff (neutral tint)
       h('div', { id: 'integrations', className: 'pm-anchor' },
-        h(S.LogoStrip, { layout: 'split', className: 'sm-band-tint', title: t('intTitle'), text: t('intText'), logos: logos,
+        h(S.LogoStrip, { layout: 'split', className: 'sm-band-tint pm-pilled', eyebrow: t('intEyebrow'), title: t('intTitle'), text: t('intText'), logos: logos,
           actions: h('div', { className: 'wp-int-actions' },
             h('ul', { className: 'wp-cats', 'aria-label': t('intCats') }, [1, 2, 3, 4].map(function (n) { return h('li', { key: n }, h(S.Badge, { color: 'gray', size: 'md' }, t('cat' + n))); })),
             h(PM.Action, { label: t('intCta'), href: PM.LINKS.integrations, external: true, hierarchy: 'primary' })) })),
 
       // 8. Related guidance: technical guidance, an implementation resource and an upcoming session
       h(PM.Section, { id: 'related', labelledBy: 'related-title' },
-        h(PM.Head, { id: 'related-title', title: t('relTitle'), text: t('relText') }),
+        h(PM.Head, { id: 'related-title', eyebrow: t('relEyebrow'), pill: true, title: t('relTitle'), text: t('relText') }),
         h('ul', { className: 'wp-related' },
           h('li', null, h(PM.ContentCard, { item: PM.item('developer-guide') })),
           h('li', null, h(PM.ContentCard, { item: PM.item('multi-property-course') })),

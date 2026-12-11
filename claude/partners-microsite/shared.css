@@ -1,11 +1,12 @@
 /* Partner Microsite: shared CSS for the patterns in shared.js (window.PM).
    CUSTOM (kit gap): the kit has no route card, content card with actions + access label, event card with date/format rows, handoff label or
    access label. They are built here from kit tokens and kit parts only (Badge, Button, icon tile, Card post frame, MediaFrame, CheckList).
-   No hex colours: every colour is a kit token. Partner colours come from the kit's Partners switch (var(--icon-tile-*), var(--panel-fill)). */
+   No hex colours: every colour is a kit token. The page is plain Corporate; partner colours appear only in the highlight helpers below
+   (PM.Pill on most section heads; bold moments every 2 to 3 sections: PM.Band, PM.Visual, PM.HeroArt, ContentCard art 'partner'), always
+   through the kit's partner tokens (--gradient-partner, --partner-red-*). Never pale pink / violet fills. */
 
 /* ---------- Sections ---------- */
 .pm-sec { padding-block: var(--section-pad, 80px); }
-.pm-sec-panel { background: var(--panel-fill); }
 /* Same 1146px content column as the hero (kit: content column 1146 inside the 1200 container). */
 .pm-sec > .sm-container, .pm-rd > .sm-container { max-width: 1146px; }
 .pm-sec[id], .pm-rd[id], .pm-anchor { scroll-margin-top: 140px; }
@@ -21,8 +22,71 @@
 .pm-ic-xs { width: 14px; height: 14px; }
 .pm-ic-sm { width: 16px; height: 16px; }
 
+/* ---------- Partner highlights (PM.Pill, PM.Band, PM.Visual, PM.HeroArt, PM.LogoBand, PM.LinkCard) ---------- */
+/* Small partner-red pill eyebrow: partner red-600 + white = 6:1. On most section heads. .pm-pilled on a kit section (TabbedSplit, NavyBand,
+   LogoStrip) shows that section's own eyebrow (sm-sec-eyebrow, from its eyebrow prop) as the same pill. */
+html body .pm-pill, html body .pm-pilled .sm-sec-head > .sm-sec-eyebrow, html body .pm-pilled .sm-navy-copy > .sm-sec-eyebrow { display: inline-flex; align-items: center; width: max-content; max-width: 100%; margin: 0 0 var(--spacing-xl); padding: var(--spacing-xxs) var(--spacing-lg); border-radius: var(--radius-full); background: var(--partner-red-600); color: var(--text-white); font: 600 12px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+html body .sm-sec-head:not(.sm-sec-head-start) > .pm-pill, html body .pm-pilled .sm-sec-head:not(.sm-sec-head-start) > .sm-sec-eyebrow { margin-inline: auto; }
+
+/* Navy / deep-blue bands: body copy in the kit's on-brand primary text (white) instead of the kit's brand-200/300 (weak on navy). */
+html body .sm-navy .sm-navy-copy > p:not(.sm-sec-eyebrow) { color: var(--text-primary_on-brand); }
+
+/* The one bold band: full-strength kit partner gradient, white cards on it. */
+.pm-band { position: relative; overflow: hidden; padding: var(--spacing-7xl) var(--spacing-6xl); border-radius: var(--radius-4xl); background: var(--gradient-partner); }
+.pm-band-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-3xl) var(--spacing-5xl); margin-bottom: var(--spacing-5xl); }
+.pm-band-copy { max-width: 720px; }
+.pm-band-copy h2 { margin: 0; font: 400 44px/56px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.pm-band-copy > p:not(.pm-pill) { margin: var(--spacing-xl) 0 0; font-size: 18px; line-height: 26px; color: var(--text-secondary); }
+.pm-band-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); }
+/* Kit IconCards inside the band: no section padding or fill of its own, cards keep their kit shadow and lift. */
+.pm-band .sm-icards { padding: 0; background: none; }
+.pm-band .sm-icards > .sm-container { width: auto; max-width: none; margin: 0; padding: 0; }
+.pm-band .sm-icards-grid { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--spacing-xl); }
+html body .pm-band .sm-icard { height: 100%; box-sizing: border-box; padding: var(--spacing-3xl) var(--spacing-2xl); border: 0; box-shadow: var(--shadow-xl); }
+
+/* Content card art 'partner': full-strength kit partner gradient with a white kit pictograph (decorative). */
+.pm-card-art { display: grid; place-items: center; width: 100%; height: 100%; min-height: 200px; background: var(--gradient-partner); }
+.pm-card-art .pm-card-art-picto { width: 30%; max-width: 120px; height: auto; }
+.pm-card-h .sm-postcard-media > .pm-card-art { min-height: 160px; border-radius: inherit; }
+
+/* Animated visual on a partner-gradient art panel (MediaFrame fills its slot). */
+.pm-visual { display: block; width: 100%; }
+.pm-visual > * { width: 100%; max-width: 100%; }
+
+/* Layered hero: gradient panel top-right, animated photo card over it bottom-left, glass chip on the card's edge. */
+.pm-hero-art { position: relative; width: 100%; max-width: 560px; aspect-ratio: 560 / 520; margin-inline: auto; }
+.pm-hero-art-panel { position: absolute; top: 0; right: 0; width: 76%; height: 80%; border-radius: var(--radius-4xl); background: var(--gradient-partner); box-shadow: var(--shadow-xl); }
+.pm-hero-art-card { position: absolute; bottom: 0; left: 4%; width: 52%; border-radius: var(--radius-4xl); box-shadow: var(--shadow-2xl); }
+.pm-hero-art-card > * { width: 100%; height: auto; }
+.pm-hero-art-chip { position: absolute; right: 4%; bottom: 14%; display: flex; align-items: center; gap: var(--spacing-lg); max-width: 52%; padding: var(--spacing-lg) var(--spacing-xl); border: 1px solid var(--border-subtle-alpha); border-radius: var(--radius-xl); background: color-mix(in srgb, var(--base-white) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--shadow-xl); font-family: var(--font-body); }
+.pm-hero-art-chip .sm-icon-tile { flex: none; margin: 0; }
+.pm-hero-art-chip-copy { display: grid; gap: var(--spacing-xxs); }
+.pm-hero-art-chip strong { font: 500 16px/22px var(--font-display); color: var(--text-primary); }
+.pm-hero-art-chip-copy > span { font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+
+/* Logo marquee strip */
+.pm-logoband { padding-block: var(--spacing-5xl) var(--spacing-6xl); background: var(--bg-primary); }
+.pm-logoband-label { margin: 0 0 var(--spacing-3xl); text-align: center; font: 500 16px/24px var(--font-body); color: var(--text-tertiary); }
+
+/* Link card (NavyBand aside) */
+.pm-linkcard { padding: var(--spacing-3xl); border-radius: var(--radius-3xl); background: var(--bg-primary); box-shadow: var(--shadow-xl); font-family: var(--font-body); }
+.pm-linkcard-title { margin: 0 0 var(--spacing-md); font: 600 12px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text-quaternary); }
+.pm-linkcard ul { margin: 0; padding: 0; list-style: none; }
+.pm-linkcard li + li { border-top: 1px solid var(--border-secondary); }
+.pm-linkcard-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-lg); padding: var(--spacing-xl) 0; color: inherit; text-decoration: none; border-radius: var(--radius-xs); }
+.pm-linkcard-row:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.pm-linkcard-copy { display: grid; gap: var(--spacing-xxs); }
+.pm-linkcard-copy strong { font: 500 18px/25px var(--font-display); color: var(--text-primary); }
+.pm-linkcard-copy span { font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+.pm-linkcard-chev { display: inline-flex; flex: none; width: 20px; height: 20px; color: var(--fg-brand-primary); transition: transform .2s ease; }
+.pm-linkcard-chev svg { width: 100%; height: 100%; }
+.pm-linkcard-row:hover strong { color: var(--text-brand-secondary_hover); text-decoration: underline; text-underline-offset: 2px; }
+.pm-linkcard-row:hover .pm-linkcard-chev { transform: translateX(2px); }
+.pm-linkcard .pm-handoff { padding-bottom: var(--spacing-lg); }
+.pm-linkcard .pm-handoff .pm-linkcard-row { padding-bottom: 0; }
+
 /* ---------- Nav (kit SubNav) ---------- */
-.pm-nav-hub, .pm-nav-lang { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
+.pm-nav-hub { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
 
 /* ---------- Access label (kit Badge + icon) ---------- */
 .pm-access { gap: var(--spacing-xs); white-space: nowrap; }
@@ -96,6 +160,10 @@ html body .pm-route .sm-btn.sm-btn.pm-route-link { margin-top: auto; min-height:
 .pm-rd-kicker { display: flex; align-items: center; gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl); }
 .pm-rd-kicker .sm-icon-tile { margin: 0; }
 .pm-rd-kicker .sm-sec-eyebrow { margin: 0; }
+/* QA: on a tinted section (class "sm-band-tint") the kit rule section[class*="sm-"] .sm-sec-eyebrow re-adds a 16px bottom margin and a darker colour,
+   and the kit tile fill matches the neutral tint, so the tile vanished. Pin the kicker so Build (white) and Implement (tint) match. */
+section.pm-rd .pm-rd-kicker .sm-sec-eyebrow, .pm-band .pm-rd-kicker .sm-sec-eyebrow { margin: 0; color: var(--text-tertiary); }
+.sm-band-tint .pm-rd-kicker .sm-icon-tile { background: var(--bg-primary); }
 .pm-rd-copy > h2 { margin: 0; font: 400 44px/56px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
 .pm-rd-intro { margin: var(--spacing-xl) 0 0; font-size: 18px; line-height: 25px; color: var(--text-tertiary); }
 .pm-rd-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-3xl); margin-top: var(--spacing-4xl); }
@@ -103,7 +171,11 @@ html body .pm-route .sm-btn.sm-btn.pm-route-link { margin-top: auto; min-height:
 .pm-rd-block p { margin: 0 0 var(--spacing-lg); color: var(--text-tertiary); }
 .pm-rd-action { margin-top: var(--spacing-4xl); }
 
+@media (max-width: 1250px) {
+  .pm-band .sm-icards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1100px) {
+  .pm-band-head { align-items: flex-start; }
   .pm-event-featured { grid-template-columns: minmax(0, 1fr); }
   .pm-event-featured .pm-event-media { padding: var(--spacing-xl) var(--spacing-xl) 0; }
   .pm-event-featured .pm-event-body { padding: var(--spacing-3xl); }
@@ -112,6 +184,18 @@ html body .pm-route .sm-btn.sm-btn.pm-route-link { margin-top: auto; min-height:
 }
 @media (max-width: 760px) {
   .pm-sec { padding-block: 56px; }
+  .pm-band { padding: var(--spacing-4xl) var(--spacing-xl); border-radius: var(--radius-3xl); }
+  .pm-band-head { margin-bottom: var(--spacing-4xl); }
+  .pm-band .sm-icards-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); }
+  html body .pm-band .sm-icard { padding: var(--spacing-2xl); }
+  .pm-band-copy h2 { font-size: 32px; line-height: 40px; }
+  .pm-band-actions { width: 100%; }
+  .pm-band-actions .sm-btn { width: 100%; justify-content: center; }
+  .pm-hero-art { aspect-ratio: 560 / 500; }
+  .pm-hero-art-chip { right: 0; bottom: 8%; max-width: 60%; padding: var(--spacing-md) var(--spacing-lg); gap: var(--spacing-md); }
+  .pm-hero-art-chip .sm-icon-tile { display: none; }
+  .pm-logoband { padding-block: var(--spacing-4xl); }
+  .pm-linkcard { padding: var(--spacing-xl) var(--spacing-2xl); }
   .pm-route { padding: var(--spacing-3xl); }
   .pm-route .pm-route-title { font-size: 24px; line-height: 32px; }
   .pm-event-body, .pm-event-featured .pm-event-body { padding: var(--spacing-2xl); }
@@ -131,4 +215,4 @@ html body .pm-route .sm-btn.sm-btn.pm-route-link { margin-top: auto; min-height:
   html body .sm-hero-trust .pm-action-link .sm-icon { display: inline-flex; vertical-align: middle; margin-left: var(--spacing-xxs); }
   html body .sm-cta .sm-cta-actions > .pm-handoff > .sm-btn { width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 10px 16px; font-size: 16px; line-height: 20px; justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .pm-route { transition: none; } .pm-route:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pm-route, .pm-linkcard-chev { transition: none; } .pm-route:hover { transform: none; } .pm-linkcard-row:hover .pm-linkcard-chev { transform: none; } }

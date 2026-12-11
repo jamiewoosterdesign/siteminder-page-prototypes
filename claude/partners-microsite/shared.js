@@ -1,12 +1,26 @@
 /* SiteMinder Partner Microsite: shared shell, data and the five reusable patterns (window.PM).
    Built only from the SiteMinder UI kit (window.SMUI + window.SMUI_HELPERS) and its tokens. Load it after smui.js:
      <script src="/claude/partners-microsite/shared.js"></script>
-   Pages wrap their sections in h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() }, PM.Nav({ active }), ...).
-   The partner brand (partner red/violet tokens, --gradient-partner, PartnerBadge, FormCard partners variant) comes from the kit's
-   Partners switch; nothing here re-creates it. Copy and URLs come from the Partner Marketing brief only.
+   Pages wrap their sections in h(S.Page, { brand: 'corporate', announcement: PM.Announcement() }, PM.Nav({ active }), ...).
 
-   Spanish (es) strings in this file and in the page dictionaries are a DRAFT translation for layout testing only. They have not been
-   reviewed by a translator or by Partner Marketing and must not ship as-is. */
+   BRAND (round 3, Dec 2026): the page base is plain Corporate (white sections, the kit page-top fade, neutral-50 tint bands, blue/navy
+   bands). The page is NOT put under the kit's Partners switch, because that turns every icon tile, eyebrow and panel pale violet/pink.
+   The partner brand appears in more than one area per page, in a set ratio (as the Figma partner page does), always through the kit's own
+   partner tokens (--gradient-partner, --partner-red-*, PartnerBadge). Never pale pink / violet fills:
+     PM.Pill      small partner-red pill eyebrow on MOST section headings (short, factual labels: "Partner routes", "Events", "Latest",
+                  "Resources", "Technical", "Partner Hub", "Next step"; no claims). PM.Head({ pill: true }), or className 'pm-pilled' on a
+                  kit section that takes an eyebrow prop (TabbedSplit, NavyBand, LogoStrip) to show its eyebrow as the same pill.
+     Bold moments, roughly one every 2 to 3 sections, with blue panels / photos / white in between:
+       PM.Band      the full-strength partner-gradient band (white cards on it), one per page
+       PM.Visual    animated master visuals on a partner-gradient art panel
+       PM.HeroArt   the layered hero: partner-gradient panel + animated photo card + a glass chip
+       ContentCard  art: 'partner' = a partner-gradient art area with a white kit pictograph (breaks a run of 3+ sections with none)
+     PartnerBadge in the hero lock-up, and FormCard variant 'partners' (pass it explicitly now there's no switch).
+   Copy and URLs come from the Partner Marketing brief only.
+
+   LANGUAGE (Dec 2026): English only. Spanish is PARKED until the English designs are approved: there is no language switch, and PM.lang()
+   always returns 'en' (?lang= and localStorage 'pm-lang' are ignored). The Spanish (es) strings in this file and in the page dictionaries
+   are kept, unused, for later. They are a DRAFT translation that has not been reviewed by a translator or by Partner Marketing. */
 (function () {
   'use strict';
   var S = window.SMUI, H = window.SMUI_HELPERS, h = React.createElement, F = React.Fragment;
@@ -14,25 +28,16 @@
 
   /* ------------------------------------------------------------------ Language ------------------------------------------------------------------ */
 
-  var LANGS = ['en', 'es'];
+  var LANGS = ['en', 'es']; // es is parked (unused) until the English designs are approved
 
-  /** PM.lang(): 'en' | 'es'. ?lang= wins (and is remembered in localStorage 'pm-lang'), then localStorage, then 'en'. */
-  function lang() {
-    var q = null;
-    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
-    if (LANGS.indexOf(q) >= 0) { try { localStorage.setItem('pm-lang', q); } catch (e) {} return q; }
-    try { var s = localStorage.getItem('pm-lang'); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
-    return 'en';
-  }
+  /** PM.lang(): always 'en'. Spanish is parked until the English designs are approved, so ?lang= and localStorage 'pm-lang' are ignored.
+      The es dictionaries stay in the code (unused); to bring Spanish back, restore the ?lang= / localStorage lookup and the nav switch. */
+  function lang() { return 'en'; }
   var LANG = lang();
   document.documentElement.lang = LANG;
 
-  /** PM.setLang(l): remember the language, put it in the address and reload the page in it. */
-  function setLang(l) {
-    if (LANGS.indexOf(l) < 0) return;
-    try { localStorage.setItem('pm-lang', l); } catch (e) {}
-    var u = new URL(window.location.href); u.searchParams.set('lang', l); window.location.href = u.toString();
-  }
+  /** PM.setLang(): no-op while Spanish is parked (English only). Kept so older calls don't break. */
+  function setLang() {}
 
   /** PM.t(dict, key, vars?): the string for the current language from a { en: {...}, es: {...} } dictionary (falls back to en, then the key).
       vars fills {name} placeholders. */
@@ -334,6 +339,8 @@
 
   /** PM.PARTNER_LOGOS: the kit's partner logos for the proof wall (kit LOGO names). No story has been supplied for any of them yet. */
   var PARTNER_LOGOS = ['Booking.com', 'Expedia', 'Mews', 'Cloudbeds', 'Oracle', 'Apaleo', 'Protel', 'IDeaS', 'Duetto', 'Cendyn', 'HiJiffy', 'Hotelbeds'];
+  /** PM.ALL_LOGOS: every partner and integration logo registered in the kit (H.LOGOS), for PM.LogoBand. */
+  var ALL_LOGOS = Object.keys(H.LOGOS || {}).length ? Object.keys(H.LOGOS) : PARTNER_LOGOS;
 
   /* ------------------------------------------------------------------ Shell ------------------------------------------------------------------ */
 
@@ -344,10 +351,9 @@
   }
 
   /** PM.Nav({ active }): the persistent microsite nav under the kit SiteNav (kit SubNav section bar). active: 'home' | 'ways' | 'resources' | 'apply'.
-      Partner Hub is external and carries the sign-in label; the EN / ES switch is the last item (a kit SubNav dropdown). */
+      Partner Hub is external and carries the sign-in label. No language switch: English only until the English designs are approved. */
   function Nav(p) {
     var active = (p && p.active) || 'home';
-    function langHref(l) { var u = new URL(window.location.href); u.searchParams.set('lang', l); return u.pathname + u.search + u.hash; }
     return h(S.SubNav, { title: s('section'), href: page('home'), label: s('navLabel'), mobileLabel: s(active === 'home' ? 'home' : active),
       className: 'pm-nav',
       items: [
@@ -355,31 +361,105 @@
         { label: s('ways'), href: page('ways'), active: active === 'ways' },
         { label: s('resources'), href: page('resources'), active: active === 'resources' },
         { label: s('apply'), href: page('apply'), active: active === 'apply' },
-        { label: h('span', { className: 'pm-nav-hub' }, s('hub'), icon(LOCK, 'pm-ic-sm'), h('span', { className: 'sm-visually-hidden' }, s('hubSr'))), href: LINKS.hub },
-        { label: h('span', { className: 'pm-nav-lang' }, icon(KI('globe'), 'pm-ic-sm'), LANG.toUpperCase(), h('span', { className: 'sm-visually-hidden' }, ' – ' + s('language'))),
-          heading: s('language'),
-          items: [
-            { label: s('english'), text: 'EN', href: langHref('en'), active: LANG === 'en' },
-            { label: s('spanish'), text: 'ES · ' + s('esNote'), href: langHref('es'), active: LANG === 'es' }] }
+        { label: h('span', { className: 'pm-nav-hub' }, s('hub'), icon(LOCK, 'pm-ic-sm'), h('span', { className: 'sm-visually-hidden' }, s('hubSr'))), href: LINKS.hub }
       ] });
   }
 
-  /** PM.Head({ eyebrow, title, text, align, actions }): a section heading with the kit's section-head classes (sm-sec-head; align 'start' =
-      left). Use inside PM.Section for the brief's custom sections so every heading matches the kit sections. */
+  /** PM.Head({ eyebrow, pill, title, text, align, actions }): a section heading with the kit's section-head classes (sm-sec-head; align
+      'start' = left). Use inside PM.Section for the brief's custom sections so every heading matches the kit sections. pill: true shows the
+      eyebrow as the partner-red PM.Pill instead of the kit's blue label: use it on most section headings (short, factual labels). */
   function Head(p) {
     var paras = Array.isArray(p.text) ? p.text : (p.text ? [p.text] : []);
     return h('div', { className: 'sm-sec-head pm-head' + (p.align === 'start' ? ' sm-sec-head-start' : '') + (p.className ? ' ' + p.className : '') },
-      p.eyebrow && h('p', { className: 'sm-sec-eyebrow' }, p.eyebrow),
+      p.eyebrow && (p.pill ? h(Pill, null, p.eyebrow) : h('p', { className: 'sm-sec-eyebrow' }, p.eyebrow)),
       h('h2', { id: p.id }, p.title),
       paras.map(function (x, i) { return h('p', { key: i }, x); }),
       p.actions && h('div', { className: 'pm-head-actions' }, p.actions));
   }
 
-  /** PM.Section({ id, tint, panel, className, label, children }): a full-width band with the kit container. tint = kit sm-band-tint;
-      panel = the theme's panel fill (the partner panel gradient under the Partners switch). */
+  /** PM.Section({ id, tint, panel, className, labelledBy, children }): a full-width band with the kit container. tint = kit sm-band-tint
+      (neutral-50). panel is kept for older calls and now means the same neutral tint: the pale partner panel fill is retired. */
   function Section(p) {
-    return h('section', { id: p.id, 'aria-labelledby': p.labelledBy, className: 'pm-sec' + (p.tint ? ' sm-band-tint' : '') + (p.panel ? ' pm-sec-panel' : '') + (p.className ? ' ' + p.className : '') },
+    return h('section', { id: p.id, 'aria-labelledby': p.labelledBy, className: 'pm-sec' + ((p.tint || p.panel) ? ' sm-band-tint' : '') + (p.className ? ' ' + p.className : '') },
       h('div', { className: 'sm-container' }, p.children));
+  }
+
+  /* ------------------------------------------------------------------ Partner highlights ------------------------------------------------------------------ */
+
+  /** PM.Pill({ children }): the small partner-red pill eyebrow (partner red-600 with white text, 6:1 contrast). Use it on most section
+      headings, as the Figma partner page does: short, factual labels ("Partner routes", "Events", "Latest", "Resources", "Technical",
+      "Partner Hub", "Next step"), the same label for the same kind of section on every page. Works on white, tint, navy and the band. */
+  function Pill(p) { return h('p', { className: 'pm-pill' + (p.className ? ' ' + p.className : '') }, p.children); }
+
+  /** PM.Band({ id, eyebrow, title, text, actions, children, labelledBy }): the bold partner-gradient band (one per page): a white section
+      holding a rounded panel filled with the kit's full-strength --gradient-partner (blue-200 → violet-300 → red-400). eyebrow renders as
+      PM.Pill. Put white cards in it (S.IconCards works as is: its padding and fill are reset inside the band). Headline stays text-primary. */
+  function Band(p) {
+    var tid = p.id ? p.id + '-title' : undefined;
+    return h('section', { id: p.id, className: 'pm-sec pm-band-sec' + (p.className ? ' ' + p.className : ''), 'aria-labelledby': tid },
+      h('div', { className: 'sm-container' },
+        h('div', { className: 'pm-band' },
+          h('div', { className: 'pm-band-head' },
+            h('div', { className: 'pm-band-copy' },
+              p.eyebrow && h(Pill, null, p.eyebrow),
+              h('h2', { id: tid }, p.title),
+              [].concat(p.text || []).map(function (x, i) { return h('p', { key: i }, x); })),
+            p.actions && h('div', { className: 'pm-band-actions' }, p.actions)),
+          p.children)));
+  }
+
+  /* Master animations whose background is a gradient (bgType 'Gradient': the product gradient) drop it here, so the frame shows its media
+     fill instead, which <Brand partner> sets to the kit's --gradient-partner: the same swap the kit's Partners switch makes for media.
+     Photo and pattern backgrounds stay as the master pairs them. */
+  function anim(code) { return (window.SM_MASTER && window.SM_MASTER.anims && window.SM_MASTER.anims[code]) || null; }
+
+  /** PM.Visual({ code, alt, ratio, className }): an animated master visual (H.MA) on a partner-gradient art panel, for feature-size slots
+      (TabbedSplit media, FeatureRow media, featured cards). Use A-series codes (600×520) only; AS-series are for card slots.
+      DELIBERATE EXCEPTION (requested by the user for the partner microsite, Dec 2026): the kit shows animations on Product pages only and
+      MediaFrame shows its photo under Corporate unless you pass force. These visuals pass force: true on purpose. */
+  function Visual(p) {
+    var a = anim(p.code);
+    if (!a) return null;
+    return h(S.Brand, { partner: true, className: 'pm-visual' + (p.className ? ' ' + p.className : '') },
+      H.MA(p.code, { force: true, alt: p.alt || a.title, ratio: p.ratio, bg: a.bgType === 'Gradient' ? null : undefined }));
+  }
+
+  /** PM.HeroArt({ code, alt, chip }): the layered hero media: a bold partner-gradient panel, an animated master card over it (default C03
+      "Partner network", the master's corporate Careers card, 342×428) and an optional glass chip (chip: { icon, title, text }).
+      Same deliberate force: true exception as PM.Visual. Decorative layers are aria-hidden; the card keeps the animation's alt. */
+  function HeroArt(p) {
+    var code = p.code || 'C03', a = anim(code) || { w: 342, h: 428 };
+    return h('div', { className: 'pm-hero-art' },
+      h('div', { className: 'pm-hero-art-panel', 'aria-hidden': 'true' }),
+      h('div', { className: 'pm-hero-art-card' }, H.MA(code, { force: true, alt: p.alt || a.title, ratio: a.w + ' / ' + a.h })),
+      p.chip && h('div', { className: 'pm-hero-art-chip' },
+        h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, p.chip.icon),
+        h('span', { className: 'pm-hero-art-chip-copy' }, h('strong', null, p.chip.title), p.chip.text && h('span', null, p.chip.text))));
+  }
+
+  /** PM.LogoBand({ label, logos, rows, speed }): a quiet kit Marquee of kit LogoTiles (approved partner logos, H.LOGO names) under a small
+      caption. Decorative scale signal only: the tiles are not links (the marquee's loop copy is aria-hidden, so it must hold nothing focusable).
+      Pauses on hover; static under reduced motion (kit behaviour). */
+  function LogoBand(p) {
+    var names = p.logos || ALL_LOGOS, n = p.rows || 1, rows = [];
+    for (var r = 0; r < n; r++) rows.push(names.filter(function (_, i) { return i % n === r; }).map(function (name) { var l = H.LOGO(name); return h(S.LogoTile, { key: name, src: l.src, alt: name }); }));
+    return h('section', { className: 'pm-logoband', 'aria-label': p.label },
+      p.label && h('div', { className: 'sm-container' }, h('p', { className: 'pm-logoband-label' }, p.label)),
+      h(S.Marquee, { rows: rows, speed: p.speed || 60, label: p.label }));
+  }
+
+  /** PM.LinkCard({ title, items: [{ label, text, href, external, hub }] }): a white card of link rows with the kit chevron, for a NavyBand
+      aside or any "jump to" list. External / Partner Hub rows show the handoff caption. */
+  function LinkCard(p) {
+    return h('div', { className: 'pm-linkcard' },
+      p.title && h('p', { className: 'pm-linkcard-title' }, p.title),
+      h('ul', null, (p.items || []).map(function (it, i) {
+        var ext = it.external || it.hub || isExternal(it.href);
+        var a = h('a', { className: 'pm-linkcard-row', href: it.href },
+          h('span', { className: 'pm-linkcard-copy' }, h('strong', null, tx(it.label)), it.text && h('span', null, tx(it.text))),
+          h('span', { className: 'pm-linkcard-chev', 'aria-hidden': 'true' }, CHEV));
+        return h('li', { key: i }, ext ? h(Handoff, { href: it.href, hub: it.hub, className: 'pm-handoff-block' }, a) : a);
+      })));
   }
 
   /* ------------------------------------------------------------------ Patterns ------------------------------------------------------------------ */
@@ -427,7 +507,9 @@
 
   /** PM.ContentCard({ title, teaser, type, pillar, date, meta, actions, image, imageSize, pattern, access, layout, headingLevel }) or
       PM.ContentCard({ item: PM.item('ctr-2027') }): pattern 3. Kit Card post frame (sm-postcard classes) with type, pillar, date, one-sentence
-      teaser, one or two actions and the access label. Media: a real cover image, else a kit Pattern (decorative). layout 'horizontal' for rows. */
+      teaser, one or two actions and the access label. Media: a real cover image, else a kit Pattern (decorative). layout 'horizontal' for rows.
+      art: 'partner' = a bold partner-gradient art area (kit --gradient-partner, full strength) with the pattern's white kit pictograph
+      (artPicto overrides it; default 'cometogether'). Decorative. Use it to give a run of 3+ sections without a partner moment one bold beat. */
   /* Pattern → its pillar pictograph (white), as in the kit's Pattern examples. 'waves' has none. */
   var PICTO = { 'be-bold': 'bebold', 'come-together': 'cometogether', 'create-simplicity': 'simplicity', 'we-hustle': 'wehustle' };
   /* Governance rule (brief): every card shows a date, source, access label and one next action. Dates are only real where the brief gives
@@ -445,7 +527,8 @@
     var gov = c.governance !== false;
     var date = c.date ? tx(c.date) : (gov ? s('dateTbc') : null);
     var meta = [gov ? s('source', { name: sourceName(c) }) : null, c.meta ? tx(c.meta) : null].filter(Boolean).join(' · ');
-    var media = c.image ? h('img', { src: c.image, alt: '', width: c.imageSize ? c.imageSize[0] : undefined, height: c.imageSize ? c.imageSize[1] : undefined, loading: 'lazy' })
+    var media = c.art === 'partner' ? h('div', { className: 'pm-card-art', 'aria-hidden': 'true' }, h(S.Pictograph, { name: c.artPicto || PICTO[c.pattern] || 'cometogether', colour: 'white', size: 'xl', className: 'pm-card-art-picto' }))
+      : c.image ? h('img', { src: c.image, alt: '', width: c.imageSize ? c.imageSize[0] : undefined, height: c.imageSize ? c.imageSize[1] : undefined, loading: 'lazy' })
       : c.pattern ? h(S.Pattern, { name: c.pattern, pictograph: PICTO[c.pattern], className: 'pm-card-pattern' }) : null;
     var Hd = 'h' + (c.headingLevel || 3);
     return h('article', { className: 'sm-postcard sm-postcard-blog pm-card' + (c.layout === 'horizontal' ? ' sm-postcard-horizontal pm-card-h' : '') + (!media ? ' sm-postcard-noimage' : '') + (c.className ? ' ' + c.className : '') },
@@ -520,7 +603,9 @@
     url: url, page: page, host: host, isExternal: isExternal,
     LINKS: LINKS, PILLARS: PILLARS, PILLAR: PILLAR, ROUTES: ROUTES, ROUTE: ROUTE, TYPES: TYPES, CONTENT: CONTENT, PARTNER_LOGOS: PARTNER_LOGOS,
     item: item, items: items, ICONS: ICONS, icon: icon,
+    ALL_LOGOS: ALL_LOGOS,
     Announcement: Announcement, Nav: Nav, Head: Head, Section: Section,
+    Pill: Pill, Band: Band, Visual: Visual, HeroArt: HeroArt, LogoBand: LogoBand, LinkCard: LinkCard,
     AccessLabel: AccessLabel, Handoff: Handoff, Action: Action, PillarBadge: PillarBadge,
     ContentCard: ContentCard, EventCard: EventCard, RouteCard: RouteCard, RouteDetail: RouteDetail
   };

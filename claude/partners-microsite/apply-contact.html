@@ -13,31 +13,64 @@
 <link rel="stylesheet" href="/claude/partners-microsite/shared.css">
 <script src="/claude/partners-microsite/shared.js"></script>
 <style>
-/* Apply / Contact only. Kit tokens only, no hex colours.
-   - ac-choices: spacing and icon colours for the kit ContactChoices cards, and the handoff label inside them (centred on phones).
-   - ac-form: the two-column enquiry layout (heading + selected route | kit FormCard).
+/* Apply / Contact only. Kit tokens only, no hex colours. Plain Corporate page (no Partners switch), matching Home's round-3 language:
+   red pill eyebrows on the section heads (Partner Hub, Technical, the band's Partnership enquiry) and bold partner-gradient moments in the
+   hero art panel, the tech card's art panel and the ONE bold band (the enquiry form). Never pale pink / violet fills.
+   - ac-hero-art: layered hero media built from the shared PM.HeroArt classes (pm-hero-art-*), but with a landscape photo card instead of an
+     animated card (Home already uses C03).
+   - ac-signs: the two signposts. ac-hub = navy card (kit Contact us support-card artwork on blue-800); ac-tech = white card whose image
+     area is a partner-gradient art panel holding the AS01 "Connecting existing tech" card animation.
+   - ac-band: the enquiry form inside the bold partner band (shared pm-band classes), copy + route picker left, kit FormCard right.
    - ac-done: CUSTOM (kit gap): FormCard only has a one-line done state, the brief wants an on-page confirmation with a heading and a CTA.
-     It reuses the kit FormCard frame classes (partners variant: white card, partner gradient bar), a kit CheckIcon and a kit Button. */
-.ac-choices { padding-bottom: var(--section-pad, 80px); }
-/* Same 1146px content column as the hero and the other microsite sections (the component's own grid is 1224). */
-.ac-choices > .sm-contact-grid { max-width: 1146px; }
-.ac-choices .sm-contact-card-sales .sm-contact-icon { color: var(--base-white); }
-.ac-choices .sm-contact-card-support .sm-contact-icon { color: var(--fg-brand-primary); }
-.ac-choices .sm-contact-icon .pm-ic, .ac-choices .sm-contact-icon svg { width: 24px; height: 24px; }
-.ac-choice-note { display: block; margin-top: var(--spacing-lg); font-weight: 600; color: var(--text-secondary); }
-.ac-choices .sm-contact-card-support .pm-handoff-note { color: var(--base-white); }
-.ac-choices .pm-handoff-sep { flex-basis: 100%; height: 0; overflow: hidden; } /* sign-in label and "Opens host" on their own lines */
+     It reuses the kit FormCard frame classes (partners variant), a kit CheckIcon and a kit Button. */
 
-.ac-form { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-7xl); align-items: start; }
-.ac-form .sm-sec-head { margin-bottom: var(--spacing-4xl); }
-.ac-form .sm-sec-head > * { margin-inline: 0; }
-.ac-picker { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin: 0 0 var(--spacing-4xl); padding: 0; list-style: none; }
-html body .ac-picker .sm-btn.sm-btn { border: 1px solid var(--border-secondary); background: var(--bg-primary); color: var(--text-secondary); }
-html body .ac-picker .sm-btn.sm-btn:hover { border-color: var(--border-brand); }
-html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--border-brand); background: var(--bg-brand-secondary); color: var(--text-brand-secondary); font-weight: 600; }
-.ac-route-label { margin: 0 0 var(--spacing-lg); font: 500 14px/20px var(--font-body); color: var(--text-tertiary); }
-.ac-route .pm-route { height: auto; }
-.ac-proto { margin: var(--spacing-lg) 0 0; text-align: center; font: 400 13px/18px var(--font-body); color: var(--text-quaternary); }
+/* Hero art: gradient panel top-right, landscape photo card bottom-left, glass chip bottom-right. */
+.ac-hero-art { aspect-ratio: 560 / 480; }
+.ac-hero-art .pm-hero-art-panel { width: 70%; height: 78%; }
+.ac-hero-art .pm-hero-art-card { left: 0; bottom: 8%; width: 82%; overflow: hidden; }
+.ac-hero-art .pm-hero-art-card .sm-media { border-radius: var(--radius-4xl); }
+.ac-hero-art .pm-hero-art-chip { right: 0; bottom: 0; max-width: 64%; }
+
+/* Signposts */
+.ac-signs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); align-items: stretch; }
+.ac-card { display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-4xl); overflow: hidden; font-family: var(--font-body); }
+.ac-card h2 { margin: 0 0 var(--spacing-xl); font: 400 36px/44px var(--font-display); letter-spacing: -0.02em; }
+.ac-card-text { margin: 0; font-size: 18px; line-height: 26px; }
+.ac-card-body { display: flex; flex: 1; flex-direction: column; padding: var(--spacing-5xl) var(--spacing-5xl) var(--spacing-5xl); }
+.ac-card-foot { margin-top: auto; padding-top: var(--spacing-4xl); }
+.ac-card .sm-icon-tile { margin: 0 0 var(--spacing-3xl); }
+
+.ac-hub { color: var(--text-white); background: var(--blue-800) var(--ac-hub-bg, none) center / cover no-repeat; }
+.ac-hub h2 { color: var(--text-white); }
+.ac-hub .ac-card-text { color: var(--text-white); opacity: .9; }
+.ac-hub .sm-icon-tile { background: var(--base-white); color: var(--fg-brand-primary); }
+.ac-hub .sm-icon-tile svg, .ac-tech .sm-icon-tile svg { width: 24px; height: 24px; }
+.ac-hub .ac-card-body { justify-content: center; }
+.ac-hub .ac-card-foot { margin-top: 0; }
+.ac-hub-support { margin: var(--spacing-xl) 0 0; font-size: 14px; line-height: 20px; color: var(--text-white); }
+.ac-hub .pm-handoff-sep { flex-basis: 100%; height: 0; overflow: hidden; } /* sign-in label and "Opens host" on their own lines */
+
+.ac-tech { background: var(--bg-primary); border: 1px solid var(--border-secondary); box-shadow: var(--shadow-lg); }
+.ac-tech h2 { color: var(--text-primary); }
+.ac-tech .ac-card-text { color: var(--text-tertiary); }
+.ac-tech-art { padding: var(--spacing-4xl) var(--spacing-5xl) 0; background: var(--gradient-partner); }
+.ac-tech-art .sm-media { display: block; width: 100%; max-width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-xl); }
+.ac-tech .ac-card-body { padding-top: var(--spacing-4xl); }
+.ac-tech-note { display: block; margin-top: var(--spacing-lg); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-secondary); }
+
+/* The bold band: enquiry */
+.ac-band { padding: var(--spacing-7xl) var(--spacing-6xl); }
+.ac-form { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-6xl); align-items: start; }
+.ac-form .pm-band-copy { max-width: none; }
+.ac-picker { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin: var(--spacing-4xl) 0 0; padding: 0; list-style: none; }
+.ac-route { margin-top: var(--spacing-4xl); }
+html body .ac-picker .sm-btn.sm-btn { border: 1px solid transparent; background: var(--base-white); color: var(--text-primary); box-shadow: var(--shadow-xs); }
+html body .ac-picker .sm-btn.sm-btn:hover { border-color: var(--blue-800); }
+html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--blue-800); background: var(--blue-800); color: var(--text-white); font-weight: 600; }
+.ac-route-label { margin: 0 0 var(--spacing-lg); font: 600 12px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text-primary); }
+.ac-route .pm-route { height: auto; border-color: transparent; box-shadow: var(--shadow-xl); }
+html body .ac-band .sm-formcard { box-shadow: var(--shadow-2xl); }
+.ac-proto { margin: var(--spacing-lg) 0 0; text-align: center; font: 500 13px/18px var(--font-body); color: var(--text-primary); }
 
 .ac-done { scroll-margin-top: 184px; justify-items: center; text-align: center; padding: var(--spacing-6xl) var(--spacing-4xl) var(--spacing-5xl); }
 .ac-done h2:focus { outline: none; }
@@ -46,12 +79,24 @@ html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--b
 .ac-done .sm-btn { margin-top: var(--spacing-md); }
 
 @media (max-width: 1100px) {
-  .ac-form { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5xl); }
+  .ac-form { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+  .ac-band { padding: var(--spacing-6xl) var(--spacing-4xl); }
+  .ac-card-body { padding: var(--spacing-4xl); }
+  .ac-tech-art { padding: var(--spacing-3xl) var(--spacing-4xl) 0; }
+}
+@media (max-width: 900px) {
+  .ac-signs-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .ac-choices { padding-bottom: 56px; }
-  .ac-choices .sm-contact-action .pm-handoff { display: flex; width: 100%; align-items: stretch; }
-  .ac-choices .sm-contact-action .pm-handoff-note { justify-content: center; align-items: center; }
+  .ac-hero-art { aspect-ratio: 390 / 380; }
+  .ac-hero-art .pm-hero-art-card { width: 90%; }
+  .ac-hero-art .pm-hero-art-chip { max-width: 80%; padding: var(--spacing-md) var(--spacing-lg); }
+  .ac-card h2 { font-size: 28px; line-height: 36px; }
+  .ac-card-body { padding: var(--spacing-3xl) var(--spacing-2xl); }
+  .ac-tech-art { padding: var(--spacing-2xl) var(--spacing-2xl) 0; }
+  .ac-card-foot .sm-btn { width: 100%; justify-content: center; }
+  .ac-card-foot .pm-handoff { display: flex; width: 100%; flex-direction: column; align-items: stretch; }
+  .ac-band { padding: var(--spacing-4xl) var(--spacing-xl); }
   .ac-done { padding: var(--spacing-5xl) var(--spacing-2xl) var(--spacing-4xl); }
   .ac-done .sm-btn { width: 100%; justify-content: center; }
   /* Phone CTAs are full width (microsite rule); the kit FormCard submit otherwise hugs its label. */
@@ -76,7 +121,14 @@ html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--b
       heroText: 'Tell us a little about your business and what you’d like to do with SiteMinder. Choose Build, Implement, Refer or Resell, or let us know if you’re still exploring.',
       heroCta: 'Start your enquiry',
       heroPhotoAlt: 'Two SiteMinder colleagues talking across a table',
+      /* Round-3 UI copy (no facts): hero chip, band eyebrow, tech card art alt. To confirm with Partner Marketing. */
+      heroChipTitle: 'Partner route',
+      heroChipText: 'Build · Implement · Refer · Resell · Not sure yet',
+      bandEyebrow: 'Partnership enquiry',
+      techArtAlt: 'Animated card: connecting existing technology to SiteMinder',
       choicesLabel: 'Partner Hub and the technology partner application',
+      hubEyebrow: 'Partner Hub',
+      techEyebrow: 'Technical',
       hubTitle: 'Already working with SiteMinder?',
       hubText: 'Visit Partner Hub for partner-only resources and workflows. If you need support, use the confirmed support route.',
       hubCta: 'Go to Partner Hub',
@@ -112,7 +164,13 @@ html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--b
       heroText: 'Cuéntanos un poco sobre tu negocio y lo que te gustaría hacer con SiteMinder. Elige Construir, Implementar, Referir o Revender, o dinos si todavía lo estás valorando.',
       heroCta: 'Inicia tu consulta',
       heroPhotoAlt: 'Dos compañeros de SiteMinder conversando en una mesa',
+      heroChipTitle: 'Vía de colaboración',
+      heroChipText: 'Construir · Implementar · Referir · Revender · Aún no lo sé',
+      bandEyebrow: 'Consulta de colaboración',
+      techArtAlt: 'Tarjeta animada: conectar la tecnología existente con SiteMinder',
       choicesLabel: 'Partner Hub y la solicitud de partner tecnológico',
+      hubEyebrow: 'Partner Hub',
+      techEyebrow: 'Técnico',
       hubTitle: '¿Ya trabajas con SiteMinder?',
       hubText: 'Visita Partner Hub para acceder a recursos y flujos de trabajo exclusivos para partners. Si necesitas soporte, usa la vía de soporte confirmada.',
       hubCta: 'Ir a Partner Hub',
@@ -199,26 +257,72 @@ html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--b
       h('p', { className: 'ac-route-label' }, t('routeLabel')),
       h(PM.RouteCard, route === 'unsure' ? { route: UNSURE, href: PM.page('ways', 'routes') } : { route: r }));
 
-    return h(PM.Section, { id: 'enquiry', tint: true, labelledBy: 'enquiry-title' },
-      h('div', { className: 'ac-form' },
-        h('div', null,
-          h(PM.Head, { id: 'enquiry-title', align: 'start', title: t('formTitle'), text: t('formText') }),
-          picker,
-          h('div', { 'aria-live': 'polite' }, summary)),
-        h('div', { ref: wrap, onChange: onChange },
-          sent ? h(Confirmation) : h(F, null,
-            h(S.FormCard, { variant: 'partners', submitLabel: t('submit'),
-              fields: [
-                { name: 'route', label: t('fRoute'), type: 'select', required: true, options: ROUTE_KEYS.map(function (k) { return t(OPT[k]); }) },
-                { name: 'organisation', label: t('fOrg'), required: true, half: true, autoComplete: 'organization' },
-                { name: 'market', label: t('fMarket'), required: true, half: true, autoComplete: 'country-name' },
-                { name: 'name', label: t('fName'), required: true, half: true, autoComplete: 'name' },
-                { name: 'email', label: t('fEmail'), type: 'email', required: true, half: true, autoComplete: 'email' },
-                { name: 'website', label: t('fWebsite'), autoComplete: 'url' },
-                { name: 'message', label: t('fMessage'), type: 'textarea', required: true }],
-              // Prototype: nothing is sent. The values stay in the page and the on-page confirmation replaces the form.
-              onSubmit: function () { setSent(true); } }),
-            h('p', { className: 'ac-proto' }, t('proto'))))));
+    // THE bold partner-gradient band of this page (shared pm-band classes, as PM.Band renders them; built here because the form needs a
+    // two-column body with the heading in the left column, which PM.Band's full-width head doesn't allow). White cards on it.
+    return h('section', { id: 'enquiry', className: 'pm-sec pm-band-sec', 'aria-labelledby': 'enquiry-title' },
+      h('div', { className: 'sm-container' },
+        h('div', { className: 'pm-band ac-band' },
+          h('div', { className: 'ac-form' },
+            h('div', { className: 'pm-band-copy' },
+              h(PM.Pill, null, t('bandEyebrow')),
+              h('h2', { id: 'enquiry-title' }, t('formTitle')),
+              h('p', null, t('formText')),
+              picker,
+              h('div', { 'aria-live': 'polite' }, summary)),
+            h('div', { ref: wrap, onChange: onChange },
+              sent ? h(Confirmation) : h(F, null,
+                // No Partners switch on the page any more, so the partner FormCard variant is passed explicitly.
+                h(S.FormCard, { variant: 'partners', submitLabel: t('submit'),
+                  fields: [
+                    { name: 'route', label: t('fRoute'), type: 'select', required: true, options: ROUTE_KEYS.map(function (k) { return t(OPT[k]); }) },
+                    { name: 'organisation', label: t('fOrg'), required: true, half: true, autoComplete: 'organization' },
+                    { name: 'market', label: t('fMarket'), required: true, half: true, autoComplete: 'country-name' },
+                    { name: 'name', label: t('fName'), required: true, half: true, autoComplete: 'name' },
+                    { name: 'email', label: t('fEmail'), type: 'email', required: true, half: true, autoComplete: 'email' },
+                    { name: 'website', label: t('fWebsite'), autoComplete: 'url' },
+                    { name: 'message', label: t('fMessage'), type: 'textarea', required: true }],
+                  // Prototype: nothing is sent. The values stay in the page and the on-page confirmation replaces the form.
+                  onSubmit: function () { setSent(true); } }),
+                h('p', { className: 'ac-proto' }, t('proto'))))))));
+  }
+
+  /* Hero media: the shared layered-hero classes (gradient panel + card + glass chip) with a landscape photo card. Photo only, no animation. */
+  function HeroArt() {
+    return h('div', { className: 'pm-hero-art ac-hero-art' },
+      h('div', { className: 'pm-hero-art-panel', 'aria-hidden': 'true' }),
+      h('div', { className: 'pm-hero-art-card' }, h(S.MediaFrame, { photo: M('careers/team-02.webp'), size: 'photo', ratio: '572 / 400', alt: t('heroPhotoAlt') })),
+      h('div', { className: 'pm-hero-art-chip', 'aria-hidden': 'true' },
+        h('span', { className: 'sm-icon-tile' }, H.UI('mail')),
+        h('span', { className: 'pm-hero-art-chip-copy' }, h('strong', null, t('heroChipTitle')), h('span', null, t('heroChipText')))));
+  }
+
+  /* 2 + 3. Signposts: navy Partner Hub card (journey: existing partner) and the technology-partner handoff card (journey 2). */
+  function Signposts() {
+    var C = H.CONTACT;
+    return h('section', { className: 'pm-sec ac-signs', 'aria-label': t('choicesLabel') },
+      h('div', { className: 'sm-container' },
+        h('div', { className: 'ac-signs-grid' },
+          h('article', { className: 'ac-card ac-hub', style: { '--ac-hub-bg': 'url(' + C.supportBg + ')' } },
+            h('div', { className: 'ac-card-body' },
+              h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, PM.icon(PM.ICONS.lock)),
+              h(PM.Pill, null, t('hubEyebrow')),
+              h('h2', null, t('hubTitle')),
+              h('p', { className: 'ac-card-text' }, t('hubText')),
+              h('div', { className: 'ac-card-foot' },
+                h(PM.Handoff, { href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta'))),
+                // Support link only once confirmed: shown as pending.
+                h('p', { className: 'ac-hub-support' }, t('hubSupport'))))),
+          h('article', { className: 'ac-card ac-tech' },
+            /* DELIBERATE EXCEPTION (requested by the user for the partner microsite, Dec 2026): the kit shows animations on Product pages
+               only and MediaFrame shows its photo under Corporate unless you pass force. This card passes force: true on purpose.
+               AS01 is a card-size (424×250) animation in a card slot, as the kit's slot-size rule asks. */
+            h(S.Brand, { partner: true, className: 'ac-tech-art' }, H.MA('AS01', { force: true, size: 'card', alt: t('techArtAlt') })),
+            h('div', { className: 'ac-card-body' },
+              h(PM.Pill, null, t('techEyebrow')),
+              h('h2', null, t('techTitle')),
+              h('p', { className: 'ac-card-text' }, t('techText'), h('span', { className: 'ac-tech-note' }, t('techNote'))),
+              h('div', { className: 'ac-card-foot' },
+                h(PM.Action, { label: t('techCta'), href: PM.LINKS.integrationsApply, external: true, hierarchy: 'primary' })))))));
   }
 
   function startEnquiry(e) {
@@ -229,34 +333,23 @@ html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--b
     try { history.replaceState(null, '', window.location.pathname + window.location.search + '#enquiry'); } catch (err) {}
   }
 
-  /* LOCAL FIX (move into shared.js PM.Handoff): the kit Button doesn't pass aria-describedby through, so the handoff caption was not tied to
-     its link. Tie every handoff caption to the link before it. */
-  /* (The handoff caption is now tied to its link inside PM.Handoff in shared.js.) */
 
   function ApplyContact() {
-    var C = H.CONTACT;
-    return h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() },
+    // Plain Corporate page (no Partners switch): the partner brand is only in the hero art panel, the tech card's art panel and the enquiry band.
+    return h(S.Page, { brand: 'corporate', announcement: PM.Announcement() },
 
       PM.Nav({ active: 'apply' }),
 
-      // 1. Intro
+      // 1. Intro: layered hero (partner-gradient panel + photo + glass chip with the five route choices)
       h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
         title: t('heroTitle'), text: t('heroText'),
         actions: [btn('s', 'primary', t('heroCta'), { href: '#enquiry', onClick: startEnquiry })],
-        media: h(S.MediaFrame, { photo: M('careers/team-02.webp'), size: 'photo', alt: t('heroPhotoAlt') }) }),
+        media: h(HeroArt) }),
 
-      // 2. Existing partner route + 3. Journey 2 handoff to the existing Integrations application (kit ContactChoices route cards)
-      h(S.ContactChoices, { className: 'ac-choices', label: t('choicesLabel'), items: [
-        { tone: 'support', bg: C.supportBg, bgMobile: C.supportBgMobile, icon: PM.icon(PM.ICONS.lock),
-          title: t('hubTitle'), text: t('hubText'),
-          action: h(PM.Handoff, { href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta'))),
-          // Support link only once confirmed: shown as pending.
-          note: t('hubSupport') },
-        { tone: 'sales', icon: H.UI('atom'),
-          title: t('techTitle'), text: h(F, null, t('techText'), h('span', { className: 'ac-choice-note' }, t('techNote'))),
-          action: h(PM.Action, { label: t('techCta'), href: PM.LINKS.integrationsApply, external: true, hierarchy: 'primary' }) }] }),
+      // 2. Existing partner route (navy card) + 3. Journey 2 handoff to the existing Integrations application
+      h(Signposts),
 
-      // 4. Enquiry form + 5. on-page confirmation
+      // 4. Enquiry form in the page's one bold partner band + 5. on-page confirmation
       h(Enquiry),
 
       // 6. Not ready (kit CtaBand closer, two equal-width buttons)
