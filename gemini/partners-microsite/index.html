@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SiteMinder Partner Microsite | Grow With Confidence</title>
+<title>SiteMinder Partners | Grow With Confidence</title>
 <meta name="description" content="Grow With Confidence. SiteMinder gives partners the reach to grow, the strength to build on, and the visibility and insight to stay ahead.">
 <!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
 <link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
@@ -11,64 +11,64 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Partners Microsite shared patterns built from UI kit tokens & Partner brand switch (<Page partner>) */
-.pm-sec { background: var(--bg-primary); font-family: var(--font-body); }
-.pm-sec-tint { background: var(--bg-secondary); font-family: var(--font-body); }
-.pm-head { max-width: 760px; margin-bottom: var(--spacing-5xl); display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); }
-.pm-head h2 { margin: 0; font: 400 40px/48px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
-.pm-head p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
-.pm-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-2xl); }
-.pm-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); }
-.pm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); }
+/* Signature Partner Gradient Showcase (mirrors Figma Brand Assets 10110:37406) */
+.pm-band-wrap { background: var(--bg-primary); }
+.pm-gradient-panel {
+  border-radius: var(--radius-3xl, 24px);
+  padding: 56px 48px;
+  background: var(--gradient-partner, linear-gradient(115deg, #c4b5fd 0%, #c084fc 32%, #f43f5e 72%, #ff2e5b 100%));
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.pm-gp-head { max-width: 720px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pm-gp-kicker {
+  display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+  background: var(--partner-red-600, #e11d48); color: var(--text-white);
+  font: 600 12px/16px var(--font-body); letter-spacing: 0.04em; text-transform: uppercase;
+}
+.pm-gp-head h2 { margin: 0; font: 400 40px/48px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.pm-gp-head p { margin: 0; font-size: 18px; line-height: 26px; color: var(--text-secondary); }
+.pm-gp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.pm-gp-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding: 28px 24px; border-radius: var(--radius-2xl, 16px);
+  background: var(--bg-primary); text-decoration: none; color: inherit;
+  box-shadow: var(--elevation-2-card);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.pm-gp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.pm-gp-ico {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bg-brand-secondary); color: var(--fg-brand-primary);
+}
+.pm-gp-ico svg { width: 22px; height: 22px; }
+.pm-gp-card h3 { margin: 0; font: 500 20px/28px var(--font-display); color: var(--text-primary); }
+.pm-gp-card p { margin: 0; font-size: 15px; line-height: 23px; color: var(--text-tertiary); flex: 1; }
 
-.pm-card { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-.pm-card:hover { transform: translateY(-2px); box-shadow: var(--elevation-2-card); border-color: var(--partner-red-300, var(--border-brand)); }
-.pm-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pm-card h3 { margin: 0; font: 400 22px/30px var(--font-display); color: var(--text-primary); }
-.pm-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
-.pm-card-meta { font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
-.pm-card-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: auto; padding-top: 8px; align-items: center; }
+/* Latest Resources grid using kit PostCard + subtle footer note */
+.pm-res-sec { background: var(--bg-secondary); }
+.pm-res-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.pm-res-head-copy { max-width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pm-res-head h2 { margin: 0; font: 400 40px/48px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.pm-res-head p { margin: 0; font-size: 18px; line-height: 26px; color: var(--text-tertiary); }
+.pm-post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.pm-post-wrap { display: flex; flex-direction: column; gap: 10px; }
+.pm-post-wrap .sm-postcard { height: auto; flex: 1; }
+.pm-post-sublink { font-size: 14px; line-height: 20px; color: var(--text-tertiary); padding-left: 4px; }
 
-.pm-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 500 12px/16px var(--font-body); background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-secondary); }
-.pm-pill-partner { background: color-mix(in srgb, var(--partner-red-500, #e11d48) 10%, white); color: var(--partner-red-700, #be123c); border-color: color-mix(in srgb, var(--partner-red-500, #e11d48) 25%, white); }
-.pm-pill-gated { background: color-mix(in srgb, var(--partner-violet-600, #7c3aed) 10%, white); color: var(--partner-violet-700, #6d28d9); border-color: color-mix(in srgb, var(--partner-violet-600, #7c3aed) 25%, white); }
-.pm-pill-ext { background: var(--bg-brand-secondary); color: var(--text-brand-secondary); border-color: var(--border-secondary); }
-
-.pm-callout { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4xl); padding: var(--spacing-5xl); border-radius: var(--radius-2xl); border: 1px solid color-mix(in srgb, var(--partner-violet-500, #8b5cf6) 24%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--partner-violet-500, #8b5cf6) 8%, white), color-mix(in srgb, var(--partner-red-500, #e11d48) 8%, white)); }
-.pm-callout-copy { max-width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.pm-callout h2 { margin: 0; font: 400 32px/40px var(--font-display); color: var(--text-primary); }
-.pm-callout p { margin: 0; font-size: 18px; line-height: 26px; color: var(--text-tertiary); }
-
-.pm-logos-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-bottom: var(--spacing-3xl); }
-.pm-logo-btn { display: flex; align-items: center; justify-content: center; height: 84px; padding: 16px; border-radius: var(--radius-xl); border: 1px solid var(--border-secondary); background: var(--bg-primary); cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.pm-logo-btn:hover, .pm-logo-btn[aria-pressed="true"] { border-color: var(--partner-red-500, var(--border-brand)); box-shadow: var(--elevation-2-card); transform: translateY(-1px); }
-.pm-logo-btn img { max-height: 32px; max-width: 110px; object-fit: contain; }
-.pm-story-panel { padding: var(--spacing-4xl); border-radius: var(--radius-2xl); border: 1px solid var(--border-secondary); background: var(--bg-primary); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--spacing-4xl); align-items: start; }
-.pm-story-panel h3 { margin: 0 0 12px; font: 400 26px/34px var(--font-display); color: var(--text-primary); }
-.pm-story-panel p { margin: 0 0 16px; font-size: 16px; line-height: 25px; color: var(--text-tertiary); }
-
-.pm-event-feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--spacing-4xl); align-items: center; padding: var(--spacing-4xl); border-radius: var(--radius-2xl); border: 1px solid var(--border-secondary); background: var(--bg-primary); box-shadow: var(--elevation-2-card); }
-.pm-event-feat img { width: 100%; height: auto; border-radius: var(--radius-xl); display: block; }
-.pm-event-copy { display: flex; flex-direction: column; gap: 14px; }
-.pm-event-copy h3 { margin: 0; font: 400 28px/36px var(--font-display); color: var(--text-primary); }
-.pm-event-copy p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
-
-.pm-hub { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4xl); padding: var(--spacing-5xl); border-radius: var(--radius-2xl); background: var(--gradient-brand-600-900); color: var(--text-white); }
-.pm-hub-copy { max-width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.pm-hub h2 { margin: 0; font: 400 32px/40px var(--font-display); color: var(--text-white); }
-.pm-hub p { margin: 0; font-size: 17px; line-height: 26px; color: rgba(255,255,255,.88); }
+/* Hero subtle partner link beside primary button */
+.pm-hero-sub { display: inline-flex; align-items: center; gap: 6px; font: 500 16px/24px var(--font-body); color: var(--text-secondary); }
 
 @media (max-width: 1100px) {
-  .pm-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pm-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pm-logos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pm-story-panel, .pm-event-feat { grid-template-columns: 1fr; }
+  .pm-gp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pm-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .pm-head h2 { font-size: 30px; line-height: 38px; }
-  .pm-grid-4, .pm-grid-3, .pm-grid-2 { grid-template-columns: 1fr; }
-  .pm-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pm-callout, .pm-hub { flex-direction: column; align-items: flex-start; padding: var(--spacing-3xl); }
+  .pm-gradient-panel { padding: 32px 20px; }
+  .pm-gp-head h2, .pm-res-head h2 { font-size: 32px; line-height: 38px; }
+  .pm-gp-grid, .pm-post-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -77,7 +77,7 @@
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement;
-  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, LOGO = H.LOGO;
+  var H = window.SMUI_HELPERS, M = H.M, MA = H.MA, KI = H.KI, btn = H.btn, LOGO = H.LOGO;
 
   var LOCAL = {
     '/partner/': './index.html',
@@ -106,318 +106,282 @@
     ]
   };
 
+  var ECOSYSTEM_LOGOS = [
+    LOGO('Booking.com'), LOGO('Airbnb'), LOGO('Google'), LOGO('Trip.com'),
+    LOGO('Agoda'), LOGO('IDeaS'), LOGO('Cendyn'), LOGO('Cloudbeds'),
+    LOGO('Oracle'), LOGO('Apaleo'), LOGO('RMS'), LOGO('Hotelbeds'),
+    LOGO('Duetto'), LOGO('Tripadvisor')
+  ];
+
   var PILLARS = [
-    { id: 'reach', title: 'Reach', text: 'Open doors to new opportunities and make the most of the connections you already have. Be part of an ecosystem that helps hotels around the world find the solutions they need.', href: './resources-events.html#browse' },
-    { id: 'strength', title: 'Strength', text: 'Get the guidance, expertise and practical support to make more of your partnership. We invest in your success as well as our own.', href: './resources-events.html#build-implement' },
-    { id: 'visibility', title: 'Visibility', text: 'Stay ahead of what’s changing and find new ways to take part. Put your business in front of the people and moments that matter.', href: './resources-events.html#events' },
-    { id: 'insight', title: 'Insight', text: 'Turn research and learning into your next move. Spot what’s next for your business and for the hoteliers you serve.', href: './resources-events.html#latest' }
+    { id: 'reach', icon: KI('globe'), title: 'Reach', text: 'Open doors to new opportunities and connect into an ecosystem that helps hotels worldwide find the solutions they need.', href: './resources-events.html#browse' },
+    { id: 'strength', icon: KI('users-01'), title: 'Strength', text: 'Get the guidance, expertise and practical support to make more of your partnership. We invest in your success.', href: './resources-events.html#build-implement' },
+    { id: 'visibility', icon: KI('Megaphone'), title: 'Visibility', text: 'Stay ahead of what’s changing and put your business in front of the people and moments that matter.', href: './resources-events.html#events' },
+    { id: 'insight', icon: KI('show_chart'), title: 'Insight', text: 'Turn research and learning into your next move. Spot what’s next for your business and the hoteliers you serve.', href: './resources-events.html#latest' }
   ];
-
-  var ROUTES = [
-    { id: 'build', tag: 'Priority route', title: 'Build', text: 'Bring your technology to hoteliers worldwide. Connect your product with SiteMinder and find the approved technical journey to get there.', href: './ways-to-partner.html#route-build' },
-    { id: 'implement', tag: 'Priority route', title: 'Implement', text: 'Turn great technology into real results. Understand the implementation path and the confirmed ways you can help hotels put solutions into practice.', href: './ways-to-partner.html#route-implement' },
-    { id: 'refer', tag: 'Programme route', title: 'Refer', text: 'Share what you know and be rewarded for it. Explore how eligible referrals could create an earning opportunity through the relevant partner programme.', href: './ways-to-partner.html#route-refer' },
-    { id: 'resell', tag: 'Commercial route', title: 'Resell', text: 'Grow your business by bringing SiteMinder solutions to your customers. Explore the reseller route and the potential to earn from reselling.', href: './ways-to-partner.html#route-resell' }
-  ];
-
-  var PARTNER_STORIES = [
-    {
-      name: 'Cloudbeds',
-      logo: LOGO('Cloudbeds'),
-      route: 'Build · Connectivity Partner',
-      headline: 'Connecting hospitality technology at global scale',
-      challenge: 'Independent properties needed seamless two-way availability, rate and inventory sync without manual channel updates.',
-      together: 'SiteMinder and Cloudbeds align engineering, certification and onboarding teams so mutual hoteliers launch faster with reliable connectivity.',
-      outcome: 'Hoteliers spend less time managing distribution plumbing and more time focused on guests and revenue strategy.'
-    },
-    {
-      name: 'Oracle',
-      logo: LOGO('Oracle'),
-      route: 'Build · Enterprise PMS Partner',
-      headline: 'Powering enterprise multi-property hotel groups',
-      challenge: 'Large hotel groups operating across regions require real-time rate parity and resilient inventory execution across hundreds of channels.',
-      together: 'Through deep OPERA connectivity and shared enterprise implementation workflows, teams streamline complex rollouts across portfolios.',
-      outcome: 'Multi-property operators gain unified distribution control and faster time-to-market for new properties.'
-    },
-    {
-      name: 'Mews',
-      logo: LOGO('Mews'),
-      route: 'Build · Cloud PMS Partner',
-      headline: 'Modern cloud hospitality built for automation',
-      challenge: 'Forward-thinking hotels want automated guest journeys connected directly to high-converting demand channels.',
-      together: 'Joint API standards and co-marketing initiatives put integrated revenue and operational workflows in front of modern hoteliers.',
-      outcome: 'Shared customers unlock automated distribution with fewer manual errors and stronger direct-to-OTA balance.'
-    },
-    {
-      name: 'Apaleo',
-      logo: LOGO('Apaleo'),
-      route: 'Build · API-First Platform Partner',
-      headline: 'API-first flexibility for hospitality innovators',
-      challenge: 'Tech-forward accommodation groups demand open, modular architectures that scale rapidly across markets.',
-      together: 'SiteMinder’s developer ecosystem pairs with Apaleo’s open platform so mutual teams can build and iterate with confidence.',
-      outcome: 'Groups launch new properties rapidly with reliable live rate and reservation sync.'
-    },
-    {
-      name: 'Protel',
-      logo: LOGO('Protel'),
-      route: 'Build · PMS Connectivity Partner',
-      headline: 'Trusted connectivity across EMEA and beyond',
-      challenge: 'Established hotels need proven, stable distribution links that protect existing front-desk workflows.',
-      together: 'Ongoing technical alignment and regional partner enablement keep mutual properties connected across 450+ channels.',
-      outcome: 'Hotels expand global reach without disrupting day-to-day property operations.'
-    },
-    {
-      name: 'RMS',
-      logo: LOGO('RMS'),
-      route: 'Build · Accommodation Tech Partner',
-      headline: 'Serving diverse accommodation types worldwide',
-      challenge: 'Resorts, holiday parks and serviced apartments need flexible distribution tailored to varied room and stay types.',
-      together: 'SiteMinder and RMS collaborate on connectivity depth and joint partner visibility across ANZ and global markets.',
-      outcome: 'Operators reach wider traveller segments while maintaining accurate real-time inventory.'
-    }
-  ];
-
-  function PartnerProof() {
-    var st = React.useState(0);
-    var active = PARTNER_STORIES[st[0]];
-    return h('section', { className: 'pm-sec-tint sm-pad-80', id: 'proof', 'aria-label': 'Partner proof' },
-      h('div', { className: 'sm-container' },
-        h('div', { className: 'pm-head' },
-          h(S.PartnerBadge, null, 'Partner Ecosystem'),
-          h('h2', { 'data-reveal': 'off' }, 'Partnerships that move hospitality forward'),
-          h('p', null, 'Behind every logo is a team that set out to do something bigger. Explore the stories of partners working with SiteMinder to solve real challenges, unlock new opportunities and deliver results for hoteliers.')
-        ),
-        h('div', { className: 'pm-logos-grid', role: 'group', 'aria-label': 'Approved partner logos — select a partner to view their story' },
-          PARTNER_STORIES.map(function (ps, i) {
-            return h('button', {
-              key: ps.name,
-              type: 'button',
-              className: 'pm-logo-btn',
-              'aria-pressed': st[0] === i ? 'true' : 'false',
-              onClick: function () { st[1](i); }
-            }, h('img', { src: ps.logo.src, alt: ps.logo.alt }));
-          })
-        ),
-        h('div', { className: 'pm-story-panel' },
-          h('div', null,
-            h('div', { className: 'pm-card-top', style: { marginBottom: '12px' } },
-              h('span', { className: 'pm-pill pm-pill-partner' }, active.route),
-              h('span', { className: 'pm-pill' }, 'In-page partner story')
-            ),
-            h('h3', { 'data-reveal': 'off' }, active.name + ' — ' + active.headline),
-            h('p', null, h('strong', null, 'The opportunity: '), active.challenge),
-            h('p', null, h('strong', null, 'Working together: '), active.together),
-            h('p', null, h('strong', null, 'Outcome: '), active.outcome),
-            h('div', { className: 'pm-card-actions' },
-              h('a', { className: 'sm-text-link', href: './ways-to-partner.html#route-build' }, 'Explore the Build route →')
-            )
-          ),
-          h('div', { className: 'pm-card' },
-            h('div', { className: 'pm-card-top' },
-              h('span', { className: 'pm-pill pm-pill-partner' }, 'Case Study'),
-              h('span', { className: 'pm-pill pm-pill-ext' }, 'External · SiteMinder.com ↗')
-            ),
-            h('h3', { 'data-reveal': 'off' }, 'Hotel Hirsch 1783: Partner-powered hospitality proof'),
-            h('p', null, 'Explore a real-world hospitality story showing how SiteMinder’s connected ecosystem helps properties streamline operations and capture stronger guest demand.'),
-            h('div', { className: 'pm-card-actions' },
-              h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/case-studies/hotel-hirsch-1783/', target: '_blank', rel: 'noopener noreferrer' }, 'Read the story ↗')
-            )
-          )
-        )
-      )
-    );
-  }
 
   function PageContent() {
     return h(S.Page, { brand: 'corporate', partner: true },
 
       h(S.AnnouncementBar, {
-        text: 'SiteMinder Partner Awards & Q1 Ecosystem Sessions — explore what’s coming up for partners.',
-        link: { label: 'See upcoming events', href: './resources-events.html#events' }
+        text: 'SiteMinder Partner Awards & Q1 Ecosystem Sessions — see what’s coming up for partners.',
+        link: { label: 'Explore events', href: './resources-events.html#events' }
       }),
 
       h(S.SubNav, PARTNER_NAV),
 
+      // 1. Split Hero — Partner eyebrow, clean blue CTA + inline existing-partner link, rich visual media
       h(S.PageHero, {
         layout: 'split',
-        lockup: [h(S.PartnerBadge, { key: 'pb' }, 'SiteMinder Partner Microsite')],
+        eyebrow: 'SiteMinder Partners',
         title: 'Grow With Confidence',
         text: 'Big ideas go further with the right partners. Whether you’re exploring a partnership or already working with us, discover new ways to reach more hotels, create more value and grow together.',
         actions: [
           btn('w2p', 'primary', 'Explore ways to partner', { href: './ways-to-partner.html' }),
-          btn('res', 'secondary', 'Resources & events', { href: './resources-events.html' })
+          h('span', { key: 'sub', className: 'pm-hero-sub' },
+            'Already a partner? ',
+            h('a', { href: './resources-events.html' }, 'Find resources & events →')
+          )
         ],
-        media: h(S.MediaFrame, { photo: M('hotel-hero-wide-2048.webp'), size: 'photo', alt: 'SiteMinder partner ecosystem' })
+        media: h(S.MediaFrame, { photo: M('careers/sales-team-at-work.webp'), size: 'photo', alt: 'SiteMinder partners collaborating to grow hospitality businesses' })
       }),
 
-      // Four-pillar discovery
-      h('section', { className: 'pm-sec sm-pad-80', id: 'pillars', 'aria-label': 'Four pillars' },
-        h('div', { className: 'sm-container' },
-          h('div', { className: 'pm-head' },
-            h(S.PartnerBadge, null, 'Value Proposition'),
-            h('h2', { 'data-reveal': 'off' }, 'A partnership built to help you go further'),
-            h('p', null, 'SiteMinder gives partners the reach to grow their business, the strength to build on, and the visibility and insight to stay ahead.')
-          ),
-          h('div', { className: 'pm-grid-4' },
-            PILLARS.map(function (pl) {
-              return h('a', { key: pl.id, className: 'pm-card', href: pl.href },
-                h('div', { className: 'pm-card-top' },
-                  h('span', { className: 'pm-pill pm-pill-partner' }, pl.title)
-                ),
-                h('h3', { 'data-reveal': 'off' }, pl.title),
-                h('p', null, pl.text),
-                h('span', { className: 'sm-text-link' }, 'Explore ' + pl.title.toLowerCase() + ' →')
-              );
-            })
-          )
-        )
-      ),
+      // 2. Two-row Logo Marquee — immediate ecosystem scale right under hero (as in Figma 10110:37406)
+      h(S.LogoMarquee, {
+        eyebrow: 'Global Ecosystem',
+        title: 'Trusted by leading hospitality technology and distribution partners.',
+        text: 'Connect alongside the world’s top PMSs, booking channels, RMS platforms and hospitality specialists.',
+        link: { label: 'Explore ways to partner', href: './ways-to-partner.html' },
+        rows: 2,
+        logos: ECOSYSTEM_LOGOS
+      }),
 
-      // Partner routes
-      h('section', { className: 'pm-sec-tint sm-pad-80', id: 'routes', 'aria-label': 'Partner routes' },
+      // 3. Signature Partner Violet → Red Gradient Showcase Band (4 Pillars: Reach, Strength, Visibility, Insight)
+      h('section', { className: 'pm-band-wrap sm-pad-80', id: 'pillars', 'aria-label': 'Partner value proposition' },
         h('div', { className: 'sm-container' },
-          h('div', { className: 'pm-head' },
-            h(S.PartnerBadge, null, 'Ways to Partner'),
-            h('h2', { 'data-reveal': 'off' }, 'Choose your path to growth'),
-            h('p', null, 'There’s more than one way to partner with SiteMinder. Choose the route that fits your ambitions.')
-          ),
-          h('div', { className: 'pm-grid-4' },
-            ROUTES.map(function (rt) {
-              return h('a', { key: rt.id, className: 'pm-card', href: rt.href },
-                h('div', { className: 'pm-card-top' },
-                  h('span', { className: 'pm-pill pm-pill-partner' }, rt.tag)
-                ),
-                h('h3', { 'data-reveal': 'off' }, rt.title),
-                h('p', null, rt.text),
-                h('span', { className: 'sm-text-link' }, 'Explore ' + rt.title + ' →')
-              );
-            })
-          ),
-          h('div', { style: { marginTop: '36px' } },
-            btn('allroutes', 'primary', 'Explore partner pathways', { href: './ways-to-partner.html' })
-          )
-        )
-      ),
-
-      // Existing partner callout
-      h('section', { className: 'pm-sec sm-pad-80', 'aria-label': 'Existing partner callout' },
-        h('div', { className: 'sm-container' },
-          h('div', { className: 'pm-callout' },
-            h('div', { className: 'pm-callout-copy' },
-              h(S.PartnerBadge, null, 'Existing Partners'),
-              h('h2', { 'data-reveal': 'off' }, 'Already a partner? There’s more ahead.'),
-              h('p', null, 'Find the resources, learning and fresh opportunities to take your partnership further.')
+          h('div', { className: 'pm-gradient-panel' },
+            h('div', { className: 'pm-gp-head' },
+              h('span', { className: 'pm-gp-kicker' }, 'Value proposition'),
+              h('h2', { 'data-reveal': 'off' }, 'A partnership built to help you go further.'),
+              h('p', null, 'SiteMinder gives partners the reach to grow their business, the strength to build on, and the visibility and insight to stay ahead.')
             ),
-            btn('exres', 'primary', 'Explore partner resources', { href: './resources-events.html' })
-          )
-        )
-      ),
-
-      // Partner proof (Interactive logo wall + Hotel Hirsch card)
-      h(PartnerProof),
-
-      // Webinar / Event teaser
-      h('section', { className: 'pm-sec sm-pad-80', 'aria-label': 'Webinar and event teaser' },
-        h('div', { className: 'sm-container' },
-          h('div', { className: 'pm-head' },
-            h(S.PartnerBadge, null, 'Events & Webinars'),
-            h('h2', { 'data-reveal': 'off' }, 'Learn alongside SiteMinder'),
-            h('p', null, 'Join SiteMinder for practical conversations on where hospitality technology is heading and how to be ready for it.')
-          ),
-          h('div', { className: 'pm-event-feat' },
-            h('img', { src: '../media/events/novacancy-london.png', alt: 'NoVacancy London' }),
-            h('div', { className: 'pm-event-copy' },
-              h('div', { className: 'pm-card-top' },
-                h('span', { className: 'pm-pill pm-pill-partner' }, 'Featured Event'),
-                h('span', { className: 'pm-pill' }, 'In-person · London, UK'),
-                h('span', { className: 'pm-pill pm-pill-ext' }, 'External listing ↗')
-              ),
-              h('h3', { 'data-reveal': 'off' }, 'NoVacancy London 2027'),
-              h('p', null, 'Meet SiteMinder’s partner and connectivity teams in person to explore distribution innovation, AI-era hospitality demand, and joint growth opportunities.'),
-              h('p', { className: 'pm-card-meta' }, 'February 24 – February 25, 2027 (GMT) · Audience: Technology, Connectivity & Commercial Partners'),
-              h('div', { className: 'pm-card-actions' },
-                btn('ev1', 'primary', 'See upcoming events', { href: './resources-events.html#events' }),
-                h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }, 'View event listing ↗')
-              )
+            h('div', { className: 'pm-gp-grid' },
+              PILLARS.map(function (pl) {
+                return h('a', { key: pl.id, className: 'pm-gp-card', href: pl.href },
+                  h('span', { className: 'pm-gp-ico', 'aria-hidden': 'true' }, pl.icon),
+                  h('h3', { 'data-reveal': 'off' }, pl.title),
+                  h('p', null, pl.text),
+                  h('span', { className: 'sm-text-link' }, 'Explore ' + pl.title.toLowerCase() + ' →')
+                );
+              })
             )
           )
         )
       ),
 
-      // Latest content teaser
-      h('section', { className: 'pm-sec-tint sm-pad-80', 'aria-label': 'Latest content teaser' },
+      // 4. Interactive TabbedSplit — 4 Partner Routes with live master animations (A02, A19, A56, A01)
+      h(S.TabbedSplit, {
+        title: 'Choose your path to growth.',
+        text: 'There’s more than one way to partner with SiteMinder. Select a route to see how we work together and where to start.',
+        tabsLabel: 'Ways to partner',
+        items: [
+          {
+            label: 'Build',
+            pictograph: false,
+            media: MA('A02', { force: true, alt: 'One update synced across every hospitality channel' }),
+            title: 'Build with SiteMinder.',
+            subtitle: 'Bring your technology to hoteliers worldwide.',
+            text: [
+              'Connect your product with SiteMinder through our approved technical integration journey, backed by developer documentation and certification support.'
+            ],
+            points: [
+              'Access the SiteMinder Developer Guide and API standards',
+              'Fast-track your technical integration application',
+              'Reach hotels across 450+ global distribution channels'
+            ]
+          },
+          {
+            label: 'Implement',
+            pictograph: false,
+            media: MA('A19', { force: true, alt: 'Multi-property portfolio health and onboarding overview' }),
+            title: 'Implement for hotels.',
+            subtitle: 'Turn great technology into real results.',
+            text: [
+              'Help accommodation providers configure, launch and get more from SiteMinder with structured enablement and Partner Hub resources.'
+            ],
+            points: [
+              'Follow confirmed implementation pathways for properties and groups',
+              'Access LMS training and enablement inside Partner Hub',
+              'Deliver faster time-to-value for every mutual hotelier'
+            ]
+          },
+          {
+            label: 'Refer',
+            pictograph: false,
+            media: MA('A56', { force: true, alt: 'Global hotel demand and country mix insights' }),
+            title: 'Refer your network.',
+            subtitle: 'Share what you know and be rewarded for it.',
+            text: [
+              'Introduce hotels in your network to SiteMinder and explore how eligible referrals can create a rewarding commercial opportunity.'
+            ],
+            points: [
+              'Simple referral pathway for advisors, consultants and hospitality peers',
+              'Connect properties with SiteMinder’s regional specialists',
+              'Backed by co-marketing assets and industry research'
+            ]
+          },
+          {
+            label: 'Resell',
+            pictograph: false,
+            media: MA('A01', { force: true, alt: 'Demand forecast and revenue opportunities' }),
+            title: 'Resell SiteMinder.',
+            subtitle: 'Grow your business by bringing SiteMinder to your customers.',
+            text: [
+              'Expand your commercial offering with the world’s leading hotel commerce platform and build recurring value for your portfolio.'
+            ],
+            points: [
+              'Bundle SiteMinder solutions into your hospitality portfolio',
+              'Dedicated commercial scoping with our partner team',
+              'Supported by ongoing product training and market insights'
+            ]
+          }
+        ]
+      }),
+
+      // 5. Featured Event Spotlight — Editorial Split FeatureRow (photo left, copy right)
+      h(S.FeatureRow, {
+        className: 'sm-band-tint',
+        align: 'start',
+        reverse: true,
+        kicker: 'Featured Event · 24–25 Feb 2027 · London, UK',
+        title: 'Meet the SiteMinder partner team at NoVacancy London.',
+        text: [
+          'Connect with our partner leadership, product specialists and hospitality innovators in London to explore new commercial opportunities, technical integrations and what’s next for hotel commerce.'
+        ],
+        action: btn('nv', 'primary', 'Register for NoVacancy London ↗', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }),
+        link: { label: 'See all partner events & webinars', href: './resources-events.html#events' },
+        media: h(S.MediaFrame, { photo: M('fg/about-hero-office.webp'), size: 'photo', alt: 'NoVacancy London partner showcase and hospitality event' })
+      }),
+
+      // 6. Interactive Partner Proof — StoryAccordion (logo rows expanding to full-bleed photo + story)
+      h(S.StoryAccordion, {
+        className: 'sm-pad-108',
+        eyebrow: 'Partner Proof',
+        title: 'Partnerships that move hospitality forward.',
+        link: { label: 'Read Hotel Hirsch 1783 case study ↗', href: 'https://www.siteminder.com/case-studies/hotel-hirsch-1783/' },
+        items: [
+          {
+            company: 'Cloudbeds',
+            logo: LOGO('Cloudbeds').src,
+            logoAlt: 'Cloudbeds',
+            headline: 'Connecting independent properties at global scale with seamless two-way sync.',
+            photo: M('home/sno-photo.webp'),
+            quote: 'SiteMinder and Cloudbeds align engineering, certification and onboarding teams so mutual hoteliers launch faster with reliable availability, rate and inventory connectivity.',
+            name: 'Build · Connectivity Partner'
+          },
+          {
+            company: 'Oracle',
+            logo: LOGO('Oracle').src,
+            logoAlt: 'Oracle',
+            headline: 'Powering enterprise multi-property hotel groups across regions.',
+            photo: M('home/avillion-photo.webp'),
+            quote: 'Through deep OPERA connectivity and shared enterprise implementation workflows, multi-property teams streamline complex rollouts and maintain unified distribution control.',
+            name: 'Build · Enterprise PMS Partner'
+          },
+          {
+            company: 'Mews',
+            logo: LOGO('Mews').src,
+            logoAlt: 'Mews',
+            headline: 'Modern cloud hospitality built for automation and direct-to-OTA balance.',
+            photo: M('home/story-distinctive-concept-hotels.webp'),
+            quote: 'Joint API standards and co-marketing initiatives put automated revenue and operational workflows in front of forward-thinking hoteliers worldwide.',
+            name: 'Build · Cloud PMS Partner'
+          },
+          {
+            company: 'Apaleo',
+            logo: LOGO('Apaleo').src,
+            logoAlt: 'Apaleo',
+            headline: 'API-first flexibility helping tech-forward accommodation groups scale fast.',
+            photo: M('fg/property-skky-hotel.webp'),
+            quote: 'SiteMinder’s developer ecosystem pairs with Apaleo’s open platform so mutual teams launch new properties rapidly with accurate real-time rate and reservation sync.',
+            name: 'Build · API-First Platform Partner'
+          }
+        ]
+      }),
+
+      // 7. Latest Ecosystem Content — Visual PostCard 3-up grid with real photography (no stacked pill spam)
+      h('section', { className: 'pm-res-sec sm-pad-80', id: 'latest', 'aria-label': 'Latest partner resources' },
         h('div', { className: 'sm-container' },
-          h('div', { className: 'pm-head' },
-            h(S.PartnerBadge, null, 'Latest'),
-            h('h2', { 'data-reveal': 'off' }, 'A fresh perspective for your next move'),
-            h('p', null, 'Discover the insights, updates and opportunities helping our partners stay ahead. Each one is selected to help you spot what’s next and act on it.')
+          h('div', { className: 'pm-res-head' },
+            h('div', { className: 'pm-res-head-copy' },
+              h('h2', { 'data-reveal': 'off' }, 'Latest from the partner ecosystem'),
+              h('p', null, 'Research, co-marketing toolkits and practical enablement to help you turn insight into growth.')
+            ),
+            btn('allres', 'secondary', 'Browse all resources', { href: './resources-events.html' })
           ),
-          h('div', { className: 'pm-grid-3' },
-            h('div', { className: 'pm-card' },
-              h('div', { className: 'pm-card-top' },
-                h('span', { className: 'pm-pill pm-pill-partner' }, 'Report & Toolkit'),
-                h('span', { className: 'pm-pill' }, 'Insight'),
-                h('span', { className: 'pm-pill' }, 'Public')
-              ),
-              h('h3', { 'data-reveal': 'off' }, 'SiteMinder’s Changing Traveller Report & Partner Toolkit'),
-              h('p', null, 'Access global traveller insights or grab the co-marketing partner campaign toolkit to share key findings with your hoteliers.'),
-              h('span', { className: 'pm-card-meta' }, 'Updated 2026 · Public report & toolkit'),
-              h('div', { className: 'pm-card-actions' },
-                h('a', { className: 'sm-text-link', href: 'https://for.siteminder.com/AfPzegKDa', target: '_blank', rel: 'noopener noreferrer' }, 'Read the report ↗'),
-                h('a', { className: 'sm-text-link', href: 'https://for.siteminder.com/AfPzegKDa', target: '_blank', rel: 'noopener noreferrer' }, 'Get the partner toolkit ↗')
+          h('div', { className: 'pm-post-grid' },
+            h('div', { className: 'pm-post-wrap' },
+              h(S.PostCard, {
+                image: M('fg/about-discover-yield-management.webp'),
+                category: 'Insight · Research',
+                title: 'SiteMinder’s Changing Traveller Report',
+                text: 'Global traveller research and regional booking shifts you can share with hoteliers to spark stronger commercial conversations.',
+                href: 'https://for.siteminder.com/AfPzegKDa',
+                linkLabel: 'Access report & toolkit'
+              }),
+              h('div', { className: 'pm-post-sublink' },
+                'External resource · ',
+                h('a', { href: 'https://for.siteminder.com/AfPzegKDa', target: '_blank', rel: 'noopener noreferrer' }, 'Open partner toolkit ↗')
               )
             ),
-            h('div', { className: 'pm-card' },
-              h('div', { className: 'pm-card-top' },
-                h('span', { className: 'pm-pill pm-pill-partner' }, 'Research'),
-                h('span', { className: 'pm-pill' }, 'Insight'),
-                h('span', { className: 'pm-pill' }, 'Public')
-              ),
-              h('h3', { 'data-reveal': 'off' }, 'The Response Gap'),
-              h('p', null, 'Explore SiteMinder’s global research revealing how hotels respond to shifting guest expectations and where partners can help close the gap.'),
-              h('span', { className: 'pm-card-meta' }, 'Research whitepaper · No login required'),
-              h('div', { className: 'pm-card-actions' },
-                h('a', { className: 'sm-text-link', href: 'https://www.siteminder.com/the-response-gap/', target: '_blank', rel: 'noopener noreferrer' }, 'Read the research ↗'),
-                h('a', { className: 'sm-text-link', href: 'https://downloads.siteminder.com/brand-research/brand-research-whitepaper-en.pdf', target: '_blank', rel: 'noopener noreferrer' }, 'English PDF ↗')
+            h('div', { className: 'pm-post-wrap' },
+              h(S.PostCard, {
+                image: M('fg/about-discover-ai-in-hospitality.webp'),
+                category: 'Insight · Whitepaper',
+                title: 'The Response Gap',
+                text: 'Discover why hoteliers spot revenue opportunities faster than they can act — and how connected partners close the gap.',
+                href: 'https://www.siteminder.com/the-response-gap/',
+                linkLabel: 'Explore the research'
+              }),
+              h('div', { className: 'pm-post-sublink' },
+                'Direct download · ',
+                h('a', { href: 'https://downloads.siteminder.com/brand-research/brand-research-whitepaper-en.pdf', target: '_blank', rel: 'noopener noreferrer' }, 'Download PDF whitepaper ↗')
               )
             ),
-            h('div', { className: 'pm-card' },
-              h('div', { className: 'pm-card-top' },
-                h('span', { className: 'pm-pill pm-pill-partner' }, 'Training · 45 mins'),
-                h('span', { className: 'pm-pill' }, 'Strength'),
-                h('span', { className: 'pm-pill pm-pill-gated' }, 'Partner Hub sign-in')
-              ),
-              h('h3', { 'data-reveal': 'off' }, 'SiteMinder Multi Property (2024)'),
-              h('p', null, 'SiteMinder Multi-Property is an innovative solution reimagining distribution management for modern groups and chains.'),
-              h('span', { className: 'pm-card-meta' }, 'LMS Course · Opens in Partner Hub after sign-in'),
-              h('div', { className: 'pm-card-actions' },
-                h('a', { className: 'sm-text-link', href: 'https://partnerhub.siteminder.com/lms/courseinfo?id=00o00000000001V00cy&mode=browsecourses&retUrl=%2Flms%2Findex%2F%3Fmode%3DbrowseCourses%26section%3D%26view%3Dtile%26kw%3D%26lang%3D%26category%3DAll', target: '_blank', rel: 'noopener noreferrer' }, 'Open the course ↗')
-              )
+            h('div', { className: 'pm-post-wrap' },
+              h(S.PostCard, {
+                image: M('fg/siteminder-product-photo.webp'),
+                category: 'Strength · Partner Hub',
+                title: 'Multi-Property Fundamentals',
+                text: 'Self-paced LMS enablement covering multi-property setup, portfolio distribution and group onboarding workflows.',
+                href: 'https://partnerhub.siteminder.com/lms/courseinfo?id=00o00000000001V00cy&mode=browsecourses&retUrl=%2Flms%2Findex%2F%3Fmode%3DbrowseCourses%26section%3D%26view%3Dtile%26kw%3D%26lang%3D%26category%3DAll',
+                linkLabel: 'Launch course in Partner Hub'
+              }),
+              h('div', { className: 'pm-post-sublink' }, 'Requires Partner Hub sign-in')
             )
-          ),
-          h('div', { style: { marginTop: '36px' } },
-            btn('expLatest', 'primary', 'Explore the latest', { href: './resources-events.html#latest' })
           )
         )
       ),
 
-      // Partner Hub signpost
-      h('section', { className: 'pm-sec sm-pad-80', 'aria-label': 'Partner Hub signpost' },
-        h('div', { className: 'sm-container' },
-          h('div', { className: 'pm-hub' },
-            h('div', { className: 'pm-hub-copy' },
-              h('span', { className: 'pm-pill', style: { alignSelf: 'flex-start', background: 'rgba(255,255,255,.14)', color: '#fff', borderColor: 'rgba(255,255,255,.28)' } }, 'Authenticated Partner Portal · Sign-in required'),
-              h('h2', { 'data-reveal': 'off' }, 'Your partner toolkit, all in one place'),
-              h('p', null, 'Already working with SiteMinder? Sign in to Partner Hub for partner-only resources and workflows that help you do more, faster. Need help getting in? Reach out via Apply / Contact.')
-            ),
-            btn('hub', 'white', 'Go to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/' })
-          )
-        )
-      ),
+      // 8. Dark Navy Contrast Band — Existing Partner / Partner Hub signpost
+      h(S.NavyBand, {
+        eyebrow: 'Existing Partners',
+        title: 'Already a partner? There’s more ahead.',
+        text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing kits — or explore public resources and upcoming sessions.',
+        actions: [
+          btn('hub', 'white', 'Sign in to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
+          btn('res2', 'primary', 'Explore partner resources', { href: './resources-events.html' })
+        ]
+      }),
 
+      // 9. Closing CtaBand
       h(S.CtaBand, {
-        title: 'Put your hotel in demand.',
-        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+        title: 'Ready to grow with confidence?',
+        text: 'Choose your partner route or speak with our team to start your next chapter with SiteMinder.',
+        actions: [
+          btn('cta1', 'secondary', 'Apply or get in touch', { href: './apply-contact.html' }),
+          btn('cta2', 'white', 'Explore ways to partner', { href: './ways-to-partner.html' })
+        ]
       })
     );
   }
