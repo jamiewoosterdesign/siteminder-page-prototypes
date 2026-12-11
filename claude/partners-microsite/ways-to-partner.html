@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ways to Partner | SiteMinder Partners</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<!-- Partner microsite shell and patterns (window.PM) -->
+<link rel="stylesheet" href="/claude/partners-microsite/shared.css">
+<script src="/claude/partners-microsite/shared.js"></script>
+<style>
+/* Ways to Partner only. CUSTOM (kit gap): the route comparison table, the route detail with more than one next step (same pm-rd classes as
+   PM.RouteDetail), the paired secondary routes (Refer, Resell) and the route-aware note under the closing CTA. Kit tokens only. */
+.wp-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+
+/* Route comparison */
+.wp-compare { margin-top: var(--spacing-6xl); scroll-margin-top: 140px; }
+.wp-compare > h3 { margin: 0 0 var(--spacing-3xl); font: 400 28px/36px var(--font-display); letter-spacing: -0.01em; color: var(--text-primary); text-align: center; }
+.wp-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); font-family: var(--font-body); }
+.wp-table th, .wp-table td { padding: var(--spacing-2xl) var(--spacing-3xl); border-bottom: 1px solid var(--border-secondary); text-align: left; vertical-align: top; font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
+.wp-table tbody tr:last-child > * { border-bottom: 0; }
+.wp-table thead th { padding-block: var(--spacing-xl); background: var(--bg-secondary); font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
+.wp-table tbody th { width: 18%; }
+.wp-route-name { display: flex; align-items: center; gap: var(--spacing-lg); font: 400 22px/28px var(--font-display); color: var(--text-primary); }
+.wp-route-name .sm-icon-tile { flex: none; width: 40px; height: 40px; margin: 0; }
+.wp-route-name .sm-icon-tile svg { width: 20px; height: 20px; }
+.wp-table td strong { display: block; font-weight: 500; color: var(--text-secondary); }
+
+/* Route detail with several next steps */
+.wp-rd-actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2xl); margin-top: var(--spacing-4xl); }
+.wp-rd-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-xl) var(--spacing-4xl); }
+.wp-rd-block-note { margin: 0; font-size: 16px; line-height: 22px; color: var(--text-quaternary); }
+.wp-rd-media { overflow: hidden; border-radius: var(--radius-2xl); }
+.wp-rd-pattern { display: grid; place-items: center; aspect-ratio: 600 / 520; border-radius: var(--radius-2xl); overflow: hidden; }
+.wp-rd-pattern .sm-pattern-picto { width: 42%; height: auto; }
+
+/* Refer and Resell: secondary routes, side by side */
+.wp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); }
+.wp-sub { display: flex; flex-direction: column; align-items: flex-start; padding: var(--spacing-5xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); font-family: var(--font-body); scroll-margin-top: 140px; }
+.wp-sub .pm-rd-kicker { margin-bottom: var(--spacing-2xl); }
+.wp-sub h2 { margin: 0; font: 400 32px/40px var(--font-display); letter-spacing: -0.01em; color: var(--text-primary); }
+.wp-sub .pm-rd-intro { margin-bottom: var(--spacing-3xl); }
+.wp-sub .pm-rd-block { width: 100%; padding-top: var(--spacing-2xl); border-top: 1px solid var(--border-secondary); }
+.wp-sub .wp-rd-actions { margin-top: var(--spacing-4xl); }
+
+/* Integrations preview: category pills above the CTA */
+.wp-cats { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-3xl); padding: 0; list-style: none; }
+.wp-int-actions { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Related guidance */
+.wp-related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+.wp-related > li { min-width: 0; }
+
+/* Next step: the selected route under the closing CTA */
+.wp-next { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md); }
+.wp-next-note { margin: 0; font: 400 14px/20px var(--font-body); color: var(--text-primary_on-brand); text-align: center; }
+.wp-next-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; border-radius: var(--radius-xs); }
+.wp-next-note a:focus-visible { outline: 2px solid var(--fg-white); outline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .wp-routes, .wp-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wp-pair { grid-template-columns: minmax(0, 1fr); }
+  .wp-rd-media, .wp-rd-pattern { max-width: 600px; }
+}
+@media (max-width: 900px) {
+  /* Comparison table → one card per route */
+  .wp-table, .wp-table tbody, .wp-table tr, .wp-table th, .wp-table td { display: block; width: auto; }
+  .wp-table { border: 0; background: none; overflow: visible; }
+  .wp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .wp-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xl); }
+  .wp-table tr { border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); padding: var(--spacing-2xl); }
+  .wp-table tbody th { width: auto; padding: 0 0 var(--spacing-lg); border-bottom: 0; }
+  .wp-table td { padding: var(--spacing-lg) 0 0; border-bottom: 0; }
+  .wp-table td::before { content: attr(data-label); display: block; margin-bottom: var(--spacing-xxs); font: 500 14px/20px var(--font-body); color: var(--text-secondary); }
+  .wp-table td.wp-td-link::before { content: none; }
+}
+@media (max-width: 760px) {
+  .wp-routes, .wp-related { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
+  .wp-compare { margin-top: var(--spacing-5xl); }
+  .wp-table tbody { grid-template-columns: minmax(0, 1fr); }
+  .wp-compare > h3 { font-size: 24px; line-height: 32px; text-align: left; }
+  .wp-sub { padding: var(--spacing-3xl); }
+  .wp-sub h2 { font-size: 28px; line-height: 36px; }
+  .wp-rd-actions > .sm-btn, .wp-rd-actions > .pm-handoff { width: 100%; }
+  .wp-rd-actions > .sm-btn:not(.pm-action-link), .wp-rd-actions > .pm-handoff > .sm-btn:not(.pm-action-link) { width: 100%; justify-content: center; }
+  .wp-rd-links { flex-direction: column; }
+  .wp-sub .wp-rd-actions { align-self: stretch; }
+  .wp-sub .wp-rd-actions > div { width: 100%; }
+  .wp-sub .wp-rd-actions .pm-action-link { width: auto; }
+  .wp-sub .wp-rd-actions > div > .sm-btn:not(.pm-action-link), .wp-sub .wp-rd-actions > div > .pm-handoff, .wp-sub .wp-rd-actions > div > .pm-handoff > .sm-btn:not(.pm-action-link) { width: 100%; justify-content: center; }
+  .pm-rd-kicker { flex-wrap: wrap; row-gap: var(--spacing-sm); }
+  .wp-int-actions, .wp-int-actions > .pm-handoff, .wp-int-actions .sm-btn { width: 100%; }
+  .wp-int-actions .sm-btn { justify-content: center; }
+  .wp-next, .wp-next > .sm-btn { width: 100%; }
+  html body .sm-cta .wp-next > .sm-btn { min-width: 0; height: 40px; min-height: 40px; padding: 10px 16px; font-size: 16px; line-height: 20px; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement, F = React.Fragment;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, PM = window.PM;
+  var tx = PM.tx;
+
+  /* Ways to Partner copy: copy map V2 (Partner Marketing brief, section 2) word for word. Where the brief asks for detail it doesn't supply, the page shows an
+     honest placeholder in square brackets. es = DRAFT translation for layout testing only (not reviewed by a translator or Partner Marketing). */
+  var D = {
+    en: {
+      title: 'Ways to Partner | SiteMinder Partners',
+      heroTitle: 'Choose your path to growth with SiteMinder.',
+      heroText: 'Build, implement, refer or resell. Explore how your expertise can open new opportunities for your business and help hoteliers thrive.',
+      heroCta: 'Explore the partner routes',
+      heroLead: 'Technology and connectivity partners: Build with SiteMinder',
+      heroPhotoAlt: 'Two SiteMinder colleagues working together at a laptop',
+
+      selTitle: 'Explore the ways we can work together',
+      selText: 'Each route (Build, Implement, Refer, Resell) starts from a different kind of expertise. Compare what it involves and where it can lead before choosing your next step.',
+      selCta: 'Compare partner routes',
+      routesLabel: 'Partner routes',
+      cmpTitle: 'Compare partner routes',
+      cmpCaption: 'How the four partner routes compare',
+      cmpRoute: 'Route', cmpStarts: 'Starts from', cmpWho: 'Who it is for', cmpLeads: 'Where it can lead', cmpMore: 'Details',
+      startsBuild: 'Your technology product', startsImplement: 'Implementation expertise', startsRefer: 'A business connection', startsResell: 'Your customer relationships',
+      whoBuild: 'Technology companies looking to connect their products with SiteMinder.',
+      whoImplement: 'Partners who help hospitality businesses put technology into practice.',
+      whoRefer: 'Anyone with a business connection that could be a fit.',
+      whoResell: 'Businesses interested in offering SiteMinder solutions to their customers.',
+      priority: 'Technology and connectivity',
+
+      blkWho: 'Who it is for', blkInvolves: 'What it involves', blkPrepare: 'What to prepare', blkAfter: 'After an introduction', blkStatus: 'Programme status',
+
+      buildTitle: 'Build with SiteMinder',
+      buildText: 'For technology companies looking to connect their products with SiteMinder. Explore the integration journey, the technical guidance available and what to prepare before getting started.',
+      buildInv1: 'The integration journey', buildInv2: 'The technical guidance available', buildInv3: 'The approved technical journey to connect your product',
+      buildPrep: '[Preparation checklist to confirm with the Integrations team]',
+      buildCta: 'Explore the Developer Guide',
+      buildApply: 'Apply as a technology partner',
+      buildApplyNote: 'The existing Integrations application form',
+
+      implTitle: 'Implement with SiteMinder',
+      implText: 'For partners who help hospitality businesses put technology into practice. Explore the implementation path, the expertise involved and how to start a conversation about working together.',
+      implInv1: 'The implementation path', implInv2: 'The expertise involved', implInv3: 'How to start a conversation about working together',
+      implCta: 'Start a partnership enquiry',
+      implExpert: 'See the Find an Expert directory',
+      implHub: 'Partner-only implementation materials',
+      implHubNote: 'For existing partners, on Partner Hub.',
+      implPhotoAlt: 'SiteMinder colleagues in conversation in a meeting space',
+
+      referTitle: 'Refer business to SiteMinder',
+      referText: 'Have a business connection that could be a fit? Find out how eligible referrals can create an earning opportunity through the relevant partner programme, and what happens after an introduction.',
+      referAfter: '[What happens after an introduction: to confirm with Partner Marketing]',
+      referCta: 'Explore referral options',
+      referSignup: 'Partner programme sign-up',
+
+      resellTitle: 'Resell SiteMinder solutions',
+      resellText: 'Interested in offering SiteMinder solutions to your customers? Explore the reseller route and the potential to earn from reselling. Programme details and next steps are being confirmed.',
+      resellStatus: '[Reseller programme details and next steps to confirm]',
+      resellCta: 'Start a partnership enquiry',
+
+      intTitle: 'Explore integrations',
+      intText: 'See how hospitality technology connects with SiteMinder and explore where your product could fit in the ecosystem.',
+      intCta: 'Explore integrations',
+      intCats: 'Integration categories',
+      cat1: 'Property management systems', cat2: 'Revenue management', cat3: 'Online travel agents', cat4: 'Metasearch',
+
+      relTitle: 'Ready to go a little deeper?',
+      relText: 'Explore technical guidance, implementation resources and upcoming sessions related to the route you’re considering.',
+      relCta: 'Explore related resources',
+
+      nextTitle: 'Ready to explore a partnership?',
+      nextText: 'Tell us a little about your business and which route you’re interested in. We’ll use that information to guide the next step.',
+      nextCta: 'Start a partnership enquiry',
+      nextRoute: 'Your enquiry will start with the {route} route selected.',
+      nextChange: 'Change route',
+      nextNone: 'Not sure which route yet? Choose on the form, or',
+      nextCompare: 'compare the partner routes'
+    },
+    es: {
+      title: 'Formas de colaborar | SiteMinder Partners',
+      heroTitle: 'Elige tu camino hacia el crecimiento con SiteMinder.',
+      heroText: 'Construir, implementar, referir o revender. Descubre cómo tu experiencia puede abrir nuevas oportunidades para tu negocio y ayudar a los hoteleros a prosperar.',
+      heroCta: 'Explora las vías de colaboración',
+      heroLead: 'Partners de tecnología y conectividad: construye con SiteMinder',
+      heroPhotoAlt: 'Dos compañeras de SiteMinder trabajando juntas con un portátil',
+
+      selTitle: 'Descubre las formas en que podemos trabajar juntos',
+      selText: 'Cada vía (Construir, Implementar, Referir, Revender) parte de un tipo de experiencia distinto. Compara lo que implica y adónde puede llevarte antes de elegir tu siguiente paso.',
+      selCta: 'Compara las vías de colaboración',
+      routesLabel: 'Vías de colaboración',
+      cmpTitle: 'Compara las vías de colaboración',
+      cmpCaption: 'Cómo se comparan las cuatro vías de colaboración',
+      cmpRoute: 'Vía', cmpStarts: 'Parte de', cmpWho: 'Para quién es', cmpLeads: 'Adónde puede llevarte', cmpMore: 'Detalles',
+      startsBuild: 'Tu producto tecnológico', startsImplement: 'Experiencia en implementación', startsRefer: 'Un contacto de negocio', startsResell: 'Tus relaciones con clientes',
+      whoBuild: 'Empresas tecnológicas que quieren conectar sus productos con SiteMinder.',
+      whoImplement: 'Partners que ayudan a los negocios de hostelería a poner la tecnología en práctica.',
+      whoRefer: 'Cualquiera con un contacto de negocio que pueda encajar.',
+      whoResell: 'Empresas interesadas en ofrecer soluciones de SiteMinder a sus clientes.',
+      priority: 'Tecnología y conectividad',
+
+      blkWho: 'Para quién es', blkInvolves: 'Qué implica', blkPrepare: 'Qué preparar', blkAfter: 'Después de una presentación', blkStatus: 'Estado del programa',
+
+      buildTitle: 'Construye con SiteMinder',
+      buildText: 'Para empresas tecnológicas que quieren conectar sus productos con SiteMinder. Descubre el recorrido de integración, la guía técnica disponible y qué preparar antes de empezar.',
+      buildInv1: 'El recorrido de integración', buildInv2: 'La guía técnica disponible', buildInv3: 'El recorrido técnico aprobado para conectar tu producto',
+      buildPrep: '[Lista de preparación por confirmar con el equipo de Integraciones]',
+      buildCta: 'Explora la Developer Guide',
+      buildApply: 'Solicita ser partner tecnológico',
+      buildApplyNote: 'El formulario de solicitud de Integraciones existente',
+
+      implTitle: 'Implementa con SiteMinder',
+      implText: 'Para partners que ayudan a los negocios de hostelería a poner la tecnología en práctica. Descubre el camino de implementación, la experiencia necesaria y cómo iniciar una conversación para trabajar juntos.',
+      implInv1: 'El camino de implementación', implInv2: 'La experiencia necesaria', implInv3: 'Cómo iniciar una conversación para trabajar juntos',
+      implCta: 'Inicia una consulta de colaboración',
+      implExpert: 'Consulta el directorio Find an Expert',
+      implHub: 'Materiales de implementación exclusivos para partners',
+      implHubNote: 'Para partners actuales, en Partner Hub.',
+      implPhotoAlt: 'Compañeros de SiteMinder conversando en una sala de reuniones',
+
+      referTitle: 'Refiere negocio a SiteMinder',
+      referText: '¿Tienes un contacto de negocio que podría encajar? Descubre cómo los referidos que cumplan los requisitos pueden generar una oportunidad de ingresos a través del programa de partners correspondiente, y qué ocurre después de una presentación.',
+      referAfter: '[Qué ocurre después de una presentación: por confirmar con Partner Marketing]',
+      referCta: 'Explora las opciones de referidos',
+      referSignup: 'Registro en el programa de partners',
+
+      resellTitle: 'Revende soluciones de SiteMinder',
+      resellText: '¿Te interesa ofrecer soluciones de SiteMinder a tus clientes? Explora la vía de reventa y el potencial de ingresos que ofrece. Los detalles del programa y los siguientes pasos se están confirmando.',
+      resellStatus: '[Detalles del programa de reventa y siguientes pasos por confirmar]',
+      resellCta: 'Inicia una consulta de colaboración',
+
+      intTitle: 'Explora las integraciones',
+      intText: 'Descubre cómo se conecta la tecnología hotelera con SiteMinder y dónde podría encajar tu producto en el ecosistema.',
+      intCta: 'Explora las integraciones',
+      intCats: 'Categorías de integración',
+      cat1: 'Sistemas de gestión hotelera (PMS)', cat2: 'Gestión de ingresos', cat3: 'Agencias de viajes online', cat4: 'Metabuscadores',
+
+      relTitle: '¿Listo para profundizar un poco más?',
+      relText: 'Explora la guía técnica, los recursos de implementación y las próximas sesiones relacionadas con la vía que estás valorando.',
+      relCta: 'Explora los recursos relacionados',
+
+      nextTitle: '¿Listo para explorar una colaboración?',
+      nextText: 'Cuéntanos un poco sobre tu negocio y qué vía te interesa. Usaremos esa información para orientar el siguiente paso.',
+      nextCta: 'Inicia una consulta de colaboración',
+      nextRoute: 'Tu consulta empezará con la vía {route} seleccionada.',
+      nextChange: 'Cambiar de vía',
+      nextNone: '¿Aún no sabes qué vía elegir? Elige en el formulario o',
+      nextCompare: 'compara las vías de colaboración'
+    }
+  };
+  function t(k, v) { return PM.t(D, k, v); }
+  document.title = t('title');
+
+  var KEYS = ['build', 'implement', 'refer', 'resell'];
+  function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
+
+  /* The route the visitor is considering: ?route= or #build etc. on arrival, then the route card or route link they pick.
+     The closing "Start a partnership enquiry" carries it to Apply / Contact (apply-contact?route=build). */
+  function initialRoute() {
+    var q = null; try { q = new URLSearchParams(location.search).get('route'); } catch (e) {}
+    if (KEYS.indexOf(q) >= 0) return q;
+    var hsh = (location.hash || '').slice(1);
+    return KEYS.indexOf(hsh) >= 0 ? hsh : null;
+  }
+  function useRoute() {
+    var st = React.useState(initialRoute), route = st[0], setRoute = st[1];
+    React.useEffect(function () {
+      function onHash() { var k = (location.hash || '').slice(1); if (KEYS.indexOf(k) >= 0) setRoute(k); }
+      // Only explicit choices set the route (a route card or link, ?route=, #build...). Scrolling past a section doesn't: a visitor who
+      // just reads the page shouldn't arrive at the form with a route they never picked.
+      window.addEventListener('hashchange', onHash);
+      return function () { window.removeEventListener('hashchange', onHash); };
+    }, []);
+    return route;
+  }
+
+  /* LOCAL (move to shared later): PM.RouteDetail with several next steps. Same markup and pm-rd classes as PM.RouteDetail; `actions` is a list
+     of PM.Action props (the first is the primary button), and blocks may carry a quaternary note. */
+  function RouteSection(p) {
+    var r = PM.ROUTE[p.k];
+    function block(b) {
+      return b && h('div', { className: 'pm-rd-block' }, h('h3', null, b.title),
+        b.text && h('p', null, b.text),
+        b.items && h(S.CheckList, { size: 'sm', items: b.items }),
+        b.note && h('p', { className: 'wp-rd-block-note' }, b.note));
+    }
+    var first = p.actions[0], rest = p.actions.slice(1);
+    return h('section', { id: p.k, className: 'pm-sec pm-rd' + (p.tint ? ' sm-band-tint' : '') + (p.reverse ? ' pm-rd-reverse' : ''), 'aria-labelledby': p.k + '-title' },
+      h('div', { className: 'sm-container pm-rd-grid' },
+        h('div', { className: 'pm-rd-copy' },
+          h('div', { className: 'pm-rd-kicker' }, h('span', { className: 'sm-icon-tile' }, r.icon), h('span', { className: 'sm-sec-eyebrow' }, tx(r.title)),
+            r.priority && p.badge && h(S.Badge, { color: 'purple', size: 'sm' }, p.badge)),
+          h('h2', { id: p.k + '-title' }, p.title),
+          h('p', { className: 'pm-rd-intro' }, p.text),
+          h('div', { className: 'pm-rd-blocks' }, (p.blocks || []).map(function (b, i) { return h(F, { key: i }, block(b)); })),
+          h('div', { className: 'wp-rd-actions' },
+            h(PM.Action, Object.assign({ hierarchy: 'primary' }, first)),
+            rest.length && h('div', { className: 'wp-rd-links' }, rest.map(function (a, i) {
+              return h('div', { key: i }, h(PM.Action, a), a.note && h('p', { className: 'pm-note' }, a.note));
+            })))),
+        h('div', { className: 'pm-rd-aside' }, p.aside)));
+  }
+
+  /* LOCAL: a secondary route (Refer, Resell) as a card in a pair. Same kicker and block classes as the route detail. */
+  function SubRoute(p) {
+    var r = PM.ROUTE[p.k];
+    return h('article', { id: p.k, className: 'wp-sub', 'aria-labelledby': p.k + '-title' },
+      h('div', { className: 'pm-rd-kicker' }, h('span', { className: 'sm-icon-tile' }, r.icon), h('span', { className: 'sm-sec-eyebrow' }, tx(r.title))),
+      h('h2', { id: p.k + '-title' }, p.title),
+      h('p', { className: 'pm-rd-intro' }, p.text),
+      p.block && h('div', { className: 'pm-rd-block' }, h('h3', null, p.block.title), h('p', { className: 'wp-rd-block-note' }, p.block.note)),
+      h('div', { className: 'wp-rd-actions' }, p.actions.map(function (a, i) {
+        return h('div', { key: i }, h(PM.Action, Object.assign(i === 0 ? { hierarchy: 'secondary' } : {}, a)));
+      })));
+  }
+
+  /* LOCAL: the route comparison (CUSTOM, kit gap: the kit has no comparison table). Copy from the brief's route sections. */
+  function Compare() {
+    return h('div', { id: 'compare', className: 'wp-compare' },
+      h('h3', { id: 'compare-title' }, t('cmpTitle')),
+      h('table', { className: 'wp-table', 'aria-labelledby': 'compare-title' },
+        h('thead', null, h('tr', null,
+          h('th', { scope: 'col' }, t('cmpRoute')), h('th', { scope: 'col' }, t('cmpStarts')), h('th', { scope: 'col' }, t('cmpWho')),
+          h('th', { scope: 'col' }, t('cmpLeads')), h('th', { scope: 'col' }, h('span', { className: 'sm-visually-hidden' }, t('cmpMore'))))),
+        h('tbody', null, PM.ROUTES.map(function (r) {
+          var K = cap(r.key);
+          return h('tr', { key: r.key },
+            h('th', { scope: 'row' }, h('span', { className: 'wp-route-name' }, h('span', { className: 'sm-icon-tile' }, r.icon), tx(r.title))),
+            h('td', { 'data-label': t('cmpStarts') }, h('strong', null, t('starts' + K))),
+            h('td', { 'data-label': t('cmpWho') }, t('who' + K)),
+            h('td', { 'data-label': t('cmpLeads') }, tx(r.lead)),
+            h('td', { className: 'wp-td-link' }, h(PM.Action, { label: r.cta, href: '#' + r.key })));
+        }))));
+  }
+
+  function Ways() {
+    var route = useRoute();
+    var enquiry = route ? PM.page('apply', null, { route: route }) : PM.page('apply');
+    var logos = PM.PARTNER_LOGOS.map(function (n) { var l = H.LOGO(n); return { src: l.src, alt: n }; });
+
+    return h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() },
+
+      PM.Nav({ active: 'ways' }),
+
+      // 1. Intro: leads with technology and connectivity partners (Build first, signposted under the main CTA)
+      h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
+        title: t('heroTitle'), text: t('heroText'),
+        actions: [btn('r', 'primary', t('heroCta'), { href: '#routes' })],
+        trust: h(S.Button, { hierarchy: 'link-color', size: 'md', href: '#build', className: 'pm-action-link', iconTrailing: PM.ICONS.chev }, t('heroLead')),
+        media: h(S.MediaFrame, { photo: M('corp-team.webp'), size: 'photo', alt: t('heroPhotoAlt') }) }),
+
+      // 2. Route selector: four in-page route cards + the comparison
+      h(PM.Section, { id: 'routes', panel: true, labelledBy: 'routes-title' },
+        h(PM.Head, { id: 'routes-title', title: t('selTitle'), text: t('selText'),
+          actions: [btn('c', 'primary', t('selCta'), { href: '#compare' })] }),
+        h('ul', { className: 'wp-routes', 'aria-label': t('routesLabel') }, PM.ROUTES.map(function (r) {
+          return h('li', { key: r.key }, h(PM.RouteCard, { route: r, href: '#' + r.key }));
+        })),
+        h(Compare)),
+
+      // 3. Build (priority). Journey 1: in-page detail, then the Developer Guide (external handoff)
+      h(RouteSection, { k: 'build', badge: t('priority'), title: t('buildTitle'), text: t('buildText'),
+        blocks: [
+          { title: t('blkWho'), text: t('whoBuild') },
+          { title: t('blkInvolves'), items: [t('buildInv1'), t('buildInv2'), t('buildInv3')] },
+          { title: t('blkPrepare'), note: t('buildPrep') }],
+        actions: [
+          { label: t('buildCta'), href: PM.LINKS.developer, external: true },
+          { label: t('buildApply'), href: PM.LINKS.integrationsApply, external: true, note: t('buildApplyNote') }],
+        aside: h(S.Pattern, { name: 'create-simplicity', pictograph: 'simplicity', className: 'wp-rd-pattern' }) }),
+
+      // 4. Implement (priority). Partner Hub only for gated materials, labelled.
+      h(RouteSection, { k: 'implement', tint: true, reverse: true, title: t('implTitle'), text: t('implText'),
+        blocks: [
+          { title: t('blkWho'), text: t('whoImplement') },
+          { title: t('blkInvolves'), items: [t('implInv1'), t('implInv2'), t('implInv3')] }],
+        actions: [
+          { label: t('implCta'), href: PM.page('apply', null, { route: 'implement' }) },
+          { label: t('implExpert'), href: PM.LINKS.findExpert, external: true },
+          { label: t('implHub'), href: PM.LINKS.hub, hub: true, note: t('implHubNote') }],
+        aside: h(S.MediaFrame, { photo: M('careers/your-region-your-market.webp'), size: 'feature', alt: t('implPhotoAlt'), className: 'wp-rd-media' }) }),
+
+      // 5 + 6. Refer and Resell (secondary, visible)
+      h(PM.Section, { id: 'more-routes', className: 'wp-more' },
+        h('div', { className: 'wp-pair' },
+          h(SubRoute, { k: 'refer', title: t('referTitle'), text: t('referText'),
+            block: { title: t('blkAfter'), note: t('referAfter') },
+            actions: [
+              { label: t('referCta'), href: PM.LINKS.partnerPrograms, external: true },
+              { label: t('referSignup'), href: PM.LINKS.partnerSignup, external: true }] }),
+          h(SubRoute, { k: 'resell', title: t('resellTitle'), text: t('resellText'),
+            block: { title: t('blkStatus'), note: t('resellStatus') },
+            actions: [{ label: t('resellCta'), href: PM.page('apply', null, { route: 'resell' }) }] }))),
+
+      // 7. Integrations Hub preview: kit LogoStrip (split) with the integration categories and a labelled handoff
+      h('div', { id: 'integrations', className: 'pm-anchor' },
+        h(S.LogoStrip, { layout: 'split', className: 'sm-band-tint', title: t('intTitle'), text: t('intText'), logos: logos,
+          actions: h('div', { className: 'wp-int-actions' },
+            h('ul', { className: 'wp-cats', 'aria-label': t('intCats') }, [1, 2, 3, 4].map(function (n) { return h('li', { key: n }, h(S.Badge, { color: 'gray', size: 'md' }, t('cat' + n))); })),
+            h(PM.Action, { label: t('intCta'), href: PM.LINKS.integrations, external: true, hierarchy: 'primary' })) })),
+
+      // 8. Related guidance: technical guidance, an implementation resource and an upcoming session
+      h(PM.Section, { id: 'related', labelledBy: 'related-title' },
+        h(PM.Head, { id: 'related-title', title: t('relTitle'), text: t('relText') }),
+        h('ul', { className: 'wp-related' },
+          h('li', null, h(PM.ContentCard, { item: PM.item('developer-guide') })),
+          h('li', null, h(PM.ContentCard, { item: PM.item('multi-property-course') })),
+          h('li', null, h(PM.EventCard, { item: PM.item('novacancy-london-2027') }))),
+        h('div', { className: 'pm-foot-actions' }, btn('rr', 'primary', t('relCta'), { href: PM.page('resources') }))),
+
+      // 9. Next step: Apply / Contact with the selected route preserved (Journey 2 starts here)
+      h(S.CtaBand, { title: t('nextTitle'), text: t('nextText'),
+        actions: [h('div', { key: 'n', className: 'wp-next' },
+          h(S.Button, { hierarchy: 'white', size: 'cta', href: enquiry }, t('nextCta')),
+          h('p', { className: 'wp-next-note', 'aria-live': 'polite' },
+            route ? h(F, null, t('nextRoute', { route: tx(PM.ROUTE[route].title) }), ' ', h('a', { href: '#routes' }, t('nextChange')))
+                  : h(F, null, t('nextNone'), ' ', h('a', { href: '#compare' }, t('nextCompare')), '.')))] })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Ways));
+})();
+</script>
+</body>
+</html>

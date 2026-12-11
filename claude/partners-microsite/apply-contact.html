@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partners: Apply / Contact | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<!-- Partner microsite shell and patterns (window.PM) -->
+<link rel="stylesheet" href="/claude/partners-microsite/shared.css">
+<script src="/claude/partners-microsite/shared.js"></script>
+<style>
+/* Apply / Contact only. Kit tokens only, no hex colours.
+   - ac-choices: spacing and icon colours for the kit ContactChoices cards, and the handoff label inside them (centred on phones).
+   - ac-form: the two-column enquiry layout (heading + selected route | kit FormCard).
+   - ac-done: CUSTOM (kit gap): FormCard only has a one-line done state, the brief wants an on-page confirmation with a heading and a CTA.
+     It reuses the kit FormCard frame classes (partners variant: white card, partner gradient bar), a kit CheckIcon and a kit Button. */
+.ac-choices { padding-bottom: var(--section-pad, 80px); }
+/* Same 1146px content column as the hero and the other microsite sections (the component's own grid is 1224). */
+.ac-choices > .sm-contact-grid { max-width: 1146px; }
+.ac-choices .sm-contact-card-sales .sm-contact-icon { color: var(--base-white); }
+.ac-choices .sm-contact-card-support .sm-contact-icon { color: var(--fg-brand-primary); }
+.ac-choices .sm-contact-icon .pm-ic, .ac-choices .sm-contact-icon svg { width: 24px; height: 24px; }
+.ac-choice-note { display: block; margin-top: var(--spacing-lg); font-weight: 600; color: var(--text-secondary); }
+.ac-choices .sm-contact-card-support .pm-handoff-note { color: var(--base-white); }
+.ac-choices .pm-handoff-sep { flex-basis: 100%; height: 0; overflow: hidden; } /* sign-in label and "Opens host" on their own lines */
+
+.ac-form { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-7xl); align-items: start; }
+.ac-form .sm-sec-head { margin-bottom: var(--spacing-4xl); }
+.ac-form .sm-sec-head > * { margin-inline: 0; }
+.ac-picker { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin: 0 0 var(--spacing-4xl); padding: 0; list-style: none; }
+html body .ac-picker .sm-btn.sm-btn { border: 1px solid var(--border-secondary); background: var(--bg-primary); color: var(--text-secondary); }
+html body .ac-picker .sm-btn.sm-btn:hover { border-color: var(--border-brand); }
+html body .ac-picker .sm-btn.sm-btn[aria-pressed="true"] { border-color: var(--border-brand); background: var(--bg-brand-secondary); color: var(--text-brand-secondary); font-weight: 600; }
+.ac-route-label { margin: 0 0 var(--spacing-lg); font: 500 14px/20px var(--font-body); color: var(--text-tertiary); }
+.ac-route .pm-route { height: auto; }
+.ac-proto { margin: var(--spacing-lg) 0 0; text-align: center; font: 400 13px/18px var(--font-body); color: var(--text-quaternary); }
+
+.ac-done { scroll-margin-top: 184px; justify-items: center; text-align: center; padding: var(--spacing-6xl) var(--spacing-4xl) var(--spacing-5xl); }
+.ac-done h2:focus { outline: none; }
+.ac-done h2:focus-visible { border-radius: var(--radius-xs); box-shadow: var(--focus-ring-shadow); }
+.ac-done p { margin: 0; max-width: 480px; font: 400 16px/24px var(--font-body); color: var(--text-tertiary); }
+.ac-done .sm-btn { margin-top: var(--spacing-md); }
+
+@media (max-width: 1100px) {
+  .ac-form { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5xl); }
+}
+@media (max-width: 760px) {
+  .ac-choices { padding-bottom: 56px; }
+  .ac-choices .sm-contact-action .pm-handoff { display: flex; width: 100%; align-items: stretch; }
+  .ac-choices .sm-contact-action .pm-handoff-note { justify-content: center; align-items: center; }
+  .ac-done { padding: var(--spacing-5xl) var(--spacing-2xl) var(--spacing-4xl); }
+  .ac-done .sm-btn { width: 100%; justify-content: center; }
+  /* Phone CTAs are full width (microsite rule); the kit FormCard submit otherwise hugs its label. */
+  html body .ac-form .sm-formcard-actions { align-self: stretch; width: 100%; }
+  html body .ac-form .sm-formcard-actions > .sm-btn.sm-btn.sm-btn.sm-btn.sm-btn.sm-btn[type=submit] { flex: 1 1 100%; width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement, F = React.Fragment;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, PM = window.PM;
+
+  /* Apply / Contact copy: copy map V2 (Partner Marketing brief, section 4) word for word. Square brackets = to be confirmed, shown as the brief shows them.
+     es = DRAFT translation for layout testing only (not reviewed by a translator or Partner Marketing; must not ship as-is). */
+  var D = {
+    en: {
+      title: 'Partners: Apply / Contact | SiteMinder',
+      heroTitle: 'Let’s explore what we could do together',
+      heroText: 'Tell us a little about your business and what you’d like to do with SiteMinder. Choose Build, Implement, Refer or Resell, or let us know if you’re still exploring.',
+      heroCta: 'Start your enquiry',
+      heroPhotoAlt: 'Two SiteMinder colleagues talking across a table',
+      choicesLabel: 'Partner Hub and the technology partner application',
+      hubTitle: 'Already working with SiteMinder?',
+      hubText: 'Visit Partner Hub for partner-only resources and workflows. If you need support, use the confirmed support route.',
+      hubCta: 'Go to Partner Hub',
+      hubSupport: 'Support route: [pending confirmation]',
+      techTitle: 'Apply as a technology partner',
+      /* Who it is for: the Build section's own line on Ways to Partner (copy map V2). */
+      techText: 'For technology companies looking to connect their products with SiteMinder.',
+      /* UI label so it is obvious this is the existing form (journey 2). Wording to confirm with Partner Marketing. */
+      techNote: 'This is the existing SiteMinder Integrations application.',
+      techCta: 'Apply as a technology partner',
+      formTitle: 'Tell us about your business',
+      formText: 'Share the details we need to understand your enquiry and identify the right next step.',
+      routeLabel: 'Your selected route',
+      fRoute: 'Partner route', fOrg: 'Organisation name', fMarket: 'Market/country', fName: 'Contact name', fEmail: 'Work email',
+      fWebsite: 'Website (optional)', fMessage: 'What would you like to explore with SiteMinder?',
+      oBuild: 'Build', oImplement: 'Implement', oRefer: 'Refer', oResell: 'Resell', oUnsure: 'Not sure yet',
+      submit: 'Send partnership enquiry',
+      proto: 'Prototype: this form doesn’t send anything.',
+      unsureLead: 'Still exploring?',
+      unsureText: 'Compare the partner routes or browse practical resources and upcoming sessions to help you decide where to start.',
+      doneTitle: 'Thanks for getting in touch',
+      doneText: 'We’ve received your enquiry. The [confirmed team] will review it and follow up using the contact details you shared.',
+      doneTime: 'We aim to respond within [confirmed timeframe].',
+      doneCta: 'Return to Ways to Partner',
+      notReadyTitle: 'Still exploring?',
+      notReadyText: 'Compare the partner routes or browse practical resources and upcoming sessions to help you decide where to start.',
+      notReadyCta1: 'Compare partner routes',
+      notReadyCta2: 'Explore resources and events'
+    },
+    es: {
+      title: 'Partners: Solicitar / Contacto | SiteMinder',
+      heroTitle: 'Descubramos lo que podemos hacer juntos',
+      heroText: 'Cuéntanos un poco sobre tu negocio y lo que te gustaría hacer con SiteMinder. Elige Construir, Implementar, Referir o Revender, o dinos si todavía lo estás valorando.',
+      heroCta: 'Inicia tu consulta',
+      heroPhotoAlt: 'Dos compañeros de SiteMinder conversando en una mesa',
+      choicesLabel: 'Partner Hub y la solicitud de partner tecnológico',
+      hubTitle: '¿Ya trabajas con SiteMinder?',
+      hubText: 'Visita Partner Hub para acceder a recursos y flujos de trabajo exclusivos para partners. Si necesitas soporte, usa la vía de soporte confirmada.',
+      hubCta: 'Ir a Partner Hub',
+      hubSupport: 'Vía de soporte: [pendiente de confirmar]',
+      techTitle: 'Solicita ser partner tecnológico',
+      techText: 'Para empresas tecnológicas que quieren conectar sus productos con SiteMinder.',
+      techNote: 'Es la solicitud de integraciones actual de SiteMinder.',
+      techCta: 'Solicita ser partner tecnológico',
+      formTitle: 'Cuéntanos sobre tu negocio',
+      formText: 'Comparte los datos que necesitamos para entender tu consulta e identificar el siguiente paso adecuado.',
+      routeLabel: 'La vía que has elegido',
+      fRoute: 'Vía de colaboración', fOrg: 'Nombre de la organización', fMarket: 'Mercado/país', fName: 'Nombre de contacto', fEmail: 'Correo electrónico de trabajo',
+      fWebsite: 'Sitio web (opcional)', fMessage: '¿Qué te gustaría explorar con SiteMinder?',
+      oBuild: 'Construir', oImplement: 'Implementar', oRefer: 'Referir', oResell: 'Revender', oUnsure: 'Aún no lo sé',
+      submit: 'Enviar consulta de colaboración',
+      proto: 'Prototipo: este formulario no envía nada.',
+      unsureLead: '¿Todavía lo estás valorando?',
+      unsureText: 'Compara las vías de colaboración o consulta recursos prácticos y próximas sesiones que te ayuden a decidir por dónde empezar.',
+      doneTitle: 'Gracias por ponerte en contacto',
+      doneText: 'Hemos recibido tu consulta. El [equipo confirmado] la revisará y te responderá usando los datos de contacto que has compartido.',
+      doneTime: 'Intentamos responder en un plazo de [plazo confirmado].',
+      doneCta: 'Volver a Formas de colaborar',
+      notReadyTitle: '¿Todavía lo estás valorando?',
+      notReadyText: 'Compara las vías de colaboración o consulta recursos prácticos y próximas sesiones que te ayuden a decidir por dónde empezar.',
+      notReadyCta1: 'Compara las vías de colaboración',
+      notReadyCta2: 'Explora recursos y eventos'
+    }
+  };
+  function t(k, v) { return PM.t(D, k, v); }
+  document.title = t('title');
+
+  /* Partner route options. ?route=build|implement|refer|resell (from Ways to Partner "Start a partnership enquiry") preselects the route;
+     'unsure' = Not sure yet. Changing the select keeps ?route= in the address so the choice survives a reload or a shared link. */
+  var ROUTE_KEYS = ['build', 'implement', 'refer', 'resell', 'unsure'];
+  var OPT = { build: 'oBuild', implement: 'oImplement', refer: 'oRefer', resell: 'oResell', unsure: 'oUnsure' };
+  function routeFromUrl() { var r = null; try { r = new URLSearchParams(window.location.search).get('route'); } catch (e) {} return ROUTE_KEYS.indexOf(r) >= 0 ? r : null; }
+  function keyFromLabel(label) { for (var i = 0; i < ROUTE_KEYS.length; i++) if (t(OPT[ROUTE_KEYS[i]]) === label) return ROUTE_KEYS[i]; return null; }
+  function smooth() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+
+  /* "Not sure yet" summary card: same route card pattern, copy from the brief's "Still exploring?" section, linking to the route comparison. */
+  var UNSURE = { key: 'unsure', icon: H.KI('book-closed'), title: { en: D.en.oUnsure, es: D.es.oUnsure }, lead: { en: D.en.unsureLead, es: D.es.unsureLead },
+    text: { en: D.en.unsureText, es: D.es.unsureText }, cta: { en: D.en.notReadyCta1, es: D.es.notReadyCta1 } };
+
+  function Confirmation() {
+    var ref = React.useRef(null);
+    React.useEffect(function () { if (ref.current) { ref.current.focus({ preventScroll: true }); ref.current.closest('.ac-done').scrollIntoView({ behavior: smooth(), block: 'start' }); } }, []);
+    return h('div', { className: 'sm-formcard sm-formcard-partners sm-formcard-accent ac-done', role: 'status' },
+      h(S.CheckIcon, { type: 'Filled', size: 'lg', color: 'Brand' }),
+      h('h2', { ref: ref, tabIndex: -1, 'data-reveal': 'off' }, t('doneTitle')),
+      h('p', null, t('doneText')),
+      h('p', null, t('doneTime')),
+      h(S.Button, { hierarchy: 'primary', size: 'cta', href: PM.page('ways') }, t('doneCta')));
+  }
+
+  function Enquiry() {
+    var rs = React.useState(routeFromUrl()), route = rs[0], setRoute = rs[1];
+    var ss = React.useState(false), sent = ss[0], setSent = ss[1];
+    var wrap = React.useRef(null);
+
+    // FormCard's selects are uncontrolled: preselect the route from ?route= and give the form its accessible name from the section heading.
+    React.useEffect(function () {
+      var root = wrap.current; if (!root) return;
+      var form = root.querySelector('form'); if (form) form.setAttribute('aria-labelledby', 'enquiry-title');
+      var sel = root.querySelector('select[name="route"]'); if (sel && route) sel.value = t(OPT[route]);
+    }, [sent]);
+
+    function onChange(e) {
+      if (!e.target || e.target.name !== 'route') return;
+      var k = keyFromLabel(e.target.value); setRoute(k);
+      try { var u = new URL(window.location.href); if (k) u.searchParams.set('route', k); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (err) {}
+    }
+
+    // Route picker: the brief's five choices as kit tertiary buttons; picking one sets the form's Partner route field.
+    function pick(k) {
+      var sel = wrap.current && wrap.current.querySelector('select[name="route"]');
+      if (sel) { sel.value = t(OPT[k]); onChange({ target: sel }); } else setRoute(k);
+    }
+    var picker = !sent && h('ul', { className: 'ac-picker', role: 'list', 'aria-label': t('fRoute') }, ROUTE_KEYS.map(function (k) {
+      return h('li', { key: k }, h('button', { type: 'button', className: 'sm-btn sm-btn-sm sm-btn-tertiary', 'aria-pressed': route === k ? 'true' : 'false', onClick: function () { pick(k); } }, t(OPT[k])));
+    }));
+
+    var r = route === 'unsure' ? UNSURE : (route && PM.ROUTE[route]);
+    var summary = r && h('div', { className: 'ac-route' },
+      h('p', { className: 'ac-route-label' }, t('routeLabel')),
+      h(PM.RouteCard, route === 'unsure' ? { route: UNSURE, href: PM.page('ways', 'routes') } : { route: r }));
+
+    return h(PM.Section, { id: 'enquiry', tint: true, labelledBy: 'enquiry-title' },
+      h('div', { className: 'ac-form' },
+        h('div', null,
+          h(PM.Head, { id: 'enquiry-title', align: 'start', title: t('formTitle'), text: t('formText') }),
+          picker,
+          h('div', { 'aria-live': 'polite' }, summary)),
+        h('div', { ref: wrap, onChange: onChange },
+          sent ? h(Confirmation) : h(F, null,
+            h(S.FormCard, { variant: 'partners', submitLabel: t('submit'),
+              fields: [
+                { name: 'route', label: t('fRoute'), type: 'select', required: true, options: ROUTE_KEYS.map(function (k) { return t(OPT[k]); }) },
+                { name: 'organisation', label: t('fOrg'), required: true, half: true, autoComplete: 'organization' },
+                { name: 'market', label: t('fMarket'), required: true, half: true, autoComplete: 'country-name' },
+                { name: 'name', label: t('fName'), required: true, half: true, autoComplete: 'name' },
+                { name: 'email', label: t('fEmail'), type: 'email', required: true, half: true, autoComplete: 'email' },
+                { name: 'website', label: t('fWebsite'), autoComplete: 'url' },
+                { name: 'message', label: t('fMessage'), type: 'textarea', required: true }],
+              // Prototype: nothing is sent. The values stay in the page and the on-page confirmation replaces the form.
+              onSubmit: function () { setSent(true); } }),
+            h('p', { className: 'ac-proto' }, t('proto'))))));
+  }
+
+  function startEnquiry(e) {
+    var sec = document.getElementById('enquiry'); if (!sec) return;
+    e.preventDefault();
+    sec.scrollIntoView({ behavior: smooth(), block: 'start' });
+    var f = sec.querySelector('select[name="route"], .ac-done h2'); if (f) f.focus({ preventScroll: true });
+    try { history.replaceState(null, '', window.location.pathname + window.location.search + '#enquiry'); } catch (err) {}
+  }
+
+  /* LOCAL FIX (move into shared.js PM.Handoff): the kit Button doesn't pass aria-describedby through, so the handoff caption was not tied to
+     its link. Tie every handoff caption to the link before it. */
+  /* (The handoff caption is now tied to its link inside PM.Handoff in shared.js.) */
+
+  function ApplyContact() {
+    var C = H.CONTACT;
+    return h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() },
+
+      PM.Nav({ active: 'apply' }),
+
+      // 1. Intro
+      h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
+        title: t('heroTitle'), text: t('heroText'),
+        actions: [btn('s', 'primary', t('heroCta'), { href: '#enquiry', onClick: startEnquiry })],
+        media: h(S.MediaFrame, { photo: M('careers/team-02.webp'), size: 'photo', alt: t('heroPhotoAlt') }) }),
+
+      // 2. Existing partner route + 3. Journey 2 handoff to the existing Integrations application (kit ContactChoices route cards)
+      h(S.ContactChoices, { className: 'ac-choices', label: t('choicesLabel'), items: [
+        { tone: 'support', bg: C.supportBg, bgMobile: C.supportBgMobile, icon: PM.icon(PM.ICONS.lock),
+          title: t('hubTitle'), text: t('hubText'),
+          action: h(PM.Handoff, { href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta'))),
+          // Support link only once confirmed: shown as pending.
+          note: t('hubSupport') },
+        { tone: 'sales', icon: H.UI('atom'),
+          title: t('techTitle'), text: h(F, null, t('techText'), h('span', { className: 'ac-choice-note' }, t('techNote'))),
+          action: h(PM.Action, { label: t('techCta'), href: PM.LINKS.integrationsApply, external: true, hierarchy: 'primary' }) }] }),
+
+      // 4. Enquiry form + 5. on-page confirmation
+      h(Enquiry),
+
+      // 6. Not ready (kit CtaBand closer, two equal-width buttons)
+      h(S.CtaBand, { title: t('notReadyTitle'), text: t('notReadyText'),
+        actions: [btn('c1', 'secondary', t('notReadyCta1'), { href: PM.page('ways', 'routes') }), btn('c2', 'white', t('notReadyCta2'), { href: PM.page('resources') })] })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(ApplyContact));
+})();
+</script>
+</body>
+</html>

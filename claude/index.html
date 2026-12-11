@@ -47,11 +47,20 @@
     { icon: UI('presentation'), title: 'Event: FITUR 2027', text: 'siteminder.com/events/fitur-2027/', href: '/claude/event-fitur-2027.html' }
   ];
 
+  /* New builds from briefs (not rebuilds of live pages). */
+  var MICRO = [
+    { icon: UI('user'), title: 'Partner microsite: Home', text: 'Planned at siteminder.com/partner/. Built from the Partner Marketing brief.', href: '/claude/partners-microsite/' },
+    { icon: UI('building'), title: 'Partner microsite: Ways to Partner', text: 'Build, Implement, Refer and Resell routes.', href: '/claude/partners-microsite/ways-to-partner' },
+    { icon: UI('presentation'), title: 'Partner microsite: Resources & Events', text: 'Events, latest content and browse by pillar.', href: '/claude/partners-microsite/resources-events' },
+    { icon: UI('mail'), title: 'Partner microsite: Apply / Contact', text: 'Partnership enquiry, Partner Hub and the integrations application.', href: '/claude/partners-microsite/apply-contact' }
+  ];
+
   function PageContent() {
     return h(S.Page, { brand: 'corporate' },
-      h(S.PageHero, { layout: 'centered', title: 'Claude prototypes', text: 'Eleven siteminder.com pages rebuilt with the SiteMinder UI Kit, using the live pages’ copy and images.' }),
+      h(S.PageHero, { layout: 'centered', title: 'Claude prototypes', text: 'Eleven siteminder.com pages rebuilt with the SiteMinder UI Kit, using the live pages’ copy and images, plus the new four-page Partner microsite built from its brief.' }),
       h(S.IconCards, { variant: 'card', title: 'Main pages', items: MAIN }),
       h(S.IconCards, { variant: 'card', tint: true, cols: 4, title: 'Sub-pages', items: SUB }),
+      h(S.IconCards, { variant: 'card', cols: 4, title: 'Partner microsite (new, from brief)', items: MICRO }),
       h('div', { className: 'sm-container sm-pad-80' },
         h('a', { className: 'sm-text-link', href: '/' }, '← All agents'))
     );

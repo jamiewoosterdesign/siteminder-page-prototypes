@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partners: Resources and events | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<!-- Partner microsite shell and patterns (window.PM) -->
+<link rel="stylesheet" href="/claude/partners-microsite/shared.css">
+<script src="/claude/partners-microsite/shared.js"></script>
+<style>
+/* Resources & Events only. CUSTOM (kit gap): the browse filters (kit sm-chip buttons in two labelled groups + a result count), the
+   selected-pillar note, the access-label legend and the grids that hold the shared PM cards. Everything else is kit (PageHero, Carousel,
+   CtaBand) or the shared PM patterns. Kit tokens only, no hex colours. */
+.re-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+.re-grid > li, .re-grid-2 > li { min-width: 0; }
+.re-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+
+/* Events */
+.re-events-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-3xl); margin-bottom: var(--spacing-5xl); }
+.re-events-head .sm-sec-head { margin: 0; }
+.re-events-more { margin-top: var(--spacing-3xl); }
+
+/* Latest (kit Carousel, cards variant, chevrons under the track) */
+.re-latest { padding-bottom: var(--section-pad, 80px); }
+.re-latest .sm-carousel { padding-bottom: 0; }
+.re-latest .sm-carousel-track { padding-inline: max(var(--gutter), calc((100% - 1146px) / 2)); scroll-padding-inline: max(var(--gutter), calc((100% - 1146px) / 2)); }
+.re-latest .sm-carousel-slide { display: flex; }
+.re-latest .sm-carousel-slide > .pm-card { width: 100%; }
+.re-latest .sm-carousel-nav { margin-top: var(--spacing-3xl); }
+
+/* Browse */
+.re-filters { display: grid; gap: var(--spacing-2xl); margin-bottom: var(--spacing-3xl); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); }
+.re-fgroup { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--spacing-lg); align-items: center; }
+.re-flabel { margin: 0; font: 600 14px/20px var(--font-body); color: var(--text-secondary); }
+.re-filters .sm-chips { justify-content: flex-start; gap: var(--spacing-md); margin: 0; }
+.re-filters .sm-chip { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+.re-chip-n { min-width: 20px; padding: 0 6px; border-radius: var(--radius-full); background: var(--bg-tertiary); font: 500 12px/18px var(--font-body); color: var(--text-tertiary); }
+.re-chip-off { opacity: .5; }
+.re-fbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-lg); margin-bottom: var(--spacing-3xl); }
+.re-count { margin: 0; font: 500 16px/24px var(--font-body); color: var(--text-secondary); }
+.re-pillar { display: flex; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-3xl); padding: var(--spacing-2xl) var(--spacing-3xl); border-radius: var(--radius-xl); background: var(--panel-fill); }
+.re-pillar .sm-icon-tile { margin: 0; }
+.re-pillar h3 { margin: 0 0 var(--spacing-xs); font: 500 18px/25px var(--font-body); color: var(--text-primary); }
+.re-pillar p { margin: 0; font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
+.re-empty { padding: var(--spacing-5xl); border: 1px dashed var(--border-primary); border-radius: var(--radius-xl); text-align: center; color: var(--text-tertiary); }
+.re-more { display: flex; justify-content: center; margin-top: var(--spacing-5xl); }
+
+/* Access legend */
+.re-legend { display: flex; flex-wrap: wrap; gap: var(--spacing-lg) var(--spacing-4xl); margin: 0 0 var(--spacing-4xl); padding: 0; list-style: none; }
+.re-legend li { display: flex; align-items: center; gap: var(--spacing-md); font: 400 14px/20px var(--font-body); color: var(--text-tertiary); }
+
+/* Build and implement: heading, access legend and CTA left (sticky on desktop); the four resources stacked right */
+.re-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-7xl); align-items: start; }
+.re-split-copy { position: sticky; top: 160px; }
+.re-split-copy .sm-sec-head { margin-bottom: var(--spacing-4xl); }
+.re-split .re-legend { flex-direction: column; gap: var(--spacing-lg); }
+.re-split-cta { margin-top: var(--spacing-4xl); }
+.re-stack { display: grid; gap: var(--spacing-2xl); margin: 0; padding: 0; list-style: none; }
+.re-stack > li { min-width: 0; }
+
+/* Keep exploring */
+.re-kicker { margin: 0 0 var(--spacing-lg); font: 600 14px/20px var(--font-body); color: var(--text-tertiary); }
+.re-col { display: flex; flex-direction: column; }
+.re-col > :last-child { flex: 1; }
+
+@media (max-width: 1100px) {
+  .re-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .re-grid-2:not(.re-grow):not(.re-events-more) { grid-template-columns: minmax(0, 1fr); }
+  .re-fgroup { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
+  .re-split { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+  .re-split-copy { position: static; }
+}
+@media (max-width: 760px) {
+  .re-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
+  .re-grid-2 { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
+  .re-filters { padding: var(--spacing-2xl); }
+  /* Wrap the chips on phones (the kit default scrolls them sideways) so every filter stays visible. */
+  .re-filters .sm-chips { flex-wrap: wrap; overflow: visible; padding-bottom: 0; gap: var(--spacing-sm); }
+  .re-pillar { padding: var(--spacing-xl); }
+  .re-more .sm-btn, .re-split-cta .sm-btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement, F = React.Fragment;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, PM = window.PM, tx = PM.tx;
+
+  /* Resources & Events copy: copy map V2 (Partner Marketing brief, section 3) word for word for headings, intros and CTAs. Short UI labels (filters,
+     counts, legend) are interface text. es = DRAFT translation for layout testing only: not reviewed by a translator or Partner Marketing. */
+  var D = {
+    en: {
+      title: 'Partners: Resources and events | SiteMinder',
+      heroTitle: 'Resources and events',
+      heroText: 'Explore practical guidance, fresh insights, upcoming sessions and new opportunities to do more for your business and the hoteliers you serve.',
+      heroCta: 'Browse what is useful to you',
+      heroPhotoAlt: 'SiteMinder team members working together at a desk',
+      eventsTitle: 'Join an upcoming event',
+      eventsAll: 'All SiteMinder events',
+      moreEvents: 'More upcoming events',
+      latestEyebrow: 'Latest',
+      latestTitle: 'Latest from our partner ecosystem',
+      latestCta: 'Explore',
+      latestLabel: 'Latest from our partner ecosystem',
+      browseTitle: 'Find what you need',
+      browseTopic: 'Browse a topic',
+      browseType: 'Type',
+      all: 'All', allTypes: 'All types',
+      count: 'Showing {n} of {total} resources and events',
+      countOne: 'Showing 1 of {total} resources and events',
+      clear: 'Clear filters',
+      showMore: 'Show more ({n})',
+      empty: 'Nothing matches this combination yet. Try another topic or type.',
+      pillarNote: 'Pillar',
+      techTitle: 'Build and implement with confidence',
+      techText: 'Bring together verified Developer Guide, API, integration and implementation resources.',
+      techCta: 'Explore technical resources',
+      legendPublic: 'Open to everyone on this site',
+      legendExternal: 'Opens another SiteMinder site',
+      legendHub: 'Sign in to Partner Hub to open',
+      legendLabel: 'Access labels',
+      growTitle: 'Grow your partnership',
+      growText: 'Find approved resources to tell our story together and support your work with hoteliers.',
+      growCta: 'Explore partner resources',
+      keepTitle: 'Keep exploring',
+      keepCta: 'Explore a related item',
+      keepRelated: 'Related item', keepSession: 'Upcoming session', keepRoute: 'Matching route',
+      hubTitle: 'Looking for partner-only tools?',
+      hubText: 'Go to Partner Hub for authenticated partner resources and workflows.',
+      hubCta: 'Go to Partner Hub',
+      dateTbc: '[Date to confirm]',
+      srcSm: 'Source: SiteMinder', srcHub: 'Source: SiteMinder Partner Hub', srcDev: 'Source: SiteMinder Developer Guide'
+    },
+    es: {
+      title: 'Partners: Recursos y eventos | SiteMinder',
+      heroTitle: 'Recursos y eventos',
+      heroText: 'Explora guías prácticas, nuevas perspectivas, próximas sesiones y nuevas oportunidades para hacer más por tu negocio y por los hoteleros a los que atiendes.',
+      heroCta: 'Busca lo que te resulte útil',
+      heroPhotoAlt: 'Miembros del equipo de SiteMinder trabajando juntos en un escritorio',
+      eventsTitle: 'Únete a un próximo evento',
+      eventsAll: 'Todos los eventos de SiteMinder',
+      moreEvents: 'Más próximos eventos',
+      latestEyebrow: 'Lo último',
+      latestTitle: 'Lo último de nuestro ecosistema de partners',
+      latestCta: 'Explorar',
+      latestLabel: 'Lo último de nuestro ecosistema de partners',
+      browseTitle: 'Encuentra lo que necesitas',
+      browseTopic: 'Explora un tema',
+      browseType: 'Tipo',
+      all: 'Todos', allTypes: 'Todos los tipos',
+      count: 'Mostrando {n} de {total} recursos y eventos',
+      countOne: 'Mostrando 1 de {total} recursos y eventos',
+      clear: 'Borrar filtros',
+      showMore: 'Mostrar más ({n})',
+      empty: 'Todavía no hay nada que coincida con esta combinación. Prueba otro tema o tipo.',
+      pillarNote: 'Pilar',
+      techTitle: 'Construye e implementa con confianza',
+      techText: 'Reúne recursos verificados de la Developer Guide, la API, la integración y la implementación.',
+      techCta: 'Explora los recursos técnicos',
+      legendPublic: 'Abierto a todos en este sitio',
+      legendExternal: 'Abre otro sitio de SiteMinder',
+      legendHub: 'Inicia sesión en Partner Hub para abrirlo',
+      legendLabel: 'Etiquetas de acceso',
+      growTitle: 'Haz crecer tu colaboración',
+      growText: 'Encuentra recursos aprobados para contar nuestra historia juntos y apoyar tu trabajo con los hoteleros.',
+      growCta: 'Explora los recursos para partners',
+      keepTitle: 'Sigue explorando',
+      keepCta: 'Explora un contenido relacionado',
+      keepRelated: 'Contenido relacionado', keepSession: 'Próxima sesión', keepRoute: 'Vía relacionada',
+      hubTitle: '¿Buscas herramientas exclusivas para partners?',
+      hubText: 'Ve a Partner Hub para acceder a recursos y flujos de trabajo autenticados para partners.',
+      hubCta: 'Ir a Partner Hub',
+      dateTbc: '[Fecha por confirmar]',
+      srcSm: 'Fuente: SiteMinder', srcHub: 'Fuente: SiteMinder Partner Hub', srcDev: 'Fuente: SiteMinder Developer Guide'
+    }
+  };
+  function t(k, v) { return PM.t(D, k, v); }
+  document.title = t('title');
+
+  /* LOCAL ITEMS (move into PM.CONTENT in shared.js later): the brief's verified links that have no PM.CONTENT entry yet. Titles are the
+     destinations' own names; no teasers, because the brief gives none. Pillars are a suggested categorisation for browsing: confirm with
+     Partner Marketing. The Partner Hub asset list is not in the brief, so it shows a placeholder. */
+  var LOCAL = [
+    { id: 'find-expert', kind: 'content', filter: 'technical', pillar: 'strength', access: 'public', pattern: 'we-hustle',
+      type: { en: 'Directory', es: 'Directorio' }, title: { en: 'Find an Expert', es: 'Find an Expert' },
+      actions: [{ label: { en: 'Find an Expert', es: 'Ver Find an Expert' }, href: PM.LINKS.findExpert, external: true }] },
+    { id: 'integrations-hub', kind: 'content', filter: 'technical', pillar: 'reach', access: 'public', pattern: 'waves',
+      type: { en: 'Integrations', es: 'Integraciones' }, title: { en: 'Explore integrations', es: 'Explora las integraciones' },
+      teaser: { en: 'See how hospitality technology connects with SiteMinder and explore where your product could fit in the ecosystem.', es: 'Descubre cómo se conecta la tecnología hotelera con SiteMinder y dónde podría encajar tu producto en el ecosistema.' },
+      actions: [{ label: { en: 'Explore integrations', es: 'Explorar las integraciones' }, href: PM.LINKS.integrations, external: true }] },
+    { id: 'partner-programs', kind: 'content', filter: 'enablement', pillar: 'reach', access: 'public', pattern: 'come-together',
+      type: { en: 'Programme overview', es: 'Resumen del programa' }, title: { en: 'Partner programmes', es: 'Programas de partners' },
+      actions: [
+        { label: { en: 'Explore referral options', es: 'Explorar las opciones de referidos' }, href: PM.LINKS.partnerPrograms, external: true },
+        { label: { en: 'Partner programme sign-up', es: 'Registro en el programa de partners' }, href: PM.LINKS.partnerSignup, external: true }] },
+    { id: 'hub-assets', kind: 'content', filter: 'enablement', access: 'hub', pattern: 'be-bold',
+      type: { en: 'Partner-only assets', es: 'Recursos exclusivos para partners' }, title: { en: 'Partner marketing assets', es: 'Recursos de marketing para partners' },
+      meta: { en: '[Asset list to confirm with Partner Marketing]', es: '[Lista de recursos por confirmar con Partner Marketing]' },
+      actions: [{ label: { en: 'Go to Partner Hub', es: 'Ir a Partner Hub' }, href: PM.LINKS.hub, hub: true }] }
+  ];
+  var LBY = {}; LOCAL.forEach(function (c) { LBY[c.id] = c; });
+  function get(id) { return PM.item(id) || LBY[id]; }
+
+  /* Governance rule (brief: date, source, access label, one next action on every card) now lives in PM.ContentCard (shared.js), so the
+     cards read the same on every microsite page. */
+  function Card(p) {
+    var c = get(p.id);
+    if (!c) return null;
+    if (c.kind === 'event') return h(PM.EventCard, { item: c, layout: p.layout, headingLevel: p.headingLevel });
+    return h(PM.ContentCard, Object.assign({ item: c }, p.layout ? { layout: p.layout } : {}, p.headingLevel ? { headingLevel: p.headingLevel } : {}));
+  }
+
+  /* Browse: everything on the microsite (shared items + local ones). Order: events first, then the rest as listed in PM.CONTENT. */
+  var ALL = PM.items(function (c) { return c.kind === 'event'; }).concat(PM.items(function (c) { return c.kind !== 'event'; }), LOCAL);
+  var PAGE_SIZE = matchMedia('(max-width: 760px)').matches ? 6 : 9; // fewer cards before "Show more" on phones
+
+  function readFilters() {
+    var q = new URLSearchParams(window.location.search);
+    var p = q.get('pillar'), ty = q.get('type');
+    return { pillar: PM.PILLAR[p] ? p : null, type: PM.TYPES.some(function (x) { return x.key === ty; }) ? ty : null };
+  }
+  function writeFilters(f) {
+    var u = new URL(window.location.href);
+    if (f.pillar) u.searchParams.set('pillar', f.pillar); else u.searchParams.delete('pillar');
+    if (f.type) u.searchParams.set('type', f.type); else u.searchParams.delete('type');
+    u.hash = 'browse';
+    try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+  }
+  function goTo(id, focusSel) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    var f = focusSel ? el.querySelector(focusSel) : null;
+    if (f) f.focus({ preventScroll: true });
+  }
+
+  function Chip(p) {
+    return h('button', { type: 'button', className: 'sm-chip' + (p.n === 0 && !p.on ? ' re-chip-off' : ''), 'aria-pressed': p.on ? 'true' : 'false', onClick: p.onClick },
+      p.children, p.n != null && h('span', { className: 're-chip-n', 'aria-hidden': 'true' }, p.n),
+      p.n != null && h('span', { className: 'sm-visually-hidden' }, ' (' + p.n + ')'));
+  }
+
+  function Browse(p) {
+    var f = p.filters, setF = p.setFilters;
+    var st = React.useState(PAGE_SIZE), shown = st[0], setShown = st[1];
+    React.useEffect(function () { setShown(PAGE_SIZE); }, [f.pillar, f.type]);
+    function match(c, pl, ty) { return (!pl || c.pillar === pl) && (!ty || c.filter === ty); }
+    var list = ALL.filter(function (c) { return match(c, f.pillar, f.type); });
+    var pl = f.pillar && PM.PILLAR[f.pillar];
+    function set(nf) { var x = Object.assign({}, f, nf); setF(x); writeFilters(x); }
+    return h(PM.Section, { id: 'browse', tint: true, labelledBy: 'browse-title' },
+      h(PM.Head, { id: 'browse-title', align: 'start', title: t('browseTitle') }),
+      h('div', { className: 're-filters', id: 'browse-filters' },
+        h('div', { className: 're-fgroup', role: 'group', 'aria-labelledby': 'f-topic' },
+          h('p', { className: 're-flabel', id: 'f-topic' }, t('browseTopic')),
+          h('div', { className: 'sm-chips' },
+            h(Chip, { on: !f.pillar, onClick: function () { set({ pillar: null }); } }, t('all')),
+            PM.PILLARS.map(function (x) {
+              return h(Chip, { key: x.key, on: f.pillar === x.key, n: ALL.filter(function (c) { return match(c, x.key, f.type); }).length,
+                onClick: function () { set({ pillar: f.pillar === x.key ? null : x.key }); } }, tx(x.title));
+            }))),
+        h('div', { className: 're-fgroup', role: 'group', 'aria-labelledby': 'f-type' },
+          h('p', { className: 're-flabel', id: 'f-type' }, t('browseType')),
+          h('div', { className: 'sm-chips' },
+            h(Chip, { on: !f.type, onClick: function () { set({ type: null }); } }, t('allTypes')),
+            PM.TYPES.map(function (x) {
+              return h(Chip, { key: x.key, on: f.type === x.key, n: ALL.filter(function (c) { return match(c, f.pillar, x.key); }).length,
+                onClick: function () { set({ type: f.type === x.key ? null : x.key }); } }, tx(x.title));
+            })))),
+      pl && h('div', { className: 're-pillar' },
+        h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, pl.icon),
+        h('div', null, h('h3', null, h('span', { className: 'sm-visually-hidden' }, t('pillarNote') + ': '), tx(pl.title)), h('p', null, tx(pl.deck)))),
+      h('div', { className: 're-fbar' },
+        h('p', { className: 're-count', role: 'status', 'aria-live': 'polite' }, list.length === 1 ? t('countOne', { total: ALL.length }) : t('count', { n: list.length, total: ALL.length })),
+        (f.pillar || f.type) && h(S.Button, { hierarchy: 'link-gray', size: 'md', onClick: function () { set({ pillar: null, type: null }); } }, t('clear'))),
+      list.length ? h('ul', { className: 're-grid' }, list.slice(0, shown).map(function (c) { return h('li', { key: c.id }, h(Card, { id: c.id })); }))
+        : h('p', { className: 're-empty' }, t('empty')),
+      list.length > shown && h('div', { className: 're-more' },
+        h(S.Button, { hierarchy: 'secondary', size: 'cta', onClick: function () { setShown(list.length); } }, t('showMore', { n: list.length - shown }))));
+  }
+
+  /* "Keep exploring" follows the chosen pillar where there is one (suggested pairing, confirm with Partner Marketing). */
+  var RELATED = { reach: 'roi-tip-sheet', strength: 'developer-guide', visibility: 'concert-playbook', insight: 'ai-agents-guide' };
+  var ROUTE_FOR = { reach: 'refer', strength: 'build', visibility: 'implement', insight: 'build' };
+
+  function Page() {
+    var fs = React.useState(readFilters), filters = fs[0], setFilters = fs[1];
+
+    // Jump to the hash once the page has rendered (Home links to #events, #latest and #browse).
+    React.useEffect(function () {
+      var id = (window.location.hash || '').slice(1);
+      if (!id) return;
+      function jump() { var el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }
+      requestAnimationFrame(function () { requestAnimationFrame(jump); });
+      window.addEventListener('load', jump, { once: true });
+    }, []);
+
+    // In-page filter links ("Explore technical resources", "Explore partner resources", "Explore") set the filters without a reload.
+    function filterLink(label, nf, key) {
+      return h(S.Button, { key: key, hierarchy: 'primary', size: 'cta', href: PM.page('resources', 'browse', nf.type || nf.pillar ? nf : null),
+        onClick: function (e) { e.preventDefault(); var x = { pillar: nf.pillar || null, type: nf.type || null }; setFilters(x); writeFilters(x); goTo('browse', nf.type ? '.re-fgroup:nth-child(2) .sm-chip[aria-pressed="true"]' : '.sm-chip[aria-pressed="true"]'); } }, label);
+    }
+
+    var latest = ['ctr-2027', 'response-gap', 'multi-property-course', 'ctr-groups-chains', 'ai-agents-guide', 'ai-cheatsheet'];
+    var relId = RELATED[filters.pillar] || 'ai-agents-guide';
+    var routeKey = ROUTE_FOR[filters.pillar] || 'build';
+
+    return h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() },
+
+      PM.Nav({ active: 'resources' }),
+
+      // 1. Intro
+      h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
+        title: t('heroTitle'), text: t('heroText'),
+        actions: [h(S.Button, { key: 'b', hierarchy: 'primary', size: 'cta', href: '#browse', onClick: function (e) { e.preventDefault(); goTo('browse', '.sm-chip'); } }, t('heroCta'))],
+        media: h(S.MediaFrame, { photo: M('careers/sales-team-at-work.webp'), size: 'photo', alt: t('heroPhotoAlt') }) }),
+
+      // 2. Featured webinars and events (first module). Journey 4 lands here from Home: NoVacancy London → "View event" (external, labelled).
+      h(PM.Section, { id: 'events', labelledBy: 'events-title' },
+        h('div', { className: 're-events-head' },
+          h(PM.Head, { id: 'events-title', align: 'start', title: t('eventsTitle') }),
+          h(PM.Action, { label: t('eventsAll'), href: PM.LINKS.events, external: true })),
+        h(Card, { id: 'novacancy-london-2027', layout: 'featured' }),
+        h('h3', { className: 'sm-visually-hidden' }, t('moreEvents')),
+        h('ul', { className: 're-grid-2 re-events-more', 'aria-label': t('moreEvents') },
+          ['fitur-2027', 'ihs-amsterdam-2027'].map(function (id) { return h('li', { key: id }, h(Card, { id: id, headingLevel: 4 })); }))),
+
+      // 3. Latest carousel (kit Carousel: prev/next always visible under the track, no auto-rotation; the track is a plain scrollable
+      //    list, so it still works as a static row without the buttons). Journey 6: CTR 2027 card with its two actions.
+      h('div', { id: 'latest', className: 'sm-band-tint re-latest pm-anchor' },
+        h(S.Carousel, { variant: 'cards', nav: 'below', eyebrow: t('latestEyebrow'), title: t('latestTitle'), label: t('latestLabel'),
+          items: latest.map(function (id) { return h(Card, { key: id, id: id }); }) }),
+        h('div', { className: 'sm-container' }, h('div', { className: 'pm-foot-actions' }, filterLink(t('latestCta'), {}, 'l')))),
+
+      // 4. Browse by need or pillar. Journeys 3 (Insight → Response Gap "Read the research") and 5 (Strength → Multi-Property "Open the course").
+      h(Browse, { filters: filters, setFilters: setFilters }),
+
+      // 5. Build and Implement resources, each labelled Public / External / Partner Hub sign-in.
+      h(PM.Section, { id: 'technical', labelledBy: 'tech-title' },
+        h('div', { className: 're-split' },
+          h('div', { className: 're-split-copy' },
+            h(PM.Head, { id: 'tech-title', align: 'start', title: t('techTitle'), text: t('techText') }),
+            h('ul', { className: 're-legend', 'aria-label': t('legendLabel') },
+              h('li', null, h(PM.AccessLabel, { kind: 'public' }), t('legendPublic')),
+              h('li', null, h(PM.AccessLabel, { kind: 'external' }), t('legendExternal')),
+              h('li', null, h(PM.AccessLabel, { kind: 'hub' }), t('legendHub'))),
+            h('div', { className: 're-split-cta' }, filterLink(t('techCta'), { type: 'technical' }, 't'))),
+          h('ul', { className: 're-stack' }, ['developer-guide', 'integrations-apply', 'find-expert', 'multi-property-course'].map(function (id) {
+            return h('li', { key: id }, h(Card, { id: id, layout: 'horizontal' }));
+          })))),
+
+      // 6. Commercial and marketing resources: public overviews; partner-only assets behind Partner Hub (labelled).
+      h(PM.Section, { id: 'grow', panel: true, labelledBy: 'grow-title' },
+        h(PM.Head, { id: 'grow-title', title: t('growTitle'), text: t('growText') }),
+        h('ul', { className: 're-grid-2 re-grow' }, ['partner-programs', 'ctr-2027', 'roi-tip-sheet', 'hub-assets'].map(function (id) {
+          return h('li', { key: id }, h(Card, { id: id }));
+        })),
+        h('div', { className: 'pm-foot-actions' }, filterLink(t('growCta'), { type: 'enablement' }, 'g'))),
+
+      // 7. Related content and next step: one related item, an upcoming session and the matching route on Ways to Partner.
+      h(PM.Section, { id: 'keep-exploring', tint: true, labelledBy: 'keep-title' },
+        h(PM.Head, { id: 'keep-title', align: 'start', title: t('keepTitle'),
+          actions: [h(S.Button, { key: 'k', hierarchy: 'primary', size: 'cta', href: '#related-item', onClick: function (e) { e.preventDefault(); goTo('related-item', 'a'); } }, t('keepCta'))] }),
+        h('ul', { className: 're-grid' },
+          h('li', { className: 're-col', id: 'related-item' }, h('p', { className: 're-kicker' }, t('keepRelated')), h(Card, { id: relId })),
+          h('li', { className: 're-col' }, h('p', { className: 're-kicker' }, t('keepSession')), h(Card, { id: 'ihs-amsterdam-2027' })),
+          h('li', { className: 're-col' }, h('p', { className: 're-kicker' }, t('keepRoute')), h(PM.RouteCard, { route: PM.ROUTE[routeKey] })))),
+
+      // 8. Partner Hub signpost (kit CtaBand closer, as on Home)
+      h(S.CtaBand, { title: t('hubTitle'), text: t('hubText'),
+        actions: [h(PM.Handoff, { key: 'hub', href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta')))] })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Page));
+})();
+</script>
+</body>
+</html>

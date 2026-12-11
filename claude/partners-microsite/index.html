@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partners: Grow With Confidence | SiteMinder</title>
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<!-- Partner microsite shell and patterns (window.PM) -->
+<link rel="stylesheet" href="/claude/partners-microsite/shared.css">
+<script src="/claude/partners-microsite/shared.js"></script>
+<style>
+/* Home only. CUSTOM (kit gap): the partner proof wall (clickable logo tiles that open a kit Dialog) and the two-column layouts of the
+   proof, event and latest sections. Kit tokens only. */
+/* Pillar cards (kit IconCards links): a chevron line so the card reads as a link, as the route cards do. */
+.sm-icard:has(.hm-pillar-more) { display: flex; flex-direction: column; }
+.sm-icard:has(.hm-pillar-more) > p { display: flex; flex: 1; flex-direction: column; }
+.hm-pillar-more { display: flex; align-items: center; gap: var(--spacing-xs); margin-top: auto; padding-top: var(--spacing-2xl); font: 500 16px/24px var(--font-body); color: var(--text-brand-secondary); }
+.hm-pillar-more svg { flex: none; width: 20px; height: 20px; color: var(--fg-brand-primary); }
+.sm-icard:hover .hm-pillar-more { text-decoration: underline; text-underline-offset: 2px; }
+.hm-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+.pm-sec.hm-callout { padding-block: var(--spacing-6xl); }
+
+.hm-proof { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-7xl); align-items: start; }
+.hm-proof .sm-sec-head { margin-bottom: var(--spacing-4xl); }
+.hm-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-lg); margin: 0; padding: 0; list-style: none; }
+.hm-logo { display: grid; place-items: center; width: 100%; height: 96px; padding: var(--spacing-xl) var(--spacing-3xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-md); background: var(--bg-primary); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.hm-logo img { display: block; max-width: 100%; max-height: 36px; width: auto; height: auto; filter: grayscale(1); opacity: .75; transition: filter .2s ease, opacity .2s ease; }
+.hm-logo:hover { border-color: var(--border-brand); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.hm-logo:hover img, .hm-logo:focus-visible img { filter: none; opacity: 1; }
+.hm-logo:focus-visible { outline: none; background: var(--bg-primary); box-shadow: var(--focus-ring-shadow); }
+.hm-wall-hint { margin: var(--spacing-lg) 0 0; font: 400 14px/20px var(--font-body); color: var(--text-quaternary); }
+
+.hm-story-logo { display: flex; align-items: center; height: 56px; margin-bottom: var(--spacing-3xl); }
+.hm-story-logo img { max-height: 40px; max-width: 200px; width: auto; height: auto; }
+.hm-story-note { margin: 0 0 var(--spacing-3xl); padding: var(--spacing-xl); border-radius: var(--radius-md); background: var(--bg-secondary); font: 400 16px/22px var(--font-body); color: var(--text-secondary); }
+.hm-story-parts { display: grid; gap: var(--spacing-lg); margin: 0 0 var(--spacing-3xl); padding: 0; list-style: none; counter-reset: part; }
+.hm-story-parts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--spacing-lg); align-items: start; font-family: var(--font-body); }
+.hm-story-parts li::before { counter-increment: part; content: counter(part); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--step-bg); color: var(--step-text); font: 500 14px/1 var(--font-body); }
+.hm-story-parts strong { display: block; font-weight: 500; font-size: 16px; line-height: 22px; color: var(--text-secondary); }
+.hm-story-parts span { font-size: 14px; line-height: 20px; color: var(--text-quaternary); }
+
+.hm-events { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--spacing-7xl); align-items: center; }
+.hm-events .sm-sec-head { margin-bottom: 0; }
+.hm-latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+.hm-latest-grid > li { min-width: 0; }
+
+@media (max-width: 1100px) {
+  .hm-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-proof, .hm-events { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5xl); }
+  .hm-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hm-routes, .hm-latest-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
+  .pm-sec.hm-callout { padding-block: var(--spacing-4xl); }
+  .hm-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+  .hm-logo { height: 80px; padding: var(--spacing-lg) var(--spacing-xl); }
+}
+@media (prefers-reduced-motion: reduce) { .hm-logo, .hm-logo img { transition: none; } .hm-logo:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement, F = React.Fragment;
+  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, PM = window.PM;
+
+  /* Home copy: copy map V2 (Partner Marketing brief, section 1) word for word. es = DRAFT translation for layout testing only (not reviewed). */
+  var D = {
+    en: {
+      title: 'Partners: Grow With Confidence | SiteMinder',
+      heroTitle: 'Grow With Confidence',
+      heroText: 'Big ideas go further with the right partners. Whether you’re exploring a partnership or already working with us, discover new ways to reach more hotels, create more value and grow together.',
+      heroCta1: 'Explore ways to partner',
+      heroCta2: 'Already a partner? Find the latest resources and events.',
+      heroPhotoAlt: 'A SiteMinder team in a meeting around a table with laptops',
+      pillarsTitle: 'A partnership built to help you go further',
+      pillarsCta: 'Explore the four pillars',
+      pillarMore: 'Find {name} resources',
+      routesTitle: 'Choose your path to growth',
+      routesText: 'There’s more than one way to partner with SiteMinder. Choose the route that fits your ambitions.',
+      routesCta: 'Explore partner pathways',
+      calloutTitle: 'Already a partner? There’s more ahead.',
+      calloutText: 'Find the resources, learning and fresh opportunities to take your partnership further.',
+      calloutCta: 'Explore partner resources',
+      proofTitle: 'Partnerships that move hospitality forward',
+      proofText: 'Behind every logo is a team that set out to do something bigger. Explore the stories of partners working with SiteMinder to solve real challenges, unlock new opportunities and deliver results for hoteliers.',
+      proofCta: 'Explore partner stories',
+      wallLabel: 'Partner stories',
+      wallHint: 'Select a logo to open the partner’s story.',
+      openStory: '{name}: open the partner story',
+      storyNote: 'This story is being prepared by Partner Marketing.',
+      storyPart1: 'The partner', storyPart2: 'The opportunity', storyPart3: 'How the teams worked together', storyPart4: 'The outcome',
+      storyTbc: '[To be supplied by Partner Marketing]',
+      storyMeanwhile: 'Read a published partner story',
+      eventsTitle: 'Learn alongside SiteMinder',
+      eventsText: 'Join SiteMinder for practical conversations on where hospitality technology is heading and how to be ready for it.',
+      eventsCta: 'See upcoming webinars and events',
+      latestEyebrow: 'Latest',
+      latestTitle: 'A fresh perspective for your next move',
+      latestText: 'Discover the insights, updates and opportunities helping our partners stay ahead. Each one is selected to help you spot what’s next and act on it.',
+      latestCta: 'Explore the latest',
+      hubTitle: 'Your partner toolkit, all in one place',
+      hubText1: 'Already working with SiteMinder? Sign in to Partner Hub for partner-only resources and workflows that help you do more, faster. Need help getting in? Use ',
+      hubSupport: '[confirmed support link]',
+      hubText2: '.',
+      hubCta: 'Go to Partner Hub'
+    },
+    es: {
+      title: 'Partners: Crece con confianza | SiteMinder',
+      heroTitle: 'Crece con confianza',
+      heroText: 'Las grandes ideas llegan más lejos con los partners adecuados. Tanto si estás valorando una colaboración como si ya trabajas con nosotros, descubre nuevas formas de llegar a más hoteles, crear más valor y crecer juntos.',
+      heroCta1: 'Explora las formas de colaborar',
+      heroCta2: '¿Ya eres partner? Encuentra los últimos recursos y eventos.',
+      heroPhotoAlt: 'Un equipo de SiteMinder reunido alrededor de una mesa con portátiles',
+      pillarsTitle: 'Una colaboración pensada para ayudarte a llegar más lejos',
+      pillarsCta: 'Explora los cuatro pilares',
+      pillarMore: 'Ver recursos: {name}',
+      routesTitle: 'Elige tu camino hacia el crecimiento',
+      routesText: 'Hay más de una forma de colaborar con SiteMinder. Elige la vía que mejor encaje con tus ambiciones.',
+      routesCta: 'Explora las vías de colaboración',
+      calloutTitle: '¿Ya eres partner? Hay mucho más por delante.',
+      calloutText: 'Encuentra los recursos, la formación y las nuevas oportunidades para llevar tu colaboración más lejos.',
+      calloutCta: 'Explora los recursos para partners',
+      proofTitle: 'Colaboraciones que impulsan la hostelería',
+      proofText: 'Detrás de cada logotipo hay un equipo que se propuso hacer algo más grande. Descubre las historias de partners que trabajan con SiteMinder para resolver retos reales, abrir nuevas oportunidades y conseguir resultados para los hoteleros.',
+      proofCta: 'Explora las historias de partners',
+      wallLabel: 'Historias de partners',
+      wallHint: 'Selecciona un logotipo para abrir la historia del partner.',
+      openStory: '{name}: abrir la historia del partner',
+      storyNote: 'Partner Marketing está preparando esta historia.',
+      storyPart1: 'El partner', storyPart2: 'La oportunidad', storyPart3: 'Cómo trabajaron los equipos', storyPart4: 'El resultado',
+      storyTbc: '[Pendiente de Partner Marketing]',
+      storyMeanwhile: 'Lee una historia de partner publicada',
+      eventsTitle: 'Aprende junto a SiteMinder',
+      eventsText: 'Únete a SiteMinder en conversaciones prácticas sobre hacia dónde se dirige la tecnología hotelera y cómo prepararte.',
+      eventsCta: 'Ver próximos webinars y eventos',
+      latestEyebrow: 'Lo último',
+      latestTitle: 'Una nueva perspectiva para tu próximo paso',
+      latestText: 'Descubre la información, las novedades y las oportunidades que ayudan a nuestros partners a mantenerse por delante. Cada una está seleccionada para ayudarte a detectar lo que viene y actuar.',
+      latestCta: 'Explora lo último',
+      hubTitle: 'Tu kit de herramientas para partners, todo en un mismo lugar',
+      hubText1: '¿Ya trabajas con SiteMinder? Inicia sesión en Partner Hub para acceder a recursos y flujos de trabajo exclusivos para partners que te ayudan a hacer más, más rápido. ¿Necesitas ayuda para entrar? Usa ',
+      hubSupport: '[enlace de soporte confirmado]',
+      hubText2: '.',
+      hubCta: 'Ir a Partner Hub'
+    }
+  };
+  function t(k, v) { return PM.t(D, k, v); }
+  document.title = t('title');
+
+  /* Partner proof: logo wall → kit Dialog with the story structure. No story has been supplied yet, so the dialog says so. */
+  function ProofWall() {
+    var st = React.useState(null), open = st[0], setOpen = st[1];
+    var logo = open && H.LOGO(open);
+    return h(F, null,
+      h('ul', { className: 'hm-wall', 'aria-label': t('wallLabel') }, PM.PARTNER_LOGOS.map(function (name) {
+        var l = H.LOGO(name);
+        return h('li', { key: name }, h('button', { type: 'button', className: 'hm-logo', 'aria-haspopup': 'dialog', 'aria-label': t('openStory', { name: name }), onClick: function () { setOpen(name); } },
+          h('img', { src: l.src, alt: '', loading: 'lazy' })));
+      })),
+      h('p', { className: 'hm-wall-hint' }, t('wallHint')),
+      h(S.Dialog, { open: !!open, onClose: function () { setOpen(null); }, title: open || '' },
+        open && h(F, null,
+          h('div', { className: 'hm-story-logo' }, h('img', { src: logo.src, alt: open + ' logo' })),
+          h('p', { className: 'hm-story-note', role: 'note' }, t('storyNote')),
+          h('ol', { className: 'hm-story-parts' }, [1, 2, 3, 4].map(function (n) {
+            return h('li', { key: n }, h('div', null, h('strong', null, t('storyPart' + n)), h('span', null, t('storyTbc'))));
+          })),
+          h(PM.Action, { label: t('storyMeanwhile') + ': Hotel Hirsch 1783', href: PM.LINKS.hirsch, external: true }))));
+  }
+
+  function Home() {
+    var latest = PM.items(function (c) { return c.latest; });
+    return h(S.Page, { brand: 'corporate', partner: true, announcement: PM.Announcement() },
+
+      PM.Nav({ active: 'home' }),
+
+      // 1. Hero
+      h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
+        title: t('heroTitle'), text: t('heroText'),
+        actions: [btn('w', 'primary', t('heroCta1'), { href: PM.page('ways') })],
+        // CTA 2 is a sentence, so it sits under the main button in the hero's trust slot (kit rule line) as a link-colour button with the chevron.
+        trust: h(S.Button, { hierarchy: 'link-color', size: 'md', href: PM.page('resources'), className: 'pm-action-link', iconTrailing: PM.ICONS.chev }, t('heroCta2')),
+        media: h(S.MediaFrame, { photo: M('careers/team-01.webp'), size: 'photo', alt: t('heroPhotoAlt') }) }),
+
+      // 2. Four pillars: each card opens Resources & Events filtered to that pillar
+      h(S.IconCards, { cols: 4, title: t('pillarsTitle'),
+        actions: [btn('p', 'primary', t('pillarsCta'), { href: PM.page('resources', 'browse') })],
+        // The whole card is the link (kit IconCards href); the chevron line underneath shows it (label is UI copy, not from the brief).
+        items: PM.PILLARS.map(function (p) { return { icon: p.icon, title: PM.tx(p.title), text: h(F, null, PM.tx(p.text), h('span', { className: 'hm-pillar-more', 'aria-hidden': 'true' }, t('pillarMore', { name: PM.tx(p.title) }), PM.ICONS.chev)), href: PM.page('resources', 'browse', { pillar: p.key }) }; }) }),
+
+      // 3. Partner routes
+      h(PM.Section, { id: 'routes', panel: true, labelledBy: 'routes-title' },
+        h(PM.Head, { id: 'routes-title', title: t('routesTitle'), text: t('routesText') }),
+        h('ul', { className: 'hm-routes' }, PM.ROUTES.map(function (r) { return h('li', { key: r.key }, h(PM.RouteCard, { route: r })); })),
+        h('div', { className: 'pm-foot-actions' }, btn('rt', 'primary', t('routesCta'), { href: PM.page('ways', 'routes') }))),
+
+      // 4. Existing partner callout (kit Banner, brand theme)
+      h('section', { className: 'pm-sec hm-callout', 'aria-label': t('calloutTitle') },
+        h('div', { className: 'sm-container' },
+          h(S.Banner, { theme: 'brand', icon: H.KI('book-closed'), title: t('calloutTitle'), text: t('calloutText'),
+            action: { label: t('calloutCta'), href: PM.page('resources'), icon: PM.ICONS.chev } }))),
+
+      // 5. Partner proof: Hotel Hirsch 1783 story card + logo wall with story dialogs
+      h(PM.Section, { id: 'stories', tint: true, labelledBy: 'stories-title' },
+        h('div', { className: 'hm-proof' },
+          h('div', null,
+            h(PM.Head, { id: 'stories-title', align: 'start', title: t('proofTitle'), text: t('proofText'),
+              actions: [h('a', { key: 'c', className: 'sm-btn sm-btn-cta sm-btn-primary', href: '#story-hirsch', onClick: function (e) { var el = document.getElementById('story-hirsch'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); var a = el.querySelector('a'); if (a) a.focus({ preventScroll: true }); } } }, t('proofCta'))] }),
+            h('div', { id: 'story-hirsch', className: 'pm-anchor' }, h(PM.ContentCard, { item: PM.item('hotel-hirsch'), pattern: 'we-hustle', layout: 'horizontal' }))),
+          h('div', null, h(ProofWall)))),
+
+      // 6. Event teaser
+      h(PM.Section, { id: 'events', labelledBy: 'events-title' },
+        h('div', { className: 'hm-events' },
+          h(PM.Head, { id: 'events-title', align: 'start', title: t('eventsTitle'), text: t('eventsText'),
+            actions: [btn('e', 'primary', t('eventsCta'), { href: PM.page('resources', 'events') })] }),
+          h(PM.EventCard, { item: PM.item('novacancy-london-2027'), layout: 'featured' }))),
+
+      // 7. Latest content
+      h(PM.Section, { id: 'latest', tint: true, labelledBy: 'latest-title' },
+        h(PM.Head, { id: 'latest-title', eyebrow: t('latestEyebrow'), title: t('latestTitle'), text: t('latestText') }),
+        h('ul', { className: 'hm-latest-grid' }, latest.map(function (c) { return h('li', { key: c.id }, h(PM.ContentCard, { item: c })); })),
+        h('div', { className: 'pm-foot-actions' }, btn('l', 'primary', t('latestCta'), { href: PM.page('resources', 'latest') }))),
+
+      // 8. Partner Hub signpost (kit CtaBand closer)
+      h(S.CtaBand, { title: t('hubTitle'),
+        text: h(F, null, t('hubText1'), t('hubSupport'), t('hubText2')),
+        actions: [h(PM.Handoff, { key: 'hub', href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta')))] })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Home));
+})();
+</script>
+</body>
+</html>

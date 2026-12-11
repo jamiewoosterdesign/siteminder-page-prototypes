@@ -1,0 +1,134 @@
+/* Partner Microsite: shared CSS for the patterns in shared.js (window.PM).
+   CUSTOM (kit gap): the kit has no route card, content card with actions + access label, event card with date/format rows, handoff label or
+   access label. They are built here from kit tokens and kit parts only (Badge, Button, icon tile, Card post frame, MediaFrame, CheckList).
+   No hex colours: every colour is a kit token. Partner colours come from the kit's Partners switch (var(--icon-tile-*), var(--panel-fill)). */
+
+/* ---------- Sections ---------- */
+.pm-sec { padding-block: var(--section-pad, 80px); }
+.pm-sec-panel { background: var(--panel-fill); }
+/* Same 1146px content column as the hero (kit: content column 1146 inside the 1200 container). */
+.pm-sec > .sm-container, .pm-rd > .sm-container { max-width: 1146px; }
+.pm-sec[id], .pm-rd[id], .pm-anchor { scroll-margin-top: 140px; }
+/* Start-aligned heads keep their paragraph on the heading's left edge at every width (the kit centres it in one-column layouts). */
+.sm-sec-head-start.pm-head > * { margin-inline: 0; }
+.pm-head-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); margin-top: var(--spacing-3xl); }
+.sm-sec-head:not(.sm-sec-head-start) .pm-head-actions { justify-content: center; }
+.pm-foot-actions { display: flex; justify-content: center; margin-top: var(--spacing-5xl); }
+
+/* Small icons inside labels */
+.pm-ic { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.pm-ic svg, .pm-ic img { display: block; width: 100%; height: 100%; }
+.pm-ic-xs { width: 14px; height: 14px; }
+.pm-ic-sm { width: 16px; height: 16px; }
+
+/* ---------- Nav (kit SubNav) ---------- */
+.pm-nav-hub, .pm-nav-lang { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
+
+/* ---------- Access label (kit Badge + icon) ---------- */
+.pm-access { gap: var(--spacing-xs); white-space: nowrap; }
+
+/* ---------- Handoff label ---------- */
+.pm-handoff { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-sm); max-width: 100%; }
+.pm-handoff-block { display: flex; align-items: stretch; }
+.pm-handoff-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs); margin: 0; font: 400 13px/18px var(--font-body); color: var(--text-quaternary); }
+.pm-handoff-sep { margin-inline: 2px; }
+.pm-handoff-part { display: inline-flex; align-items: center; gap: var(--spacing-xs); white-space: nowrap; }
+.pm-handoff .sm-btn svg { flex: none; width: 20px; height: 20px; }
+.pm-handoff-dark .pm-handoff-note { color: var(--text-primary_on-brand); }
+.sm-cta .pm-handoff { align-items: center; }
+html body .sm-cta .pm-handoff-note { font-size: 14px; line-height: 20px; justify-content: center; }
+
+/* Link-colour actions: no padding, kit chevron (as PostCard's Read more) */
+html body .sm-btn.sm-btn.pm-action-link { min-width: 0; max-width: 100%; white-space: normal; min-height: 0; padding: 0; gap: var(--spacing-xs); border-radius: var(--radius-xs); text-align: left; }
+.pm-action-link .sm-icon { color: var(--fg-brand-primary); }
+.pm-action-block { width: 100%; justify-content: center; }
+.pm-note { margin: var(--spacing-xs) 0 0; font: 400 13px/18px var(--font-body); color: var(--text-quaternary); }
+.pm-meta { margin: 0; font: 400 14px/20px var(--font-body); color: var(--text-quaternary); }
+
+/* ---------- Content card (kit Card post frame) ---------- */
+.pm-card .sm-postcard-copy { gap: var(--spacing-2xl); }
+.pm-card .sm-postcard-title { font-size: 20px; line-height: 28px; }
+.pm-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm) var(--spacing-md); }
+.pm-card-type, .pm-card-date { font: 500 14px/20px var(--font-body); color: var(--text-tertiary); }
+.pm-card-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-lg); width: 100%; margin-top: auto; padding-top: var(--spacing-xl); border-top: 1px solid var(--border-secondary); }
+.pm-card-actions { display: flex; flex-direction: column; gap: var(--spacing-lg); min-width: 0; }
+.pm-card-pattern { width: 100%; height: 100%; }
+.sm-postcard-media > .pm-card-pattern { display: grid; place-items: center; }
+.sm-postcard-media .pm-card-pattern .sm-pattern-picto { width: 26%; height: auto; }
+.pm-card-h .sm-postcard-media .pm-card-pattern .sm-pattern-picto { width: 64%; }
+@media (max-width: 760px) { .pm-card-h .sm-postcard-media .pm-card-pattern .sm-pattern-picto { width: 26%; } }
+.pm-card-h .sm-postcard-media { align-self: stretch; height: auto; min-height: 160px; margin-block: var(--spacing-3xl); }
+
+/* ---------- Event card ---------- */
+.pm-event { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); font-family: var(--font-body); }
+.pm-event-media { padding: var(--spacing-xl) var(--spacing-xl) 0; }
+.pm-event-media .pm-event-frame { width: 100%; height: auto; }
+.pm-event-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); padding: var(--spacing-3xl); }
+.pm-event .pm-event-title { margin: 0; font: 500 24px/32px var(--font-display); letter-spacing: -0.005em; color: var(--text-primary); }
+.pm-ev-list { display: grid; gap: var(--spacing-md); margin: 0; }
+.pm-ev-row { display: flex; align-items: flex-start; gap: var(--spacing-md); }
+.pm-ev-row dt { display: flex; padding-top: 3px; color: var(--fg-brand-primary); }
+.pm-ev-row dd { margin: 0; font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
+.pm-ev-row dd strong { font-weight: 600; color: var(--text-secondary); }
+.pm-event-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-lg); width: 100%; margin-top: auto; padding-top: var(--spacing-xl); }
+.pm-event-featured { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+.pm-event-featured .pm-event-media { display: flex; align-items: center; padding: var(--spacing-3xl) 0 var(--spacing-3xl) var(--spacing-3xl); }
+.pm-event-featured .pm-event-body { padding: var(--spacing-4xl); justify-content: center; }
+.pm-event-featured .pm-event-title { font-size: 32px; line-height: 40px; letter-spacing: -0.01em; }
+
+/* ---------- Route card ---------- */
+.pm-route { display: flex; flex-direction: column; align-items: flex-start; height: 100%; box-sizing: border-box; padding: var(--spacing-4xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); color: inherit; text-decoration: none; font-family: var(--font-body); transition: transform .2s ease, box-shadow .2s ease; }
+.pm-route:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.pm-route:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.pm-route .sm-icon-tile { margin-bottom: var(--spacing-3xl); }
+.pm-route .pm-route-title { margin: 0 0 var(--spacing-md); font: 400 28px/36px var(--font-display); letter-spacing: -0.01em; color: var(--text-primary); }
+.pm-route .pm-route-lead { margin: 0 0 var(--spacing-md); font: 500 18px/25px var(--font-body); color: var(--text-secondary); }
+.pm-route .pm-route-text { margin: 0 0 var(--spacing-3xl); font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
+html body .pm-route .sm-btn.sm-btn.pm-route-link { margin-top: auto; min-height: 0; padding: 0; gap: var(--spacing-xs); border-radius: var(--radius-xs); text-decoration: none; text-align: left; }
+.pm-route-link .sm-icon { color: var(--fg-brand-primary); }
+.pm-route-link .sm-icon svg { display: block; width: 20px; height: 20px; }
+.pm-route:hover .pm-route-link { text-decoration: underline; text-underline-offset: 2px; color: var(--text-brand-secondary_hover); }
+
+/* ---------- Route detail (Ways to Partner) ---------- */
+.pm-rd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--spacing-7xl); align-items: center; }
+.pm-rd-solo { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
+.pm-rd-reverse .pm-rd-copy { order: 2; }
+.pm-rd-kicker { display: flex; align-items: center; gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl); }
+.pm-rd-kicker .sm-icon-tile { margin: 0; }
+.pm-rd-kicker .sm-sec-eyebrow { margin: 0; }
+.pm-rd-copy > h2 { margin: 0; font: 400 44px/56px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.pm-rd-intro { margin: var(--spacing-xl) 0 0; font-size: 18px; line-height: 25px; color: var(--text-tertiary); }
+.pm-rd-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-3xl); margin-top: var(--spacing-4xl); }
+.pm-rd-block h3 { margin: 0 0 var(--spacing-lg); font: 500 18px/25px var(--font-body); color: var(--text-secondary); }
+.pm-rd-block p { margin: 0 0 var(--spacing-lg); color: var(--text-tertiary); }
+.pm-rd-action { margin-top: var(--spacing-4xl); }
+
+@media (max-width: 1100px) {
+  .pm-event-featured { grid-template-columns: minmax(0, 1fr); }
+  .pm-event-featured .pm-event-media { padding: var(--spacing-xl) var(--spacing-xl) 0; }
+  .pm-event-featured .pm-event-body { padding: var(--spacing-3xl); }
+  .pm-rd-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5xl); }
+  .pm-rd-reverse .pm-rd-copy { order: 0; }
+}
+@media (max-width: 760px) {
+  .pm-sec { padding-block: 56px; }
+  .pm-route { padding: var(--spacing-3xl); }
+  .pm-route .pm-route-title { font-size: 24px; line-height: 32px; }
+  .pm-event-body, .pm-event-featured .pm-event-body { padding: var(--spacing-2xl); }
+  .pm-event .pm-event-title, .pm-event-featured .pm-event-title { font-size: 22px; line-height: 30px; }
+  .pm-rd-copy > h2 { font-size: 32px; line-height: 40px; }
+  .pm-card-h .sm-postcard-media { margin-block: 0; min-height: 0; }
+  .pm-head-actions > * { flex: 1 1 100%; }
+  .pm-head-actions .sm-btn, .pm-foot-actions .sm-btn { width: 100%; justify-content: center; }
+  html body .sm-hero-trust .sm-btn.sm-btn.pm-action-link { width: auto; flex: 0 1 auto; justify-content: flex-start; }
+  html body .sm-cta .sm-cta-actions > .pm-handoff { width: 100%; align-items: stretch; }
+  /* Handoff label on phones: "Partner Hub sign-in" and "Opens host" each on their own line, never an icon left alone. */
+  .pm-handoff-note { flex-direction: column; align-items: flex-start; gap: var(--spacing-xxs); }
+  .pm-handoff-sep { display: none; }
+  html body .sm-cta .pm-handoff-note { align-items: center; }
+  /* Long link-style hero CTA: the chevron follows the last word instead of sitting at the far edge. */
+  html body .sm-hero-trust .sm-btn.sm-btn.pm-action-link { display: inline; }
+  html body .sm-hero-trust .pm-action-link .sm-icon { display: inline-flex; vertical-align: middle; margin-left: var(--spacing-xxs); }
+  html body .sm-cta .sm-cta-actions > .pm-handoff > .sm-btn { width: 100%; min-width: 0; height: 40px; min-height: 40px; padding: 10px 16px; font-size: 16px; line-height: 20px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pm-route { transition: none; } .pm-route:hover { transform: none; } }
