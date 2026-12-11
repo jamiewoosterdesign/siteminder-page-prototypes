@@ -10,7 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* CUSTOM: blog-posts — section shell only: banner video, linked category heading and the card grid.
+/* CUSTOM: blog-posts — section shell only: promo banner, linked category heading and the card grid.
    Each card is the kit PostCard (Figma Card post, Type=Blog, Vertical) with its category badge. */
 .blog-posts { font-family: var(--font-body); }
 .blog-posts + .blog-posts { padding-top: 0 !important; }
@@ -20,17 +20,98 @@
 .blog-posts-title img { display: inline-block; width: 24px; height: 24px; margin-left: var(--spacing-md); vertical-align: middle; }
 .blog-posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
 .blog-posts-grid.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* Inside blog-posts: the live page's linked banner videos (copy baked into the video), shown at their own ratio. */
-.blog-banner { display: block; margin-bottom: var(--section-pad); border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-secondary); }
-.blog-banner video { display: block; width: 100%; height: auto; }
+/* Inside blog-posts: two promo banners in code (replace the live page's mp4 banners). Copy left, a small looping animation right.
+   Newsletter: light brand fade, a stack of newsletter emails that keeps arriving. Guides: navy, three guide covers that fan out.
+   Kit tokens only; prefers-reduced-motion stops every animation on its resting frame. */
+.blog-promo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; min-height: 300px; margin-bottom: var(--section-pad); border-radius: var(--radius-3xl); overflow: hidden; isolation: isolate; font-family: var(--font-body); }
+.blog-promo-copy { position: relative; z-index: 2; padding: var(--spacing-6xl) 0 var(--spacing-6xl) var(--spacing-6xl); }
+.blog-promo-eyebrow { display: inline-flex; align-items: center; gap: var(--spacing-sm); margin: 0 0 var(--spacing-xl); padding: 4px 10px; border-radius: var(--radius-full); font: 500 14px/19px var(--font-body); }
+.blog-promo-eyebrow svg { width: 16px; height: 16px; }
+.blog-promo h3 { margin: 0; max-width: 460px; font: 400 36px/44px var(--font-display); letter-spacing: -0.01em; }
+.blog-promo p { margin: var(--spacing-lg) 0 var(--spacing-4xl); max-width: 440px; font-size: 18px; line-height: 25px; }
+.blog-promo-art { position: relative; align-self: stretch; min-height: 300px; }
+.blog-promo-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.blog-promo .sm-btn { position: relative; z-index: 3; }
+
+/* Newsletter (light) */
+.blog-promo-news { background: radial-gradient(60% 90% at 85% 50%, var(--brand-100), transparent 70%), linear-gradient(120deg, var(--bg-brand-secondary), var(--base-white) 55%, var(--brand-50)); box-shadow: inset 0 0 0 1px var(--border-secondary); }
+.blog-promo-news .blog-promo-eyebrow { background: var(--base-white); color: var(--text-brand-secondary, var(--brand-700)); box-shadow: inset 0 0 0 1px var(--brand-200); }
+.blog-promo-news h3 { color: var(--text-primary); }
+.blog-promo-news p { color: var(--text-tertiary); }
+.bp-orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+.bp-orb-1 { width: 300px; height: 300px; right: 12%; top: 50%; margin-top: -150px; background: radial-gradient(circle, var(--brand-100), transparent 70%); opacity: .9; }
+.bp-ring { position: absolute; right: 13%; top: 50%; width: 330px; height: 330px; margin-top: -165px; border-radius: 50%; border: 1px dashed var(--brand-300); opacity: .6; animation: bp-spin 40s linear infinite; }
+.bp-inbox { position: absolute; right: 9%; top: 50%; width: 340px; height: 228px; margin-top: -114px; padding: 0 8px; box-sizing: border-box; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.bp-inbox-track { display: grid; gap: 12px; animation: bp-inbox 12s cubic-bezier(.65, 0, .35, 1) infinite; }
+.bp-mail { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; height: 64px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--base-white) 96%, transparent); box-shadow: inset 0 0 0 1px var(--base-white), 0 6px 18px color-mix(in srgb, var(--brand-900) 10%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.bp-mail-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; color: var(--base-white); background: var(--brand-600); }
+.bp-mail-icon svg { display: block; flex: none; width: 20px; height: 20px; margin: 0; }
+.bp-mail-icon.is-lime { color: var(--brand-900); background: linear-gradient(135deg, var(--lime-200), var(--emerald-200)); }
+.bp-mail-icon.is-sky { color: var(--brand-700); background: var(--sky-100); }
+.bp-mail strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 14px/19px var(--font-body); color: var(--text-primary); }
+.bp-mail > div { min-width: 0; }
+.bp-mail > div > span { display: block; font-size: 12px; line-height: 17px; color: var(--text-tertiary); }
+.bp-mail em { font-style: normal; white-space: nowrap; font-size: 12px; line-height: 17px; color: var(--text-quaternary, var(--slate-500)); }
+.bp-bell { position: absolute; right: calc(9% + 336px); top: calc(50% - 40px); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: var(--base-white); background: linear-gradient(135deg, var(--brand-500), var(--brand-700)); box-shadow: 0 12px 28px color-mix(in srgb, var(--brand-700) 35%, transparent); animation: bp-float 6s ease-in-out infinite; z-index: 1; }
+.bp-bell svg { width: 24px; height: 24px; }
+.bp-bell b { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; font: 600 12px/1 var(--font-body); color: var(--brand-900); background: var(--lime-300); box-shadow: 0 0 0 3px var(--base-white); animation: bp-pop 4s ease-in-out infinite; }
+.bp-pill { position: absolute; right: calc(9% - 14px); bottom: calc(50% - 142px); display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-full); font: 500 13px/18px var(--font-body); color: var(--text-primary); background: color-mix(in srgb, var(--base-white) 78%, transparent); box-shadow: inset 0 0 0 1px var(--base-white), 0 8px 20px color-mix(in srgb, var(--brand-900) 10%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: bp-float 6s ease-in-out -3s infinite; z-index: 1; }
+.bp-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--success-500, #17b26a); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success-500, #17b26a) 20%, transparent); }
+
+/* Guides (navy) */
+.blog-promo-guides { background: radial-gradient(55% 100% at 80% 60%, color-mix(in srgb, var(--brand-500) 55%, transparent), transparent 70%), linear-gradient(120deg, var(--brand-950, #001027), var(--brand-900)); }
+.blog-promo-guides::before { content: ""; position: absolute; right: -10%; top: -40%; z-index: -1; width: 60%; height: 180%; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--base-white) 10%, transparent); box-shadow: 0 0 0 60px color-mix(in srgb, var(--base-white) 3%, transparent), 0 0 0 120px color-mix(in srgb, var(--base-white) 2%, transparent); }
+.blog-promo-guides .blog-promo-eyebrow { color: var(--base-white); background: color-mix(in srgb, var(--base-white) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--base-white) 24%, transparent); }
+.blog-promo-guides h3 { color: var(--base-white); }
+.blog-promo-guides p { color: color-mix(in srgb, var(--base-white) 78%, transparent); }
+.bp-shelf { position: absolute; left: 50%; bottom: 34px; width: 360px; height: 28px; margin-left: -150px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-300) 45%, transparent), transparent); filter: blur(6px); animation: bp-shadow 7s ease-in-out infinite; }
+.bp-books { position: absolute; left: 50%; top: 50%; width: 172px; height: 224px; margin: -118px 0 0 -56px; }
+.bp-book { position: absolute; inset: 0; box-sizing: border-box; padding: 18px 16px; border-radius: 6px 14px 14px 6px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 6px 0 0 color-mix(in srgb, var(--base-black) 14%, transparent), 0 20px 40px color-mix(in srgb, var(--base-black) 35%, transparent); transform-origin: 50% 110%; }
+.bp-book small { font: 600 11px/14px var(--font-body); letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.bp-book strong { font: 400 20px/24px var(--font-display); }
+.bp-book .bp-lines { display: grid; gap: 6px; }
+.bp-book .bp-lines i { display: block; height: 5px; border-radius: 3px; background: currentColor; opacity: .25; }
+.bp-book .bp-lines i:nth-child(2) { width: 70%; } .bp-book .bp-lines i:nth-child(3) { width: 45%; }
+.bp-book-1 { color: var(--base-white); background: linear-gradient(160deg, var(--brand-500), var(--brand-700)); animation: bp-fan-l 7s cubic-bezier(.45, 0, .25, 1) infinite; }
+.bp-book-2 { color: var(--brand-900); background: linear-gradient(160deg, var(--base-white), var(--brand-100)); animation: bp-fan-r 7s cubic-bezier(.45, 0, .25, 1) infinite; }
+.bp-book-3 { color: var(--brand-900); background: linear-gradient(150deg, var(--lime-200), var(--emerald-200) 55%, var(--sky-200)); animation: bp-front 7s cubic-bezier(.45, 0, .25, 1) infinite; }
+.bp-book-3::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--base-white) 70%, transparent), transparent); transform: rotate(20deg); animation: bp-shine 7s ease-in-out infinite; }
+.bp-tag { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-full); font: 500 13px/18px var(--font-body); color: var(--base-white); background: color-mix(in srgb, var(--base-white) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--base-white) 30%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); z-index: 2; }
+.bp-tag svg { width: 16px; height: 16px; }
+.bp-tag-1 { left: calc(50% + 120px); top: calc(50% - 128px); animation: bp-tag 7s ease-in-out infinite; }
+.bp-tag-2 { left: calc(50% - 196px); top: calc(50% + 70px); animation: bp-tag 7s ease-in-out -.6s infinite; }
+.bp-tag-1 i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime-300); }
+
+@keyframes bp-spin { to { transform: rotate(360deg); } }
+@keyframes bp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bp-pop { 0%, 70%, 100% { transform: scale(1); } 78% { transform: scale(1.25); } 86% { transform: scale(.95); } }
+/* six mails (three repeated): step up one card (76px) every 2s, so a new email "arrives" at the top each time */
+@keyframes bp-inbox { 0%, 12% { transform: translateY(0); } 17%, 29% { transform: translateY(-76px); } 34%, 46% { transform: translateY(-152px); } 51%, 63% { transform: translateY(-228px); } 68%, 80% { transform: translateY(-304px); } 85%, 100% { transform: translateY(-380px); } }
+@keyframes bp-fan-l { 0%, 8% { transform: rotate(0) translateX(0); } 30%, 72% { transform: rotate(-14deg) translateX(-62px); } 92%, 100% { transform: rotate(0) translateX(0); } }
+@keyframes bp-fan-r { 0%, 8% { transform: rotate(0) translateX(0); } 30%, 72% { transform: rotate(12deg) translateX(58px); } 92%, 100% { transform: rotate(0) translateX(0); } }
+@keyframes bp-front { 0%, 8% { transform: translateY(0) scale(.97); } 30% { transform: translateY(-10px) scale(1); } 52% { transform: translateY(-16px) scale(1); } 72% { transform: translateY(-10px) scale(1); } 92%, 100% { transform: translateY(0) scale(.97); } }
+@keyframes bp-shine { 0%, 34% { left: -60%; } 54%, 100% { left: 130%; } }
+@keyframes bp-shadow { 0%, 8%, 92%, 100% { transform: scaleX(.7); opacity: .6; } 30%, 72% { transform: scaleX(1); opacity: 1; } }
+@keyframes bp-tag { 0%, 22% { opacity: 0; transform: translateY(10px) scale(.92); } 32%, 70% { opacity: 1; transform: translateY(0) scale(1); } 80%, 100% { opacity: 0; transform: translateY(-6px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .blog-promo *, .blog-promo *::before, .blog-promo *::after { animation: none !important; } .bp-book-1 { transform: rotate(-14deg) translateX(-62px); } .bp-book-2 { transform: rotate(12deg) translateX(58px); } .bp-tag { opacity: 1; } }
+@media (max-width: 1100px) { .blog-promo h3 { font-size: 30px; line-height: 38px; } .bp-bell { display: none; } }
 @media (max-width: 1100px) { .blog-posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .blog-posts-title { font-size: 32px; line-height: 40px; margin-bottom: var(--spacing-3xl); }
   .blog-posts-grid, .blog-posts-grid.is-2 { grid-template-columns: 1fr; }
-  .blog-banner { margin-bottom: var(--section-pad-mobile); }
+  .blog-promo { grid-template-columns: 1fr; margin-bottom: var(--section-pad-mobile); border-radius: var(--radius-2xl); }
+  .blog-promo-art { order: -1; min-height: 230px; }
+  .blog-promo-copy { padding: var(--spacing-xl) var(--spacing-3xl) var(--spacing-4xl); }
+  .blog-promo h3 { font-size: 26px; line-height: 32px; }
+  .blog-promo p { font-size: 16px; line-height: 22px; margin-bottom: var(--spacing-3xl); }
+  .blog-promo .sm-btn { width: 100%; justify-content: center; }
+  .bp-inbox { left: 12px; right: 12px; width: auto; height: 200px; margin-top: -100px; }
+  .bp-ring { right: 50%; margin-right: -140px; width: 280px; height: 280px; margin-top: -140px; }
+  .bp-orb-1 { right: 50%; margin-right: -110px; width: 220px; height: 220px; margin-top: -110px; }
+  .bp-pill { display: none; }
+  .bp-books { transform: scale(.78); } .bp-shelf { bottom: 18px; }
+  .bp-tag-1 { left: auto; right: 14px; top: 16px; } .bp-tag-2 { left: 14px; top: auto; bottom: 16px; }
 }
-/* One page-top fade: the Page shell's cyan gradient runs behind the header, hero and sub nav, so the centred hero adds no second fade of its own. */
-.sm-page .sm-hero-centered { background: none; }
 </style>
 </head>
 <body>
@@ -65,12 +146,55 @@
         media: a.img ? h('img', { src: IMG(a.img[0]), width: a.img[1], height: a.img[2], alt: a.alt || '', loading: 'lazy' }) : null }));
   }
 
+  /* Promo banners (code only; replace the live page's mp4 banners). */
+  function svg(d, extra) { return h('svg', Object.assign({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, extra), [].concat(d).map(function (x, i) { return h('path', { key: i, d: x }); })); }
+  var IC = {
+    mail: ['M4 6h16v12H4z', 'm4 7 8 6 8-6'],
+    bell: ['M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8', 'M13.7 20a2 2 0 0 1-3.4 0'],
+    trend: ['M3 17l6-6 4 4 8-8', 'M15 7h6v6'],
+    spark: ['M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6'],
+    book: ['M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z', 'M4 19V5'],
+    chart: ['M4 20V10M10 20V4M16 20v-7M22 20H2']
+  };
+  var MAILS = [
+    { ic: 'trend', tone: '', title: '5 revenue trends for 2027', meta: 'Revenue management', time: '3 min' },
+    { ic: 'spark', tone: 'is-lime', title: 'How AI is changing booking', meta: 'AI', time: '4 min' },
+    { ic: 'chart', tone: 'is-sky', title: 'Midweek occupancy playbook', meta: 'Hotel trends & advice', time: '5 min' }
+  ];
+  function Promo(b) {
+    var news = b.kind === 'news';
+    var art = news
+      ? h('div', { className: 'blog-promo-art', 'aria-hidden': 'true' },
+          h('span', { className: 'bp-orb bp-orb-1' }), h('span', { className: 'bp-ring' }),
+          h('div', { className: 'bp-inbox' }, h('div', { className: 'bp-inbox-track' }, MAILS.concat(MAILS).map(function (m, i) {
+            return h('div', { key: i, className: 'bp-mail' }, h('span', { className: 'bp-mail-icon ' + m.tone }, svg(IC[m.ic])),
+              h('div', null, h('strong', null, m.title), h('span', null, m.meta)), h('em', null, m.time));
+          }))),
+          h('span', { className: 'bp-bell' }, svg(IC.bell), h('b', null, '3')),
+          h('span', { className: 'bp-pill' }, h('i'), 'Every week, free'))
+      : h('div', { className: 'blog-promo-art', 'aria-hidden': 'true' },
+          h('span', { className: 'bp-shelf' }),
+          h('div', { className: 'bp-books' },
+            h('div', { className: 'bp-book bp-book-1' }, h('small', null, 'Guide'), h('strong', null, 'Hotel distribution 101'), h('span', { className: 'bp-lines' }, h('i'), h('i'), h('i'))),
+            h('div', { className: 'bp-book bp-book-2' }, h('small', null, 'Playbook'), h('strong', null, 'Direct bookings'), h('span', { className: 'bp-lines' }, h('i'), h('i'), h('i'))),
+            h('div', { className: 'bp-book bp-book-3' }, h('small', null, 'Ebook'), h('strong', null, 'Revenue management made simple'), h('span', { className: 'bp-lines' }, h('i'), h('i'), h('i')))),
+          h('span', { className: 'bp-tag bp-tag-1' }, h('i'), 'PDF · 24 pages'),
+          h('span', { className: 'bp-tag bp-tag-2' }, svg(IC.book), 'By hotel experts'));
+    return h('div', { className: 'blog-promo ' + (news ? 'blog-promo-news' : 'blog-promo-guides') },
+      h('a', { className: 'blog-promo-link', href: b.href, tabIndex: -1, 'aria-hidden': 'true' }),
+      h('div', { className: 'blog-promo-copy' },
+        h('p', { className: 'blog-promo-eyebrow' }, svg(news ? IC.mail : IC.book), news ? 'SiteMinder Newsletter' : 'Free guides'),
+        h('h3', null, news ? 'Free industry insights delivered to your inbox' : 'Want more tips on hotel management?'),
+        h('p', null, news ? 'Get the latest tips, trends and advice in the SiteMinder Newsletter.' : 'Access our free online guides from the experts in hotels.'),
+        news ? h(S.Button, { hierarchy: 'primary', size: 'lg', href: b.href }, 'Subscribe now') : h(S.Button, { onDark: true, size: 'lg', href: b.href }, 'View our library now')),
+      art);
+  }
+
   function Posts(p) {
     var b = p.banner;
     return h('section', { className: 'blog-posts sm-pad-80' },
       h('div', { className: 'sm-container' },
-        b ? h('a', { className: 'blog-banner', href: b.href, 'aria-label': b.label },
-          h('video', { src: b.src, width: b.w, height: b.h, autoPlay: true, muted: true, loop: true, playsInline: true })) : null,
+        b ? h(Promo, b) : null,
         h('h2', { className: 'blog-posts-title' },
           p.href ? h('a', { href: p.href }, p.title, h('img', { src: CHEV, alt: '', 'aria-hidden': 'true' })) : p.title),
         h('ul', { className: 'blog-posts-grid' + (p.cols === 2 ? ' is-2' : '') }, p.items.map(function (a, i) { return h(Card, Object.assign({ key: i, cat: p.cat }, a)); }))));
@@ -88,7 +212,7 @@
       { path: '/r/ai/siteminder-ai-led-hospitality/', img: ['ai-positioned.png', 885, 340], title: 'Why SiteMinder is positioned to win in an AI-led hospitality industry', text: 'SiteMinder is using AI as a growth opportunity, optimising and expanding its capabilities to deliver better solutions to hoteliers.' },
       { path: '/r/exploring-frontier-ai-hotel-industry-part-3/', img: ['ai-frontier-3.png', 1770, 680], title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 3)', text: 'Join SiteMinder and hotel industry experts for part three of our series, delving into how hoteliers and travellers are navigating the rise of AI.' },
       { path: '/r/exploring-frontier-ai-hotel-industry-part-2/', img: ['ai-frontier-2.png', 1770, 680], title: 'Exploring the frontier of AI in the hotel industry: A series by SiteMinder (Part 2)', text: 'Join SiteMinder and hotel industry experts for part two of our series, delving into how hoteliers and travellers are navigating the rise of AI.' }] },
-    { banner: { href: 'https://sm.siteminder.com/SM_Blog.html', label: 'Subscribe for weekly updates', src: SM + '/wp-content/uploads/2023/01/blog-subscribe-cta.mp4', w: 1574, h: 372 },
+    { banner: { kind: 'news', href: 'https://sm.siteminder.com/SM_Blog.html' },
       title: 'Read more on comparison', cat: 'Comparison', href: SM + '/r/comparison/', items: [
       { path: '/r/micro-hotel/', img: ['micro-hotel.jpg', 2120, 1414], alt: 'Image of a micro hotel exterior showing windows and balconies', title: 'Micro hotel vs traditional hotel: Guide for hotel owners', text: 'What is a micro hotel? A micro hotel is a property where guest rooms typically measure 150 square feet or less; roughly half the size of traditional hotel rooms, balanced by well-designed communal spaces. The concept prioritises efficient private sleeping areas with essential amenities (quality bed, compact bathroom, smart storage) while shifting the broader guest […]' },
       { path: '/r/comparison/thinkreservations/', img: ['thinkreservations.png', 885, 360], title: 'Comparison of ThinkReservations alternative: ThinkReservations vs SiteMinder', text: 'Compare ThinkReservations and SiteMinder, their features, differences in pricing, and which platform you should choose for your hotel.' },
@@ -97,7 +221,7 @@
       { path: '/r/sustainable-business-travel/', img: ['sustainable-travel.png', 885, 360], title: 'Sustainable business travel: Strategies for multi-property hotels', text: 'Learn how your hotel can implement smart, scalable, strategies to support sustainable business travel and attract more corporate guests.' },
       { path: '/r/travel-wholesalers/', img: ['wholesalers.jpg', 885, 400], title: 'Travel wholesalers: Complete guide for hotels', text: 'Travel wholesalers can be a beneficial distribution option for hoteliers when used strategically. Learn more here.' },
       { path: '/case-studies/pphe-hotel-group-multi-property/', img: ['pphe.jpg', 1200, 602], alt: 'PPHE-social-image', title: 'PPHE Hotel Group embraces nimble new approach with SiteMinder Multi-Property', text: 'PPHE’s distribution team has turned to SiteMinder, which enables its hotels to load, manage and distribute their rates centrally.' }] },
-    { banner: { href: SM + '/tag/ebook/', label: 'View our library now', src: SM + '/wp-content/uploads/2022/07/blog-ebook-cta.mp4', w: 4240, h: 1000 },
+    { banner: { kind: 'guides', href: SM + '/tag/ebook/' },
       title: 'Read more on hotel commerce', cat: 'Hotel Commerce', href: SM + '/r/hotel-commerce/', items: [
       { path: '/r/hotel-pos-system/', img: ['pos.jpg', 2000, 1334], title: 'Hotel POS system: Scaling your hotel operations', text: 'This blog will tell you all you need to know about hotel POS software, including how the right system can help you optimise operations and scale your business.' },
       { path: '/r/hotel-price-monitoring/', img: ['price-monitoring.jpg', 885, 450], alt: 'hotel price monitoring on laptop', title: 'Hotel price monitoring: How to track hotel prices', text: 'Learn more about hotel price monitoring, why hotel price tracking is important for managers, and how hotels can easily monitor room prices.' },
