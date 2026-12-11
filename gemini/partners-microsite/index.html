@@ -62,14 +62,14 @@
 }
 .pm-hs-photo {
   position: absolute;
-  left: 4%;
-  bottom: 4%;
-  width: 82%;
+  left: 0%;
+  bottom: 1%;
+  width: 85%;
   height: auto;
   z-index: 2;
   display: block;
   pointer-events: none;
-  filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.14));
+  filter: drop-shadow(0 18px 34px rgba(15, 23, 42, 0.14));
 }
 .pm-hs-svg {
   position: absolute;
@@ -80,36 +80,51 @@
   overflow: visible;
   pointer-events: none;
 }
+/* Unclipped CSS drop-shadows + calm, longer animation loops (~9-10s) */
 @keyframes pmFloatA {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-5px); }
 }
 @keyframes pmFloatB {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(5px); }
 }
 @keyframes pmPulseRing {
-  0% { transform: scale(1); opacity: 0.7; }
-  70% { transform: scale(1.9); opacity: 0; }
-  100% { transform: scale(1.9); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.65; }
+  35% { transform: scale(2.0); opacity: 0; }
+  100% { transform: scale(2.0); opacity: 0; }
 }
-@keyframes pmDrawLine {
-  0% { stroke-dashoffset: 120; }
-  45%, 85% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 120; }
+@keyframes pmFlowDash {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
 }
-@keyframes pmBarFill {
-  0%, 100% { transform: scaleX(0.62); }
-  50% { transform: scaleX(1); }
+@keyframes pmRingDraw {
+  0% { stroke-dashoffset: 132; }
+  28%, 84% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 132; }
 }
-.pm-card-a { animation: pmFloatA 5.4s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
-.pm-card-b { animation: pmFloatB 6.2s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
-.pm-pulse { transform-box: fill-box; transform-origin: center; animation: pmPulseRing 2.6s ease-out infinite; }
-.pm-spark { stroke-dasharray: 120; stroke-dashoffset: 120; animation: pmDrawLine 4.6s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
-.pm-bar { transform-box: fill-box; transform-origin: left center; animation: pmBarFill 4.2s ease-in-out infinite; }
+@keyframes pmNodePop {
+  0%, 100% { transform: scale(1); }
+  12%, 22% { transform: scale(1.12); }
+  34% { transform: scale(1); }
+}
+.pm-card-a {
+  filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.13));
+  animation: pmFloatA 8.5s cubic-bezier(0.22, 0.68, 0, 1) infinite;
+}
+.pm-card-b {
+  filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.14));
+  animation: pmFloatB 9.6s cubic-bezier(0.22, 0.68, 0, 1) infinite;
+}
+.pm-pulse { transform-box: fill-box; transform-origin: center; animation: pmPulseRing 4.5s ease-out infinite; }
+.pm-flow { stroke-dasharray: 6 6; animation: pmFlowDash 3.6s linear infinite; }
+.pm-ring { stroke-dasharray: 132; stroke-dashoffset: 24; animation: pmRingDraw 10s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
+.pm-node-1 { transform-box: fill-box; transform-origin: center; animation: pmNodePop 9s ease-in-out 0.4s infinite; }
+.pm-node-2 { transform-box: fill-box; transform-origin: center; animation: pmNodePop 9s ease-in-out 2.2s infinite; }
+.pm-node-3 { transform-box: fill-box; transform-origin: center; animation: pmNodePop 9s ease-in-out 4.0s infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .pm-card-a, .pm-card-b, .pm-pulse, .pm-spark, .pm-bar { animation: none !important; }
-  .pm-spark { stroke-dashoffset: 0; }
+  .pm-card-a, .pm-card-b, .pm-pulse, .pm-flow, .pm-ring, .pm-node-1, .pm-node-2, .pm-node-3 { animation: none !important; }
+  .pm-ring { stroke-dashoffset: 24; }
 }
 
 /* Signature Partner Gradient Showcase (mirrors Figma Brand Assets 10110:37406) */
@@ -232,7 +247,7 @@
         src: PM_BASE + 'assets/partner-hero-etched.png',
         alt: 'Two hospitality technology partners shaking hands in a sunlit boutique hotel lobby'
       }),
-      // Layer 3: Bespoke animated product-like UI cards with subtle Partner gradient accents
+      // Layer 3: Two distinct, unclipped animated product-like UI cards (Card A pure Brand Blue network hub; Card B subtle Partner gradient ring)
       h('svg', { className: 'pm-hs-svg', viewBox: '0 0 600 560', fill: 'none', 'aria-hidden': 'true' },
         h('defs', null,
           h('linearGradient', { id: 'pmGrad', x1: '0', y1: '0', x2: '1', y2: '1' },
@@ -241,42 +256,57 @@
             h('stop', { offset: '100%', stopColor: '#F43F5E' })
           ),
           h('linearGradient', { id: 'pmGradSoft', x1: '0', y1: '0', x2: '1', y2: '1' },
-            h('stop', { offset: '0%', stopColor: '#EDE9FE' }),
+            h('stop', { offset: '0%', stopColor: '#F3E8FF' }),
             h('stop', { offset: '100%', stopColor: '#FFE4E6' })
-          ),
-          h('linearGradient', { id: 'pmBlue', x1: '0', y1: '0', x2: '1', y2: '0' },
-            h('stop', { offset: '0%', stopColor: '#006DFF' }),
-            h('stop', { offset: '100%', stopColor: '#8B5CF6' })
-          ),
-          h('filter', { id: 'pmShadow', x: '-20%', y: '-20%', width: '140%', height: '140%' },
-            h('feDropShadow', { dx: '0', dy: '12', stdDeviation: '14', floodColor: '#0F172A', floodOpacity: '0.14' })
           )
         ),
 
-        // Floating Card A (top-right): Clean Brand Blue Live Ecosystem Sync card (zero red/pink)
-        h('g', { className: 'pm-card-a', filter: 'url(#pmShadow)' },
-          h('rect', { x: '376', y: '24', width: '208', height: '94', rx: '16', fill: '#FFFFFF' }),
-          h('rect', { x: '376.5', y: '24.5', width: '207', height: '93', rx: '15.5', stroke: '#E2E8F0' }),
-          h('rect', { x: '392', y: '40', width: '36', height: '36', rx: '10', fill: '#EFF6FF' }),
-          h('path', { d: 'M404 58h12M410 52v12', stroke: '#006DFF', strokeWidth: '2.2', strokeLinecap: 'round' }),
-          h('circle', { className: 'pm-pulse', cx: '562', cy: '44', r: '5', fill: '#10B981' }),
-          h('circle', { cx: '562', cy: '44', r: '4', fill: '#10B981' }),
-          h('text', { x: '438', y: '55', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, '450+ channels'),
-          h('text', { x: '438', y: '72', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Live ecosystem sync'),
-          h('rect', { x: '392', y: '92', width: '176', height: '8', rx: '4', fill: '#F1F5F9' }),
-          h('rect', { className: 'pm-bar', x: '392', y: '92', width: '148', height: '8', rx: '4', fill: '#006DFF' })
+        // Floating Card A (top-right): Connected Partner Network Hub (pure SiteMinder Brand Blue — positioned cleanly above subject)
+        h('g', { transform: 'translate(14, -14)' },
+          h('g', { className: 'pm-card-a' },
+          h('rect', { x: '358', y: '22', width: '226', height: '112', rx: '18', fill: '#FFFFFF' }),
+          h('rect', { x: '358.5', y: '22.5', width: '225', height: '111', rx: '17.5', stroke: '#E2E8F0' }),
+          // Header row
+          h('text', { x: '376', y: '46', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '13', fontWeight: '600' }, 'Partner ecosystem'),
+          h('circle', { className: 'pm-pulse', cx: '562', cy: '42', r: '4.5', fill: '#10B981' }),
+          h('circle', { cx: '562', cy: '42', r: '3.5', fill: '#10B981' }),
+          // Animated dotted sync lines connecting 3 channel nodes to central SiteMinder hub
+          h('path', { className: 'pm-flow', d: 'M412 88 H452', stroke: '#93C5FD', strokeWidth: '2', strokeLinecap: 'round' }),
+          h('path', { className: 'pm-flow', d: 'M492 88 H532', stroke: '#93C5FD', strokeWidth: '2', strokeLinecap: 'round' }),
+          // Left node (PMS)
+          h('g', { className: 'pm-node-1' },
+            h('rect', { x: '376', y: '70', width: '36', height: '36', rx: '10', fill: '#EFF6FF', stroke: '#BFDBFE' }),
+            h('text', { x: '394', y: '92', textAnchor: 'middle', fill: '#1D4ED8', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11', fontWeight: '600' }, 'PMS')
+          ),
+          // Center hub (SiteMinder Blue)
+          h('g', { className: 'pm-node-2' },
+            h('rect', { x: '452', y: '66', width: '44', height: '44', rx: '12', fill: '#006DFF' }),
+            h('path', { d: 'M466 88h16M474 80v16', stroke: '#FFFFFF', strokeWidth: '2.4', strokeLinecap: 'round' })
+          ),
+          // Right node (450+ OTAs)
+          h('g', { className: 'pm-node-3' },
+            h('rect', { x: '532', y: '70', width: '36', height: '36', rx: '10', fill: '#EFF6FF', stroke: '#BFDBFE' }),
+            h('text', { x: '550', y: '92', textAnchor: 'middle', fill: '#1D4ED8', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11', fontWeight: '600' }, '450+')
+          ),
+          h('text', { x: '376', y: '123', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11.5' }, 'Real-time rates, inventory & bookings')
+          )
         ),
 
-        // Floating Card B (bottom-left): Only card carrying the subtle Partner violet-red accent
-        h('g', { className: 'pm-card-b', filter: 'url(#pmShadow)' },
-          h('rect', { x: '8', y: '422', width: '252', height: '104', rx: '18', fill: '#FFFFFF' }),
-          h('rect', { x: '8.5', y: '422.5', width: '251', height: '103', rx: '17.5', stroke: '#E2E8F0' }),
-          h('rect', { x: '22', y: '439', width: '38', height: '38', rx: '11', fill: 'url(#pmGradSoft)' }),
-          h('path', { d: 'M33 464l6-7 5 4 7-9', stroke: 'url(#pmGrad)', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' }),
-          h('text', { x: '72', y: '455', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, 'Partner growth'),
-          h('text', { x: '72', y: '473', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Reach · Strength · Insight'),
-          h('path', { d: 'M24 506 C62 506, 78 496, 114 498 C150 500, 174 486, 240 482', stroke: '#E2E8F0', strokeWidth: '2.8', strokeLinecap: 'round' }),
-          h('path', { className: 'pm-spark', d: 'M24 506 C62 506, 78 496, 114 498 C150 500, 174 486, 240 482', stroke: 'url(#pmBlue)', strokeWidth: '2.8', strokeLinecap: 'round' })
+        // Floating Card B (bottom-left): Only card carrying the subtle Partner violet-red accent (radial progress ring + metric)
+        h('g', { className: 'pm-card-b' },
+          h('rect', { x: '8', y: '426', width: '256', height: '98', rx: '18', fill: '#FFFFFF' }),
+          h('rect', { x: '8.5', y: '426.5', width: '255', height: '97', rx: '17.5', stroke: '#E2E8F0' }),
+          // Radial progress ring with Partner gradient stroke
+          h('circle', { cx: '52', cy: '475', r: '21', fill: 'url(#pmGradSoft)' }),
+          h('circle', { cx: '52', cy: '475', r: '21', stroke: '#F1F5F9', strokeWidth: '4' }),
+          h('circle', { className: 'pm-ring', cx: '52', cy: '475', r: '21', stroke: 'url(#pmGrad)', strokeWidth: '4', strokeLinecap: 'round', transform: 'rotate(-90 52 475)' }),
+          h('path', { d: 'M46 475l4 4 8-8', stroke: '#9333EA', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' }),
+          // Copy
+          h('text', { x: '88', y: '462', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '15', fontWeight: '600' }, '56,000+ hotels'),
+          h('text', { x: '88', y: '481', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12.5' }, 'Global partner reach'),
+          h('rect', { x: '88', y: '490', width: '108', height: '20', rx: '10', fill: '#F8FAFC', stroke: '#E2E8F0' }),
+          h('circle', { cx: '99', cy: '500', r: '3.5', fill: 'url(#pmGrad)' }),
+          h('text', { x: '108', y: '503.5', fill: '#334155', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11', fontWeight: '600' }, '150+ countries')
         )
       )
     );
