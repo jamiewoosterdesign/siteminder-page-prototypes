@@ -97,12 +97,14 @@
 /* Newsletter: envelope, rising issues, chart, notification */
 .bp-env-glow { position: absolute; left: 90px; top: 214px; width: 280px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--cyan-400) 45%, transparent), transparent); animation: bp-glow 4s ease-in-out infinite; }
 .bp-env-clip { position: absolute; left: 0; right: 0; top: 0; height: 250px; clip-path: inset(-300px -600px 0 -600px); } /* only the envelope's bottom edge clips (issues waiting below it); nothing is cut at the top or sides */
-/* Envelope (paper, opaque so waiting issues never show through): back panel with the open flap hinged on its top edge (behind the
-   issues); front pocket from the back's top corners down, cut in a V so an issue shows in the notch; folds as faint lines. */
-.bp-env-back { position: absolute; left: 120px; top: 146px; width: 220px; height: 104px; border-radius: 6px 6px 0 0; background: linear-gradient(var(--brand-100), var(--brand-200)); }
-.bp-env-flap { position: absolute; left: 0; bottom: 100%; width: 220px; height: 70px; margin-bottom: -1px; background: linear-gradient(to top, var(--brand-200), var(--brand-100)); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
-.bp-env-front { position: absolute; left: 120px; top: 146px; z-index: 5; width: 220px; height: 104px; background: linear-gradient(170deg, var(--base-white), var(--brand-50) 70%); clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px color-mix(in srgb, var(--brand-900) 25%, transparent)); }
-.bp-env-folds { position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), color-mix(in srgb, var(--brand-300) 55%, transparent) 50%, transparent calc(50% + 1px)) left bottom / 50% 62% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), color-mix(in srgb, var(--brand-300) 55%, transparent) 50%, transparent calc(50% + 1px)) right bottom / 50% 62% no-repeat; }
+/* Envelope (frosted glass): translucent back + flap behind the issues, glass front pocket in front of them (a waiting issue reads as a
+   soft blur through it). The pocket's V top and the flap are drawn as SVG so their edges get the same soft white rim as the glass. */
+.bp-env-back { position: absolute; left: 120px; top: 146px; width: 220px; height: 104px; border-radius: 10px 10px 0 0; background: color-mix(in srgb, var(--base-white) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--base-white) 18%, transparent); }
+.bp-env-flap { position: absolute; left: 0; bottom: 100%; width: 220px; height: 64px; margin-bottom: -1px; }
+.bp-env-flap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bp-env-front { position: absolute; left: 120px; top: 146px; z-index: 5; width: 220px; height: 104px; }
+.bp-env-front::before { content: ""; position: absolute; inset: 0; background: linear-gradient(175deg, color-mix(in srgb, var(--base-white) 26%, transparent), color-mix(in srgb, var(--cyan-200) 12%, transparent)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
+.bp-env-front svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .bp-env-badge { position: absolute; left: 106px; top: 132px; z-index: 7; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 13px; font: 600 12px/1 var(--font-body); color: var(--brand-950); background: var(--lime-300); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-300) 25%, transparent); animation: bp-badge 4s ease-in-out infinite; }
 .bp-issues { position: absolute; left: 170px; top: 40px; font-size: 8px; width: 15em; height: 20.8em; }
 .bp-issues .bp-cover { inset: 0; animation: bp-issue 12s cubic-bezier(.55, 0, .2, 1) infinite; }
@@ -281,9 +283,9 @@
               h('circle', { className: 'bp-dot', cx: 118, cy: 4, r: 3, style: { transformOrigin: '118px 4px' } }))),
           h('span', { className: 'bp-env-glow' }),
           h('div', { className: 'bp-env-clip' },
-            h('div', { className: 'bp-env-back' }, h('span', { className: 'bp-env-flap' })),
+            h('div', { className: 'bp-env-back' }, h('span', { className: 'bp-env-flap' }, h('svg', { viewBox: '0 0 220 64', preserveAspectRatio: 'none', fill: 'none' }, h('path', { d: 'M1 64 Q2 63 4 61 L104 4 Q110 1 116 4 L216 61 Q218 63 219 64', fill: 'color-mix(in srgb, white 7%, transparent)', stroke: 'color-mix(in srgb, white 24%, transparent)', strokeWidth: 1, strokeLinejoin: 'round' })))),
             h('div', { className: 'bp-issues' }, ISSUES.map(function (c, i) { return h(Cover, Object.assign({ key: i, sub: 'SiteMinder Newsletter' }, c)); })),
-            h('div', { className: 'bp-env-front' }, h('span', { className: 'bp-env-folds' }))),
+            h('div', { className: 'bp-env-front' }, h('svg', { viewBox: '0 0 220 104', preserveAspectRatio: 'none', fill: 'none' }, h('path', { d: 'M0.5 104 V2 Q0.5 0.5 2 1.3 L106 46.5 Q110 48.3 114 46.5 L218 1.3 Q219.5 0.5 219.5 2 V104', stroke: 'color-mix(in srgb, white 45%, transparent)', strokeWidth: 1, strokeLinejoin: 'round' }), h('path', { d: 'M1 103 L92 54 M219 103 L128 54', stroke: 'color-mix(in srgb, white 16%, transparent)', strokeWidth: 1, strokeLinecap: 'round' })))),
           h('b', { className: 'bp-env-badge' }, '+1'),
           h('span', { className: 'bp-pill bp-pill-n1 bp-glass' }, svg(IC.bell), 'New issue just landed'),
           h('span', { className: 'bp-pill bp-pill-n2 bp-glass' }, h('i'), 'Weekly · Free')))
