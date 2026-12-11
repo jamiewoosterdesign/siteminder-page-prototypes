@@ -33,9 +33,6 @@
 .post-toc ol { margin: 0; padding-left: var(--spacing-3xl); font-size: 16px; line-height: 22px; }
 .post-toc li { margin-bottom: var(--spacing-md); }
 
-.post-cta { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: var(--spacing-4xl); align-items: center; margin: var(--spacing-5xl) 0; padding: var(--spacing-4xl); border-radius: var(--radius-2xl); background: var(--bg-brand-solid); color: var(--text-white); }
-.post-cta-title { margin: 0 0 var(--spacing-lg); font: 400 24px/32px var(--font-display); color: var(--text-white); }
-.post-cta-text { margin: 0 0 var(--spacing-3xl); font-size: 16px; line-height: 22px; color: var(--text-white); }
 
 .post-closing { margin: var(--spacing-6xl) 0 var(--spacing-5xl); padding: var(--spacing-5xl) var(--spacing-4xl); border-radius: var(--radius-2xl); background: var(--bg-secondary); }
 .post-closing h2 { margin-top: 0; }
@@ -45,6 +42,7 @@
 .post-author strong { display: block; margin-bottom: var(--spacing-md); font-weight: 600; color: var(--text-primary); word-break: break-word; }
 .post-author p { margin: 0; }
 
+.post-icta { margin: var(--spacing-5xl) 0; }
 .post-aside { display: grid; gap: var(--spacing-3xl); }
 .post-cta-card { overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-3xl); background: var(--bg-primary); box-shadow: var(--shadow-xs); }
 .post-cta-card-art, .post-cta-card-art img { display: block; width: 100%; height: auto; }
@@ -66,8 +64,6 @@
   .post-body h2 { margin-top: var(--spacing-5xl); font-size: 26px; line-height: 34px; }
   .post-body h3 { font-size: 20px; line-height: 27px; }
   .post-toc, .post-closing { padding: var(--spacing-3xl) var(--spacing-xl); }
-  .post-cta { grid-template-columns: minmax(0, 1fr); padding: var(--spacing-3xl) var(--spacing-xl); }
-  .post-cta-media { max-width: 200px; }
   .post-aside { max-width: none; }
 }
 
@@ -143,16 +139,16 @@
     );
   }
 
+  /* Inline CTA: the kit InlineCta (Figma Inline CTA, glass type; concept 4424:23394). */
   function InlineCta() {
-    return h('div', { className: 'post-cta' },
-      h('div', null,
-        h('p', { className: 'post-cta-title' }, 'From described by AI to bookable through AI'),
-        h('p', { className: 'post-cta-text' }, 'Getting your content right makes AI describe you accurately. SiteMinder puts your live rates and real availability into the assistants themselves, so travellers can go from a recommendation to a confirmed reservation.'),
-        h(S.Button, { hierarchy: 'secondary', size: 'md', href: SM + '/ai-distribution/' }, 'Learn more')
-      ),
-      h('div', { className: 'post-cta-media' }, h(S.MediaFrame, { photo: IMG + 'cta-panel.png', size: 'card', ratio: '360 / 420', alt: '' }))
-    );
+    return h('div', { className: 'post-icta' },
+      h(S.InlineCta, {
+        title: 'From described by AI to bookable through AI',
+        text: 'Getting your content right makes AI describe you accurately. SiteMinder puts your live rates and real availability into the assistants themselves, so travellers can go from a recommendation to a confirmed reservation.',
+        action: { label: 'Learn more', href: SM + '/ai-distribution/' }
+      }));
   }
+
 
   function Closing() {
     return h('div', { className: 'post-closing' },
