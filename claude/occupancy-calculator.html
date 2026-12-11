@@ -14,17 +14,17 @@
 /* CUSTOM occ-calc: the occupancy-rate calculator (no calculator component in the kit). Inputs card + live result tile, built from kit InputField + tokens. */
 .occ-calc { background: var(--bg-primary); }
 .occ-calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4xl); align-items: stretch; max-width: 1146px; margin-inline: auto; }
-.occ-calc-card { background: var(--bg-primary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; gap: var(--spacing-3xl); }
-.occ-calc-card .sm-field { max-width: none; } /* fields fill the inputs card (InputField's 320px default left half the card empty at desktop) */
-.occ-calc-result { background: var(--panel-fill, var(--bg-brand-secondary)); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-3xl); }
-.occ-calc-result-text { margin: 0; font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: -0.02em; color: var(--text-primary); }
+.occ-calc-card { background: var(--bg-secondary); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; gap: var(--spacing-3xl); }
+.occ-calc-card .sm-field { max-width: 320px; } /* Figma: inputs keep the InputField's 320px width inside the grey card */
+.occ-calc-result { background: var(--gradient-panel-product); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); padding: var(--spacing-4xl); display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-3xl); }
+.occ-calc-result-text { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.02em; color: var(--text-primary); }
 .occ-calc-result-text strong { font-weight: 500; color: var(--text-brand-primary); }
 .occ-calc-bar { height: 10px; border-radius: var(--radius-full); background: var(--bg-tertiary); overflow: hidden; }
 .occ-calc-bar-fill { height: 100%; border-radius: var(--radius-full); background: var(--bg-brand-solid); transition: width 0.25s ease; }
 @media (max-width: 900px) { .occ-calc-grid { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .occ-calc-card, .occ-calc-result { padding: var(--spacing-3xl); }
-  .occ-calc-result-text { font-size: 26px; line-height: 34px; }
+  .occ-calc-result-text { font-size: 24px; line-height: 28px; }
 }
 
 /* CUSTOM occ-prose: long-form copy blocks between the kit sections (no prose / rich-text component in the kit). Kit tokens only. */
@@ -220,7 +220,7 @@
     action: { label: 'Free download', href: 'https://www.siteminder.com/downloads/hotel-metrics-formula-sheet/', icon: DOWNLOAD } });
 
   function PageContent() {
-    return h(S.Page, { brand: 'product' },
+    return h(S.Page, { brand: 'product', background: 'white' },
       h(S.PageHero, { layout: 'centered', title: 'Calculate your Hotel Occupancy Rate' }),
 
       h(Calculator),
