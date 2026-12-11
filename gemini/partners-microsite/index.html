@@ -11,25 +11,27 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Rounded Partner Gradient Hero Badge */
+/* Refined Rounded Partner Gradient Pill Badge (crisp white pill + subtle Partner gradient border) */
 .pm-hero-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px 6px 10px;
   border-radius: 999px;
-  background: var(--gradient-partner, linear-gradient(115deg, #8b5cf6 0%, #c026d3 45%, #e11d48 100%));
-  color: var(--text-white);
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    var(--gradient-partner, linear-gradient(115deg, #8b5cf6 0%, #c026d3 45%, #e11d48 100%)) border-box;
+  border: 1.5px solid transparent;
+  color: var(--text-primary);
   font: 600 13px/18px var(--font-body);
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.22);
+  letter-spacing: 0.01em;
 }
 .pm-hero-badge-dot {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--text-white);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+  background: var(--gradient-partner, linear-gradient(115deg, #8b5cf6 0%, #e11d48 100%));
 }
 
 /* Layered Animated Partner Hero Stage (H08 / H12 master style) */
@@ -102,12 +104,11 @@
 }
 .pm-card-a { animation: pmFloatA 5.4s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
 .pm-card-b { animation: pmFloatB 6.2s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
-.pm-card-c { animation: pmFloatA 4.8s cubic-bezier(0.22, 0.68, 0, 1) 0.8s infinite; }
 .pm-pulse { transform-box: fill-box; transform-origin: center; animation: pmPulseRing 2.6s ease-out infinite; }
 .pm-spark { stroke-dasharray: 120; stroke-dashoffset: 120; animation: pmDrawLine 4.6s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
 .pm-bar { transform-box: fill-box; transform-origin: left center; animation: pmBarFill 4.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .pm-card-a, .pm-card-b, .pm-card-c, .pm-pulse, .pm-spark, .pm-bar { animation: none !important; }
+  .pm-card-a, .pm-card-b, .pm-pulse, .pm-spark, .pm-bar { animation: none !important; }
   .pm-spark { stroke-dashoffset: 0; }
 }
 
@@ -252,44 +253,30 @@
           )
         ),
 
-        // Floating Card A (top-right): Live Ecosystem Sync card
+        // Floating Card A (top-right): Clean Brand Blue Live Ecosystem Sync card (zero red/pink)
         h('g', { className: 'pm-card-a', filter: 'url(#pmShadow)' },
           h('rect', { x: '376', y: '24', width: '208', height: '94', rx: '16', fill: '#FFFFFF' }),
           h('rect', { x: '376.5', y: '24.5', width: '207', height: '93', rx: '15.5', stroke: '#E2E8F0' }),
-          // Partner gradient icon tile
-          h('rect', { x: '392', y: '40', width: '36', height: '36', rx: '10', fill: 'url(#pmGrad)' }),
-          h('path', { d: 'M404 58h12M410 52v12', stroke: '#FFFFFF', strokeWidth: '2.2', strokeLinecap: 'round' }),
-          // Live pulse dot
+          h('rect', { x: '392', y: '40', width: '36', height: '36', rx: '10', fill: '#EFF6FF' }),
+          h('path', { d: 'M404 58h12M410 52v12', stroke: '#006DFF', strokeWidth: '2.2', strokeLinecap: 'round' }),
           h('circle', { className: 'pm-pulse', cx: '562', cy: '44', r: '5', fill: '#10B981' }),
           h('circle', { cx: '562', cy: '44', r: '4', fill: '#10B981' }),
           h('text', { x: '438', y: '55', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, '450+ channels'),
           h('text', { x: '438', y: '72', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Live ecosystem sync'),
-          // Animated sync bar
           h('rect', { x: '392', y: '92', width: '176', height: '8', rx: '4', fill: '#F1F5F9' }),
-          h('rect', { className: 'pm-bar', x: '392', y: '92', width: '148', height: '8', rx: '4', fill: 'url(#pmGrad)' })
+          h('rect', { className: 'pm-bar', x: '392', y: '92', width: '148', height: '8', rx: '4', fill: '#006DFF' })
         ),
 
-        // Floating Card B (bottom-left): Partner Growth & Performance sparkline card
+        // Floating Card B (bottom-left): Only card carrying the subtle Partner violet-red accent
         h('g', { className: 'pm-card-b', filter: 'url(#pmShadow)' },
-          h('rect', { x: '8', y: '418', width: '252', height: '106', rx: '18', fill: '#FFFFFF' }),
-          h('rect', { x: '8.5', y: '418.5', width: '251', height: '105', rx: '17.5', stroke: '#E2E8F0' }),
-          // Gradient accent pill bar at left edge
-          h('rect', { x: '22', y: '436', width: '40', height: '40', rx: '12', fill: 'url(#pmGradSoft)' }),
-          h('path', { d: 'M34 462l6-7 5 4 7-9', stroke: 'url(#pmGrad)', strokeWidth: '2.4', strokeLinecap: 'round', strokeLinejoin: 'round' }),
-          h('text', { x: '74', y: '452', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, 'Partner growth'),
-          h('text', { x: '74', y: '470', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Reach · Strength · Insight'),
-          // Sparkline track + animated curve
-          h('path', { d: 'M24 504 C62 504, 78 494, 114 496 C150 498, 174 484, 240 480', stroke: '#E2E8F0', strokeWidth: '3', strokeLinecap: 'round' }),
-          h('path', { className: 'pm-spark', d: 'M24 504 C62 504, 78 494, 114 496 C150 498, 174 484, 240 480', stroke: 'url(#pmBlue)', strokeWidth: '3', strokeLinecap: 'round' })
-        ),
-
-        // Floating Chip C (mid-right): Certified Partner pill
-        h('g', { className: 'pm-card-c', filter: 'url(#pmShadow)' },
-          h('rect', { x: '414', y: '348', width: '174', height: '48', rx: '24', fill: '#FFFFFF' }),
-          h('rect', { x: '414.5', y: '348.5', width: '173', height: '47', rx: '23.5', stroke: 'url(#pmGrad)', strokeWidth: '1.5' }),
-          h('circle', { cx: '438', cy: '372', r: '12', fill: 'url(#pmGrad)' }),
-          h('path', { d: 'M433 372l3.5 3.5 6.5-7', stroke: '#FFFFFF', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' }),
-          h('text', { x: '458', y: '376', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '13', fontWeight: '600' }, 'Certified Partner')
+          h('rect', { x: '8', y: '422', width: '252', height: '104', rx: '18', fill: '#FFFFFF' }),
+          h('rect', { x: '8.5', y: '422.5', width: '251', height: '103', rx: '17.5', stroke: '#E2E8F0' }),
+          h('rect', { x: '22', y: '439', width: '38', height: '38', rx: '11', fill: 'url(#pmGradSoft)' }),
+          h('path', { d: 'M33 464l6-7 5 4 7-9', stroke: 'url(#pmGrad)', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' }),
+          h('text', { x: '72', y: '455', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, 'Partner growth'),
+          h('text', { x: '72', y: '473', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Reach · Strength · Insight'),
+          h('path', { d: 'M24 506 C62 506, 78 496, 114 498 C150 500, 174 486, 240 482', stroke: '#E2E8F0', strokeWidth: '2.8', strokeLinecap: 'round' }),
+          h('path', { className: 'pm-spark', d: 'M24 506 C62 506, 78 496, 114 498 C150 500, 174 486, 240 482', stroke: 'url(#pmBlue)', strokeWidth: '2.8', strokeLinecap: 'round' })
         )
       )
     );
