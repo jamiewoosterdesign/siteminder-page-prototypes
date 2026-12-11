@@ -66,6 +66,11 @@
   .post-cta-media { max-width: 200px; }
   .post-aside { max-width: none; }
 }
+
+/* CUSTOM: related-articles grid. PostCard never sets its own width; Figma 3-up = 366 + 24 gap at 1440. */
+.post-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); }
+@media (max-width: 1100px) { .post-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .post-related-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -284,12 +289,9 @@
     );
   }
 
+  // Related articles: kit PostCard (Figma Card post, Type=Blog, Vertical). The whole card is one link.
   function related(href, img, title, text) {
-    return {
-      media: h(S.MediaFrame, { photo: IMG + img, size: 'card', ratio: '885 / 400', alt: '' }),
-      title: h('a', { href: href, style: { color: 'inherit', textDecoration: 'none' } }, title),
-      text: h(React.Fragment, null, text, ' ', h('a', { className: 'sm-text-link', href: href, 'aria-label': 'Read more: ' + title }, 'Read more'))
-    };
+    return h(S.PostCard, { key: href, href: href, image: IMG + img, imageAlt: '', title: title, text: text });
   }
 
   var CATS = [
@@ -312,14 +314,16 @@
       }),
       h(S.SubNav, { label: 'Resource categories', items: CATS }),
       h(Article),
-      h(S.MediaCards, {
-        title: 'Other articles from the Resource Centre',
-        items: [
+      h('section', { className: 'post-related sm-pad-80' },
+        h('div', { className: 'sm-container' },
+          h('div', { className: 'sm-sec-head' }, h('h2', null, 'Other articles from the Resource Centre')),
+          h('div', { className: 'post-related-grid' },
           related(SM + '/r/hotel-hacienda-la-venta/', 'related-hacienda-la-venta.png', 'Hotel Hacienda La Venta increases daily bookings and adopts data-based revenue strategy after implementing SiteMinder’s platform', 'Learn how Hotel Hacienda La Venta in Querétaro generated 90+ bookings in four months with SiteMinder GDS and moved to data-based pricing across more channels.'),
           related(SM + '/r/hotel-success-stories-by-city/', 'related-success-stories.jpg', 'SiteMinder hotel success stories in 80+ cities worldwide', 'See how 100+ hotels across 80+ cities grew bookings, revenue and efficiency with SiteMinder. Real success stories, organised by country.'),
           related(SM + '/r/ai-hotel-booking-distribution/', 'related-how-ai-books-hotels.jpg', 'How AI books hotels: A guide for hotel operators', 'Discover how AI books hotels, and how SiteMinder\'s Channels Plus MCP and Direct Booking MCP put your live rates in front of travellers using AI.')
-        ]
-      }),
+          )
+        )
+      ),
       // Closing banner: kit CtaBand with its default actions (Get started + Watch demo), replacing the old navy promo band.
       h(S.CtaBand, {
         title: 'Every room filled with precision, revenue and the ideal guest.',

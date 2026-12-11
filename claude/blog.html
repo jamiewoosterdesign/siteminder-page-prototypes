@@ -10,10 +10,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* CUSTOM: blog-posts — article card grid (category Badge + title + excerpt + Read more).
-   Kit ArticleCards has no excerpt / read-more per card and crops every image to 424/270 (featured 16/10),
-   which cuts the text baked into the live feature images (e.g. "Exploring the frontier of AI...").
-   Cards use one media box ratio so rows line up; graphics with baked-in text are contained, photos fill. */
+/* CUSTOM: blog-posts — section shell only: banner video, linked category heading and the card grid.
+   Each card is the kit PostCard (Figma Card post, Type=Blog, Vertical) with its category badge. */
 .blog-posts { font-family: var(--font-body); }
 .blog-posts + .blog-posts { padding-top: 0 !important; }
 .blog-posts-title { margin: 0 0 var(--spacing-4xl); font: 400 44px/56px var(--font-display); color: var(--text-primary); }
@@ -22,18 +20,6 @@
 .blog-posts-title img { display: inline-block; width: 24px; height: 24px; margin-left: var(--spacing-md); vertical-align: middle; }
 .blog-posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
 .blog-posts-grid.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.blog-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-.blog-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-.blog-card:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
-.blog-card-media { display: block; aspect-ratio: 885 / 340; overflow: hidden; background: var(--bg-secondary); border-bottom: 1px solid var(--border-secondary); }
-.blog-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; } /* cover for every thumbnail: the 885x360 PNGs are full-bleed photos, so contain left bg-secondary bars at the sides */
-.blog-card-badge { display: flex; }
-.blog-card-copy { display: flex; flex-direction: column; flex: 1; gap: var(--spacing-lg); padding: var(--spacing-3xl); }
-.blog-card h3 { margin: 0; font: 500 22px/30px var(--font-display); color: var(--text-primary); }
-.blog-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
-.blog-card-more { margin-top: auto; display: inline-flex; align-items: center; gap: var(--spacing-xs); font-size: 16px; line-height: 24px; color: var(--text-link); }
-.blog-card-more img { width: 16px; height: 16px; }
-.blog-card:hover .blog-card-more { text-decoration: underline; }
 /* Inside blog-posts: the live page's linked banner videos (copy baked into the video), shown at their own ratio. */
 .blog-banner { display: block; margin-bottom: var(--section-pad); border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-secondary); }
 .blog-banner video { display: block; width: 100%; height: auto; }
@@ -41,9 +27,7 @@
 @media (max-width: 760px) {
   .blog-posts-title { font-size: 32px; line-height: 40px; margin-bottom: var(--spacing-3xl); }
   .blog-posts-grid, .blog-posts-grid.is-2 { grid-template-columns: 1fr; }
-  .blog-card-copy { padding: var(--spacing-2xl); }
   .blog-banner { margin-bottom: var(--section-pad-mobile); }
-  .blog-card h3 { font-size: 20px; line-height: 28px; }
 }
 </style>
 </head>
@@ -75,14 +59,8 @@
 
   function Card(a) {
     return h('li', null,
-      h('a', { className: 'blog-card', href: link(a.path) },
-        a.img ? h('span', { className: 'blog-card-media' },
-          h('img', { src: IMG(a.img[0]), width: a.img[1], height: a.img[2], alt: a.alt || '', loading: 'lazy' })) : null,
-        h('span', { className: 'blog-card-copy' },
-          a.cat ? h('span', { className: 'blog-card-badge' }, h(S.Badge, { color: 'brand', size: 'sm' }, a.cat)) : null,
-          h('h3', null, a.title),
-          h('p', null, a.text),
-          h('span', { className: 'blog-card-more' }, 'Read more', h('img', { src: CHEV, alt: '', 'aria-hidden': 'true' })))));
+      h(S.PostCard, { href: link(a.path), category: a.cat, title: a.title, text: a.text,
+        media: a.img ? h('img', { src: IMG(a.img[0]), width: a.img[1], height: a.img[2], alt: a.alt || '', loading: 'lazy' }) : null }));
   }
 
   function Posts(p) {

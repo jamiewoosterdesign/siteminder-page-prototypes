@@ -10,33 +10,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-/* Custom section: download card grid. ArticleCards has no description text and crops images to 424/270;
-   MediaCards crops to 424x250 and takes no href. Download banners carry baked-in text (~2.6:1), so they
-   are shown at their own aspect ratio here. Mirrors the live layout: 4 featured cards 2-up, then the rest as
-   image-left rows. Built from kit tokens, sm-container and sm-text-link. */
-.dl-list { padding-block: var(--spacing-7xl) 0; font-family: var(--font-body); }
-.dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
-.dl-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-.dl-card:hover { transform: translateY(-2px); box-shadow: var(--elevation-2-card); }
-.dl-card:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
-.dl-card img { display: block; width: 100%; height: auto; }
-.dl-card-copy { display: flex; flex: 1; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-3xl); }
-.dl-card h3 { margin: 0; font: 400 24px/32px var(--font-display); color: var(--text-primary); }
-.dl-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
-.dl-card .sm-text-link { margin-top: auto; }
-.dl-card:hover h3 { text-decoration: underline; }
+/* Page layout only: the cards are kit PostCard (type="download"). Mirrors the live layout and Figma: 4 featured
+   cards 2-up (Vertical), then the rest one per row (Horizontal; stacks image-on-top at 760px and below). */
+.dl-list { padding-block: var(--spacing-7xl) 0; }
+.dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
 .dl-rows { display: flex; flex-direction: column; gap: var(--spacing-3xl); margin: var(--spacing-3xl) 0 0; padding: 0; list-style: none; }
-.dl-rows .dl-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
-.dl-rows .dl-card img { width: calc(100% - var(--spacing-3xl)); margin-left: var(--spacing-3xl); border-radius: var(--radius-md); }
 .dl-pager { display: flex; justify-content: center; margin-top: var(--spacing-7xl); }
 
 @media (max-width: 760px) {
   .dl-list { padding-block: var(--spacing-4xl) 0; }
-  .dl-grid { grid-template-columns: 1fr; }
-  .dl-rows .dl-card { grid-template-columns: 1fr; }
-  .dl-rows .dl-card img { width: 100%; margin-left: 0; border-radius: 0; }
-  .dl-card-copy { padding: var(--spacing-2xl); }
-  .dl-card h3 { font-size: 20px; line-height: 30px; }
+  .dl-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -61,7 +44,6 @@
     '/events/fitur-2027/': '/claude/event-fitur-2027.html'
   };
   S.setLinkResolver(function (path) { if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/claude/') === 0) return path; return LOCAL[path] || ('https://www.siteminder.com' + path); });
-  var link = function (path) { return LOCAL[path] || ('https://www.siteminder.com' + path); };
 
   var IMG = '/claude/media/downloads/';
   var ITEMS = [
@@ -83,22 +65,18 @@
   ];
   var SIZES = { 'boutique-distribution-check.png': [1770, 680], 'concert-playbook.png': [1770, 680], 'ctr-groups-chains.png': [1770, 680], 'ctr-parks-camps.png': [1770, 680], 'response-gaps.png': [2655, 1020], 'roi-tip-sheet.png': [1200, 460], 'ai-prompts-ebook.png': [885, 339] };
 
-  function card(it, i) {
+  function card(it, i, orientation) {
     var wh = SIZES[it.img] || [885, 340];
     return h('li', { key: i },
-            h('a', { className: 'dl-card', href: link(it.path) },
-              h('img', { src: IMG + it.img, alt: '', width: wh[0], height: wh[1], loading: i < 4 ? 'eager' : 'lazy' }),
-              h('div', { className: 'dl-card-copy' },
-                h('h3', null, it.title),
-                h('p', null, it.text),
-                h('span', { className: 'sm-text-link' }, 'Read more'))));
+      h(S.PostCard, { type: 'download', orientation: orientation, href: it.path, title: it.title, text: it.text,
+        media: h('img', { src: IMG + it.img, alt: '', width: wh[0], height: wh[1], loading: i < 4 ? 'eager' : 'lazy' }) }));
   }
 
   function DownloadList() {
     return h('section', { className: 'dl-list' },
       h('div', { className: 'sm-container' },
-        h('ul', { className: 'dl-grid' }, ITEMS.slice(0, 4).map(card)),
-        h('ul', { className: 'dl-rows' }, ITEMS.slice(4).map(function (it, i) { return card(it, i + 4); })),
+        h('ul', { className: 'dl-grid' }, ITEMS.slice(0, 4).map(function (it, i) { return card(it, i, 'vertical'); })),
+        h('ul', { className: 'dl-rows' }, ITEMS.slice(4).map(function (it, i) { return card(it, i + 4, 'horizontal'); })),
         h('div', { className: 'dl-pager' },
           h(S.Pagination, { page: 1, total: 5, label: 'Downloads pages', onChange: function (n) { if (n > 1) window.location.href = 'https://www.siteminder.com/downloads/page/' + n + '/'; } }))));
   }
