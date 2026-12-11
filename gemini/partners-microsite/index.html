@@ -296,12 +296,14 @@
   }
 
   function PageContent() {
-    return h(S.Page, { brand: 'corporate', partner: true },
-
-      h(S.AnnouncementBar, {
+    return h(S.Page, {
+      brand: 'corporate',
+      partner: true,
+      announcement: h(S.AnnouncementBar, {
         text: 'SiteMinder Partner Awards & Q1 Ecosystem Sessions — see what’s coming up for partners.',
-        link: { label: 'Explore events', href: PM_BASE + 'resources-events.html#events' }
-      }),
+        link: { label: 'Explore events →', href: PM_BASE + 'resources-events.html#events' }
+      })
+    },
 
       h(S.SubNav, PARTNER_NAV),
 
