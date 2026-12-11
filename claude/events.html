@@ -10,8 +10,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
-  /* Events list sits on plain white: only the hero keeps the kit's blue page-top fade. */
-  .ev-list { background: var(--base-white); }
+  /* The event list sits on the page-top fade (no white band under the hero). */
+  .sm-page .ev-list { background: none; }
   /* Event banners have their own frame and rounded panels baked in: show them square, no second radius. */
   .ev-banner.sm-media { border-radius: 0; }
 </style>
