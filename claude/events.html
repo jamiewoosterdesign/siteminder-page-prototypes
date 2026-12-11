@@ -14,6 +14,7 @@
   .sm-page .ev-list { background: none; }
   /* Event banners have their own frame and rounded panels baked in: show them square, no second radius. */
   .ev-banner.sm-media { border-radius: 0; }
+  html body .sm-btn.sm-btn.ev-read { align-self: flex-start; min-height: 0; padding: 0; gap: 4px; text-decoration: none; border-radius: var(--radius-xs); } .ev-read .sm-icon { color: var(--fg-brand-primary); } /* Read more: link-colour button with chevron, no padding (as PostCard) */
 </style>
 </head>
 <body>
@@ -58,7 +59,7 @@
           title: h('a', { href: e.href, style: { color: 'inherit', textDecoration: 'none' } }, e.title),
           text: h(React.Fragment, null,
             h('time', null, e.date), h('br'), e.place, h('br'),
-            h('a', { className: 'sm-text-link', href: e.href }, 'Read more', h('span', { 'aria-hidden': 'true' }, ' →')))
+            /* Read more: the kit link-colour button with the chevron-right (as PostCard), never an arrow */ h('a', { className: 'sm-btn sm-btn-md sm-btn-link-color ev-read', href: e.href }, 'Read more', h('span', { className: 'sm-icon' }, h('svg', { viewBox: '0 0 24 24', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': 'true', focusable: 'false' }, h('path', { d: 'M8.29 5.29a1 1 0 0 1 1.42 0l6 6a1 1 0 0 1 0 1.42l-6 6a1 1 0 0 1-1.42-1.42L13.59 12 8.29 6.71a1 1 0 0 1 0-1.42Z' })))))
         };
       }) })
     );
