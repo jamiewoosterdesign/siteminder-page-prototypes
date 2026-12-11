@@ -96,12 +96,14 @@
 
 /* Newsletter: envelope, rising issues, chart, notification */
 .bp-env-glow { position: absolute; left: 90px; top: 214px; width: 280px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--cyan-400) 45%, transparent), transparent); animation: bp-glow 4s ease-in-out infinite; }
-.bp-env-clip { position: absolute; left: 0; right: 0; top: 0; height: 250px; overflow: hidden; }
-.bp-env-back { position: absolute; left: 120px; top: 146px; width: 220px; height: 104px; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--base-white) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--base-white) 18%, transparent); }
-.bp-env-back svg { position: absolute; left: 0; bottom: 100%; width: 220px; height: 54px; margin-bottom: -1px; }
-.bp-env-front { position: absolute; left: 120px; top: 168px; z-index: 5; width: 220px; height: 82px; border-radius: 6px 6px 0 0; }
-.bp-env-front svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bp-env-front b { position: absolute; right: -10px; top: -12px; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 13px; font: 600 12px/1 var(--font-body); color: var(--brand-950); background: var(--lime-300); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-300) 25%, transparent); animation: bp-badge 4s ease-in-out infinite; }
+.bp-env-clip { position: absolute; left: 0; right: 0; top: 0; height: 250px; clip-path: inset(-300px -600px 0 -600px); } /* only the envelope's bottom edge clips (issues waiting below it); nothing is cut at the top or sides */
+/* Envelope (paper, opaque so waiting issues never show through): back panel with the open flap hinged on its top edge (behind the
+   issues); front pocket from the back's top corners down, cut in a V so an issue shows in the notch; folds as faint lines. */
+.bp-env-back { position: absolute; left: 120px; top: 146px; width: 220px; height: 104px; border-radius: 6px 6px 0 0; background: linear-gradient(var(--brand-100), var(--brand-200)); }
+.bp-env-flap { position: absolute; left: 0; bottom: 100%; width: 220px; height: 70px; margin-bottom: -1px; background: linear-gradient(to top, var(--brand-200), var(--brand-100)); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.bp-env-front { position: absolute; left: 120px; top: 146px; z-index: 5; width: 220px; height: 104px; background: linear-gradient(170deg, var(--base-white), var(--brand-50) 70%); clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 3px color-mix(in srgb, var(--brand-900) 25%, transparent)); }
+.bp-env-folds { position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), color-mix(in srgb, var(--brand-300) 55%, transparent) 50%, transparent calc(50% + 1px)) left bottom / 50% 62% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), color-mix(in srgb, var(--brand-300) 55%, transparent) 50%, transparent calc(50% + 1px)) right bottom / 50% 62% no-repeat; }
+.bp-env-badge { position: absolute; left: 106px; top: 132px; z-index: 7; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 13px; font: 600 12px/1 var(--font-body); color: var(--brand-950); background: var(--lime-300); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-300) 25%, transparent); animation: bp-badge 4s ease-in-out infinite; }
 .bp-issues { position: absolute; left: 170px; top: 40px; font-size: 8px; width: 15em; height: 20.8em; }
 .bp-issues .bp-cover { inset: 0; animation: bp-issue 12s cubic-bezier(.55, 0, .2, 1) infinite; }
 .bp-issues .bp-cover::after { animation: bp-shine-issue 12s ease-in-out infinite; animation-delay: inherit; }
@@ -153,12 +155,14 @@
 /* Newsletter: each issue waits inside the envelope, rises 0-12%, holds, lands on the pile at 33%, sinks under the next one, fades. */
 @keyframes bp-issue {
   0% { transform: translate(0, 112px) rotate(0) scale(1); opacity: 1; z-index: 2; }
-  13% { transform: translate(0, -30px) rotate(0) scale(1); }
-  18%, 22% { transform: translate(0, -24px) rotate(-1deg) scale(1); }
-  27% { transform: translate(120px, -6px) rotate(11deg) scale(.8); z-index: 3; }
-  33.3%, 60% { transform: translate(186px, 46px) rotate(8deg) scale(.66); opacity: 1; z-index: 3; }
-  61% { z-index: 2; }
-  66.7% { transform: translate(190px, 50px) rotate(5deg) scale(.64); opacity: 1; z-index: 2; }
+  13% { transform: translate(0, -30px) rotate(0) scale(1); z-index: 2; }
+  17%, 21% { transform: translate(0, -24px) rotate(-1deg) scale(1); z-index: 2; }
+  24.5% { transform: translate(0, -40px) rotate(0) scale(.9); z-index: 2; }
+  25% { z-index: 6; }
+  29% { transform: translate(118px, -22px) rotate(10deg) scale(.78); z-index: 6; }
+  33.3%, 60% { transform: translate(186px, 46px) rotate(8deg) scale(.66); opacity: 1; z-index: 6; }
+  61% { z-index: 4; }
+  66.7% { transform: translate(190px, 50px) rotate(5deg) scale(.64); opacity: 1; z-index: 4; }
   76% { transform: translate(200px, 66px) rotate(2deg) scale(.6); opacity: 0; z-index: 1; }
   77%, 97% { transform: translate(0, 112px) rotate(0) scale(1); opacity: 0; z-index: 1; }
   100% { transform: translate(0, 112px) rotate(0) scale(1); opacity: 1; z-index: 2; }
@@ -172,7 +176,7 @@
 @keyframes bp-dot { 0%, 40% { opacity: 0; transform: scale(0); } 50%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .blog-promo *, .blog-promo *::before, .blog-promo *::after { animation: none !important; }
-  .bp-pill, .bp-env-front b { opacity: 1; }
+  .bp-pill, .bp-env-badge { opacity: 1; }
   .bp-spark { opacity: .6; }
 }
 @media (max-width: 1100px) { .bp-stage { transform: scale(.8); } .bp-pill-g3, .bp-chart { display: none; } }
@@ -236,15 +240,18 @@
     book: ['M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z', 'M4 19V5'],
     chart: ['M4 20V10M10 20V4M16 20v-7M22 20H2']
   };
+  /* Real content only. Guides = live siteminder.com/downloads/ items (title + the photo half of their own featured image);
+     newsletter issues = live blog articles (title + featured image). No invented titles, numbers or page counts. */
+  var DL = function (f) { return '/claude/media/downloads/' + f; };
   var GUIDES = [
-    { title: 'Revenue management guide', img: 'lounge@1x.webp' },
-    { title: 'Hotel distribution 101', img: 'pool-villa@1x.webp' },
-    { title: 'Direct booking playbook', img: 'coastal-resort@1x.webp' }
+    { title: 'Changing Traveller Report 2026', src: DL('ctr-groups-chains.png'), pos: '78% 50%' },
+    { title: 'Concert events playbook', src: DL('concert-playbook.png'), pos: '86% 50%' },
+    { title: 'Hotel wedding revenue playbook 2026-27', src: DL('wedding-playbook.jpg'), pos: '90% 50%' }
   ];
   var ISSUES = [
-    { title: '5 revenue trends for 2027', img: 'bathroom@1x.webp' },
-    { title: 'How AI is changing booking', img: 'coastal-resort@1x.webp' },
-    { title: 'Midweek occupancy playbook', img: 'lounge@1x.webp' }
+    { title: 'How AI books hotels', src: IMG('latest-ai-books.jpg'), pos: '50% 40%' },
+    { title: 'Hotel success stories in 80+ cities', src: IMG('latest-success-stories.jpg'), pos: '50% 40%' },
+    { title: 'Travel wholesalers: Complete guide for hotels', src: IMG('wholesalers.jpg'), pos: '50% 50%' }
   ];
   /* Sparkles: [left %, top %, star?, duration s, delay s] — hand-scattered so nothing lines up. */
   var SPARKS = [[52, 18, 0, 4.2, -1.3], [61, 72, 1, 6.1, -3.7], [69, 12, 0, 3.6, -0.4], [74, 86, 0, 5.3, -2.2], [83, 22, 1, 7.4, -5.1], [91, 64, 0, 4.8, -0.9], [96, 14, 0, 5.9, -4.4], [57, 48, 0, 6.7, -2.9], [87, 44, 0, 3.9, -1.8], [44, 82, 0, 5.6, -3.1], [35, 10, 1, 8.2, -6.3], [78, 58, 0, 4.4, -2.6]];
@@ -257,7 +264,7 @@
   function Cover(c) {
     return h('div', { className: 'bp-cover' },
       h('img', { className: 'bp-cover-logo', src: S.assets.logo, alt: '' }),
-      h('div', { className: 'bp-cover-photo' }, h('img', { src: M(c.img), alt: '' })),
+      h('div', { className: 'bp-cover-photo' }, h('img', { src: c.src, alt: '', style: { objectPosition: c.pos } })),
       h('div', { className: 'bp-cover-block' }, h('strong', null, c.title), h('small', null, c.sub)),
       h('div', { className: 'bp-cover-foot' }, 'siteminder.com'),
       h('span', { className: 'bp-cover-dim' }));
@@ -266,7 +273,7 @@
     var news = b.kind === 'news';
     var art = news
       ? h('div', { className: 'blog-promo-art', 'aria-hidden': 'true' }, h('div', { className: 'bp-stage' },
-          h('div', { className: 'bp-chart bp-glass' }, h('span', null, 'Direct bookings'), h('strong', null, '+18%', h('em', null, 'this month')),
+          h('div', { className: 'bp-chart bp-glass' }, h('span', null, 'This week'), h('strong', null, 'Industry trends'),
             h('svg', { viewBox: '0 0 120 34', preserveAspectRatio: 'none' },
               h('defs', null, h('linearGradient', { id: 'bp-area', x1: 0, y1: 0, x2: 0, y2: 1 }, h('stop', { offset: 0, stopColor: 'var(--cyan-300)', stopOpacity: .35 }), h('stop', { offset: 1, stopColor: 'var(--cyan-300)', stopOpacity: 0 }))),
               h('path', { className: 'bp-area', d: 'M0 30 L18 24 L34 27 L52 17 L70 20 L88 9 L104 12 L118 4 L118 34 L0 34 Z' }),
@@ -274,20 +281,18 @@
               h('circle', { className: 'bp-dot', cx: 118, cy: 4, r: 3, style: { transformOrigin: '118px 4px' } }))),
           h('span', { className: 'bp-env-glow' }),
           h('div', { className: 'bp-env-clip' },
-            h('div', { className: 'bp-env-back' }, h('svg', { viewBox: '0 0 220 54', fill: 'none' },
-              h('path', { d: 'M1 54 L110 2 L219 54', fill: 'color-mix(in srgb, white 6%, transparent)', stroke: 'color-mix(in srgb, white 22%, transparent)', strokeWidth: 1, strokeLinejoin: 'round' }))),
-            h('div', { className: 'bp-issues' }, ISSUES.map(function (c, i) { return h(Cover, Object.assign({ key: i, sub: 'Newsletter · Issue ' + (48 + i) }, c)); })),
-            h('div', { className: 'bp-env-front bp-glass' },
-              h('svg', { viewBox: '0 0 220 82', preserveAspectRatio: 'none', fill: 'none' }, h('path', { d: 'M1 1 L110 52 L219 1', stroke: 'color-mix(in srgb, white 30%, transparent)', strokeWidth: 1 }), h('path', { d: 'M1 81 L84 40 M219 81 L136 40', stroke: 'color-mix(in srgb, white 16%, transparent)', strokeWidth: 1 })),
-              h('b', null, '+1'))),
+            h('div', { className: 'bp-env-back' }, h('span', { className: 'bp-env-flap' })),
+            h('div', { className: 'bp-issues' }, ISSUES.map(function (c, i) { return h(Cover, Object.assign({ key: i, sub: 'SiteMinder Newsletter' }, c)); })),
+            h('div', { className: 'bp-env-front' }, h('span', { className: 'bp-env-folds' }))),
+          h('b', { className: 'bp-env-badge' }, '+1'),
           h('span', { className: 'bp-pill bp-pill-n1 bp-glass' }, svg(IC.bell), 'New issue just landed'),
           h('span', { className: 'bp-pill bp-pill-n2 bp-glass' }, h('i'), 'Weekly · Free')))
       : h('div', { className: 'blog-promo-art', 'aria-hidden': 'true' }, h('div', { className: 'bp-stage' },
           h('span', { className: 'bp-deck-shadow' }),
-          h('div', { className: 'bp-deck' }, GUIDES.map(function (c, i) { return h(Cover, Object.assign({ key: i, sub: 'Free guide · 2026' }, c)); })),
-          h('span', { className: 'bp-pill bp-pill-g1 bp-glass' }, h('i'), 'PDF · 24 pages'),
+          h('div', { className: 'bp-deck' }, GUIDES.map(function (c, i) { return h(Cover, Object.assign({ key: i, sub: 'Free download' }, c)); })),
+          h('span', { className: 'bp-pill bp-pill-g1 bp-glass' }, h('i'), 'Free downloads'),
           h('span', { className: 'bp-pill bp-pill-g2 bp-glass' }, svg(IC.book), 'By hotel experts'),
-          h('span', { className: 'bp-pill bp-pill-g3 bp-glass' }, svg(IC.spark), 'New for 2026')));
+          h('span', { className: 'bp-pill bp-pill-g3 bp-glass' }, svg(IC.spark), 'Reports and playbooks')));
     return h('div', { className: 'blog-promo ' + (news ? 'blog-promo-news' : 'blog-promo-guides') },
       h(Fx),
       h('a', { className: 'blog-promo-link', href: b.href, tabIndex: -1, 'aria-hidden': 'true' }),
