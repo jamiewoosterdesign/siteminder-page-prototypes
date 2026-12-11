@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ways to Partner | SiteMinder Partners</title>
+<meta name="description" content="Build, implement, refer or resell. Explore how your expertise can open new opportunities for your business and help hoteliers thrive.">
+<!-- SiteMinder UI kit. Keep these four tags exactly as they are: one stylesheet, React, ReactDOM, one script. -->
+<link rel="stylesheet" href="https://siteminder-ui-kit-26.vercel.app/kit/smui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<style>
+.pm-sec { background: var(--bg-primary); font-family: var(--font-body); }
+.pm-sec-tint { background: var(--bg-secondary); font-family: var(--font-body); }
+.pm-head { max-width: 760px; margin-bottom: var(--spacing-5xl); display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); }
+.pm-head h2 { margin: 0; font: 400 40px/48px var(--font-display); letter-spacing: -0.02em; color: var(--text-primary); }
+.pm-head p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-tertiary); }
+
+.pm-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-2xl); }
+.pm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); }
+
+.pm-card { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); text-decoration: none; color: inherit; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.pm-card:hover { transform: translateY(-2px); box-shadow: var(--elevation-2-card); border-color: var(--partner-red-300, var(--border-brand)); }
+.pm-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pm-card h3 { margin: 0; font: 400 22px/30px var(--font-display); color: var(--text-primary); }
+.pm-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); flex: 1; }
+
+.pm-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 500 12px/16px var(--font-body); background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-secondary); }
+.pm-pill-partner { background: color-mix(in srgb, var(--partner-red-500, #e11d48) 10%, white); color: var(--partner-red-700, #be123c); border-color: color-mix(in srgb, var(--partner-red-500, #e11d48) 25%, white); }
+.pm-pill-gated { background: color-mix(in srgb, var(--partner-violet-600, #7c3aed) 10%, white); color: var(--partner-violet-700, #6d28d9); border-color: color-mix(in srgb, var(--partner-violet-600, #7c3aed) 25%, white); }
+.pm-pill-ext { background: var(--bg-brand-secondary); color: var(--text-brand-secondary); border-color: var(--border-secondary); }
+
+.pm-route-panel { scroll-margin-top: 100px; padding: var(--spacing-5xl); border-radius: var(--radius-2xl); border: 1px solid var(--border-secondary); background: var(--bg-primary); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--spacing-5xl); align-items: start; }
+.pm-route-panel + .pm-route-panel { margin-top: var(--spacing-4xl); }
+.pm-route-panel h2 { margin: 0 0 14px; font: 400 32px/40px var(--font-display); color: var(--text-primary); }
+.pm-route-panel p { margin: 0 0 18px; font-size: 17px; line-height: 26px; color: var(--text-tertiary); }
+.pm-route-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 24px; align-items: center; }
+.pm-route-aside { padding: var(--spacing-3xl); border-radius: var(--radius-xl); background: var(--bg-secondary); border: 1px solid var(--border-secondary); display: flex; flex-direction: column; gap: 14px; }
+.pm-route-aside h3 { margin: 0; font: 400 18px/26px var(--font-display); color: var(--text-primary); }
+
+.pm-callout { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4xl); padding: var(--spacing-5xl); border-radius: var(--radius-2xl); border: 1px solid color-mix(in srgb, var(--partner-violet-500, #8b5cf6) 24%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--partner-violet-500, #8b5cf6) 8%, white), color-mix(in srgb, var(--partner-red-500, #e11d48) 8%, white)); }
+.pm-callout-copy { max-width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pm-callout h2 { margin: 0; font: 400 32px/40px var(--font-display); color: var(--text-primary); }
+.pm-callout p { margin: 0; font-size: 18px; line-height: 26px; color: var(--text-tertiary); }
+
+@media (max-width: 1100px) {
+  .pm-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pm-route-panel { grid-template-columns: 1fr; padding: var(--spacing-3xl); }
+}
+@media (max-width: 760px) {
+  .pm-head h2 { font-size: 30px; line-height: 38px; }
+  .pm-grid-4, .pm-grid-2 { grid-template-columns: 1fr; }
+  .pm-callout { flex-direction: column; align-items: flex-start; padding: var(--spacing-3xl); }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var S = window.SMUI, h = React.createElement;
+  var H = window.SMUI_HELPERS, btn = H.btn, LOGO = H.LOGO;
+
+  var LOCAL = {
+    '/partner/': './index.html',
+    '/partner/ways-to-partner/': './ways-to-partner.html',
+    '/partner/resources-events/': './resources-events.html',
+    '/partner/apply-contact/': './apply-contact.html'
+  };
+  S.setLinkResolver(function (path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('../') === 0) return path;
+    return LOCAL[path] || ('https://www.siteminder.com' + path);
+  });
+
+  var PARTNER_NAV = {
+    title: 'SiteMinder Partners',
+    href: './index.html',
+    items: [
+      { label: 'Home', href: './index.html' },
+      { label: 'Ways to Partner', href: './ways-to-partner.html', active: true },
+      { label: 'Resources & Events', href: './resources-events.html' },
+      { label: 'Apply / Contact', href: './apply-contact.html' },
+      { label: 'Partner Hub ↗', href: 'https://partnerhub.siteminder.com/' }
+    ]
+  };
+
+  function PageContent() {
+    return h(S.Page, { brand: 'corporate', partner: true },
+
+      h(S.SubNav, PARTNER_NAV),
+
+      h(S.PageHero, {
+        layout: 'centered',
+        eyebrow: 'Ways to Partner',
+        title: 'Choose your path to growth with SiteMinder.',
+        text: 'Build, implement, refer or resell. Explore how your expertise can open new opportunities for your business and help hoteliers thrive.',
+        actions: [
+          btn('exp', 'primary', 'Explore the partner routes', { href: '#route-selector' }),
+          btn('enq', 'secondary', 'Start a partnership enquiry', { href: './apply-contact.html' })
+        ]
+      }),
+
+      // Route selector
+      h('section', { className: 'pm-sec sm-pad-80', id: 'route-selector', 'aria-label': 'Route selector' },
+        h('div', { className: 'sm-container' },
+          h('div', { className: 'pm-head' },
+            h(S.PartnerBadge, null, 'Compare Routes'),
+            h('h2', { 'data-reveal': 'off' }, 'Explore the ways we can work together'),
+            h('p', null, 'Each route (Build, Implement, Refer, Resell) starts from a different kind of expertise. Compare what it involves and where it can lead before choosing your next step.')
+          ),
+          h('div', { className: 'pm-grid-4' },
+            [
+              { id: '#route-build', tag: 'Priority · Tech & Connectivity', title: 'Build', text: 'Connect your technology product with SiteMinder’s global hospitality platform.', cta: 'Explore the Build journey ↓' },
+              { id: '#route-implement', tag: 'Priority · Connectivity & Services', title: 'Implement', text: 'Help hospitality businesses put SiteMinder and connected solutions into practice.', cta: 'Explore the Implement route ↓' },
+              { id: '#route-refer', tag: 'Visible secondary route', title: 'Refer', text: 'Introduce eligible hospitality businesses and explore programme referral opportunities.', cta: 'Explore referral options ↓' },
+              { id: '#route-resell', tag: 'Visible secondary route', title: 'Resell', text: 'Bring SiteMinder solutions to your customers through the commercial reseller route.', cta: 'Explore the reseller route ↓' }
+            ].map(function (r) {
+              return h('a', { key: r.id, className: 'pm-card', href: r.id },
+                h('div', { className: 'pm-card-top' }, h('span', { className: 'pm-pill pm-pill-partner' }, r.tag)),
+                h('h3', { 'data-reveal': 'off' }, r.title),
+                h('p', null, r.text),
+                h('span', { className: 'sm-text-link' }, r.cta)
+              );
+            })
+          )
+        )
+      ),
+
+      // In-page route details
+      h('section', { className: 'pm-sec-tint sm-pad-80', 'aria-label': 'Partner route details' },
+        h('div', { className: 'sm-container' },
+
+          // 1. Build route (Priority) — Journey 1 (Developer Guide)
+          h('article', { className: 'pm-route-panel', id: 'route-build' },
+            h('div', null,
+              h('div', { className: 'pm-card-top', style: { marginBottom: '14px' } },
+                h('span', { className: 'pm-pill pm-pill-partner' }, 'Priority route · Technology & Connectivity'),
+                h('span', { className: 'pm-pill pm-pill-ext' }, 'Public Developer Guide ↗')
+              ),
+              h('h2', { 'data-reveal': 'off' }, 'Build with SiteMinder'),
+              h('p', null, 'For technology companies looking to connect their products with SiteMinder. Explore the integration journey, the technical guidance available and what to prepare before getting started.'),
+              h(S.CheckList, {
+                items: [
+                  'Review API documentation, certification expectations, and connectivity models before applying',
+                  'Prepare your technical architecture, sandbox readiness, and target hospitality use cases',
+                  'Connect directly to existing Integrations application when you are ready to build'
+                ]
+              }),
+              h('div', { className: 'pm-route-actions' },
+                btn('devguide', 'primary', 'Explore the Developer Guide ↗', { href: 'https://www.siteminder.com/developer-guide/' }),
+                btn('applytech', 'secondary', 'Apply as a technology partner', { href: './apply-contact.html?route=Build' })
+              )
+            ),
+            h('aside', { className: 'pm-route-aside' },
+              h('span', { className: 'pm-pill pm-pill-ext', style: { alignSelf: 'flex-start' } }, 'Handoff · Leaves microsite ↗'),
+              h('h3', { 'data-reveal': 'off' }, 'What happens when you click Explore the Developer Guide?'),
+              h('p', { style: { margin: 0, fontSize: '15px', lineHeight: '22px' } }, 'Opens SiteMinder’s public Developer Guide (siteminder.com/developer-guide/) in a separate documentation experience so technical teams can evaluate API specs immediately — no login required.')
+            )
+          ),
+
+          // 2. Implement route (Priority)
+          h('article', { className: 'pm-route-panel', id: 'route-implement' },
+            h('div', null,
+              h('div', { className: 'pm-card-top', style: { marginBottom: '14px' } },
+                h('span', { className: 'pm-pill pm-pill-partner' }, 'Priority route · Implementers & Services'),
+                h('span', { className: 'pm-pill pm-pill-gated' }, 'Gated resources in Partner Hub')
+              ),
+              h('h2', { 'data-reveal': 'off' }, 'Implement with SiteMinder'),
+              h('p', null, 'For partners who help hospitality businesses put technology into practice. Explore the implementation path, the expertise involved and how to start a conversation about working together.'),
+              h(S.CheckList, {
+                items: [
+                  'Guide hoteliers from onboarding through configuration, channel mapping, and go-live',
+                  'Access practical training and enablement resources (gated materials sit in Partner Hub)',
+                  'Collaborate with SiteMinder regional teams to deliver smooth property rollouts'
+                ]
+              }),
+              h('div', { className: 'pm-route-actions' },
+                btn('imp-enq', 'primary', 'Explore the Implement route', { href: './apply-contact.html?route=Implement' }),
+                h('a', { className: 'sm-text-link', href: './resources-events.html#build-implement' }, 'See implementation resources →')
+              )
+            ),
+            h('aside', { className: 'pm-route-aside' },
+              h('span', { className: 'pm-pill pm-pill-gated', style: { alignSelf: 'flex-start' } }, 'Partner Hub · Sign-in for gated docs'),
+              h('h3', { 'data-reveal': 'off' }, 'Already an implementing partner?'),
+              h('p', { style: { margin: 0, fontSize: '15px', lineHeight: '22px' } }, 'Sign in to Partner Hub for LMS courses (including SiteMinder Multi-Property), implementation playbooks, and partner-only workflows.')
+            )
+          ),
+
+          // 3. Refer & 4. Resell (Secondary routes side-by-side)
+          h('div', { className: 'pm-grid-2', style: { marginTop: '40px' } },
+            h('article', { className: 'pm-card', id: 'route-refer', style: { scrollMarginTop: '100px' } },
+              h('div', { className: 'pm-card-top' },
+                h('span', { className: 'pm-pill pm-pill-partner' }, 'Secondary route · Referral'),
+                h('span', { className: 'pm-pill' }, 'Subject to programme terms')
+              ),
+              h('h3', { 'data-reveal': 'off' }, 'Refer business to SiteMinder'),
+              h('p', null, 'Have a business connection that could be a fit? Find out how eligible referrals can create an earning opportunity through the relevant partner programme, and what happens after an introduction.'),
+              h('div', { style: { marginTop: '12px' } },
+                btn('ref-enq', 'secondary', 'Explore referral options', { href: './apply-contact.html?route=Refer' })
+              )
+            ),
+            h('article', { className: 'pm-card', id: 'route-resell', style: { scrollMarginTop: '100px' } },
+              h('div', { className: 'pm-card-top' },
+                h('span', { className: 'pm-pill pm-pill-partner' }, 'Secondary route · Commercial'),
+                h('span', { className: 'pm-pill' }, 'Programme details confirming')
+              ),
+              h('h3', { 'data-reveal': 'off' }, 'Resell SiteMinder solutions'),
+              h('p', null, 'Interested in offering SiteMinder solutions to your customers? Explore the reseller route and the potential to earn from reselling. Programme details and next steps are being confirmed.'),
+              h('div', { style: { marginTop: '12px' } },
+                btn('res-enq', 'secondary', 'Explore the reseller route', { href: './apply-contact.html?route=Resell' })
+              )
+            )
+          )
+        )
+      ),
+
+      // Integrations Hub preview
+      h(S.LogoStrip, {
+        title: 'Explore integrations — see where your product could fit in the ecosystem.',
+        logos: [LOGO('Cloudbeds'), LOGO('Oracle'), LOGO('Mews'), LOGO('Apaleo'), LOGO('Protel'), LOGO('RMS')],
+        action: btn('ihub', 'secondary', 'Explore Integrations Hub ↗', { href: 'https://www.siteminder.com/integrations/' })
+      }),
+
+      // Related guidance + Next step
+      h('section', { className: 'pm-sec sm-pad-80', 'aria-label': 'Next step' },
+        h('div', { className: 'sm-container' },
+          h('div', { className: 'pm-grid-2' },
+            h('div', { className: 'pm-card' },
+              h(S.PartnerBadge, null, 'Related Guidance'),
+              h('h3', { 'data-reveal': 'off' }, 'Ready to go a little deeper?'),
+              h('p', null, 'Explore technical guidance, implementation resources and upcoming sessions related to the route you’re considering.'),
+              h('div', { style: { marginTop: '12px' } },
+                btn('relres', 'secondary', 'Explore related resources', { href: './resources-events.html' })
+              )
+            ),
+            h('div', { className: 'pm-card', style: { background: 'var(--bg-brand-secondary)' } },
+              h(S.PartnerBadge, null, 'Next Step'),
+              h('h3', { 'data-reveal': 'off' }, 'Ready to explore a partnership?'),
+              h('p', null, 'Tell us a little about your business and which route you’re interested in. We’ll use that information to guide the next step.'),
+              h('div', { style: { marginTop: '12px' } },
+                btn('start-enq', 'primary', 'Start a partnership enquiry', { href: './apply-contact.html' })
+              )
+            )
+          )
+        )
+      ),
+
+      h(S.CtaBand, {
+        title: 'Put your hotel in demand.',
+        text: 'Join 41,000+ properties already using SiteMinder to distribute smarter, earn more, and reclaim hours every week.'
+      })
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(PageContent));
+})();
+</script>
+</body>
+</html>
