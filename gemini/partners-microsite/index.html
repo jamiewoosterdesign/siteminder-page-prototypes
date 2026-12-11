@@ -217,7 +217,7 @@
       { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
       { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
       { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
-      { label: 'Partner Hub', href: 'https://partnerhub.siteminder.com/' }
+      { label: 'Partner Hub (Sign in)', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
 
@@ -286,7 +286,7 @@
           // Right node (450+ OTAs)
           h('g', { className: 'pm-node-3' },
             h('rect', { x: '532', y: '70', width: '36', height: '36', rx: '10', fill: '#EFF6FF', stroke: '#BFDBFE' }),
-            h('text', { x: '550', y: '92', textAnchor: 'middle', fill: '#1D4ED8', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11', fontWeight: '600' }, '450+')
+            h('text', { x: '550', y: '92', textAnchor: 'middle', fill: '#1D4ED8', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11', fontWeight: '600' }, 'OTAs')
           ),
           h('text', { x: '376', y: '123', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '11.5' }, 'Real-time rates, inventory & bookings')
           )
@@ -317,8 +317,8 @@
       brand: 'corporate',
       partner: true,
       announcement: h(S.AnnouncementBar, {
-        text: 'SiteMinder Partner Awards & Q1 Ecosystem Sessions — see what’s coming up for partners.',
-        link: { label: 'Explore events', href: PM_BASE + 'resources-events.html#events' }
+        text: 'NoVacancy London (24–25 February 2027) — meet the SiteMinder partner team in London.',
+        link: { label: 'Event details', href: PM_BASE + 'resources-events.html#events' }
       })
     },
 
@@ -464,7 +464,7 @@
         media: h(S.MediaFrame, { photo: M('fg/about-hero-office.webp'), size: 'photo', alt: 'NoVacancy London partner showcase and hospitality event' })
       }),
 
-      // 6. Interactive Partner Proof — StoryAccordion (logo rows expanding to full-bleed photo + story)
+      // 6. Interactive Partner Proof — StoryAccordion (approved Hotel Hirsch proof + partner story slots awaiting final approved copy)
       h(S.StoryAccordion, {
         className: 'sm-pad-108',
         eyebrow: 'Partner Proof',
@@ -472,40 +472,40 @@
         link: { label: 'Read Hotel Hirsch 1783 case study', href: 'https://www.siteminder.com/case-studies/hotel-hirsch-1783/' },
         items: [
           {
+            company: 'Hotel Hirsch 1783',
+            logo: LOGO('Booking.com').src,
+            logoAlt: 'SiteMinder connected ecosystem',
+            headline: 'Approved hospitality proof: how SiteMinder’s connected ecosystem helps properties capture stronger demand.',
+            photo: M('home/sno-photo.webp'),
+            quote: 'Explore the published Hotel Hirsch 1783 case study to see how connected hospitality technology streamlines operations and supports stronger guest demand.',
+            name: 'Approved Case Study · siteminder.com'
+          },
+          {
             company: 'Cloudbeds',
             logo: LOGO('Cloudbeds').src,
             logoAlt: 'Cloudbeds',
-            headline: 'Connecting independent properties at global scale with seamless two-way sync.',
-            photo: M('home/sno-photo.webp'),
-            quote: 'SiteMinder and Cloudbeds align engineering, certification and onboarding teams so mutual hoteliers launch faster with reliable availability, rate and inventory connectivity.',
-            name: 'Build · Connectivity Partner'
+            headline: 'Technology connectivity partner story — placeholder awaiting approved partner copy.',
+            photo: M('home/avillion-photo.webp'),
+            quote: 'Approved partner story placeholder: challenge, how we work together, and verified hotelier outcome to be inserted once partner sign-off is confirmed.',
+            name: 'Build · Approved Partner Slot'
           },
           {
             company: 'Oracle',
             logo: LOGO('Oracle').src,
             logoAlt: 'Oracle',
-            headline: 'Powering enterprise multi-property hotel groups across regions.',
-            photo: M('home/avillion-photo.webp'),
-            quote: 'Through deep OPERA connectivity and shared enterprise implementation workflows, multi-property teams streamline complex rollouts and maintain unified distribution control.',
-            name: 'Build · Enterprise PMS Partner'
+            headline: 'Enterprise PMS partner story — placeholder awaiting approved partner copy.',
+            photo: M('home/story-distinctive-concept-hotels.webp'),
+            quote: 'Approved partner story placeholder: enterprise connectivity story and approved quote to be published following partner review.',
+            name: 'Build · Approved Partner Slot'
           },
           {
             company: 'Mews',
             logo: LOGO('Mews').src,
             logoAlt: 'Mews',
-            headline: 'Modern cloud hospitality built for automation and direct-to-OTA balance.',
-            photo: M('home/story-distinctive-concept-hotels.webp'),
-            quote: 'Joint API standards and co-marketing initiatives put automated revenue and operational workflows in front of forward-thinking hoteliers worldwide.',
-            name: 'Build · Cloud PMS Partner'
-          },
-          {
-            company: 'Apaleo',
-            logo: LOGO('Apaleo').src,
-            logoAlt: 'Apaleo',
-            headline: 'API-first flexibility helping tech-forward accommodation groups scale fast.',
+            headline: 'Cloud hospitality partner story — placeholder awaiting approved partner copy.',
             photo: M('fg/property-skky-hotel.webp'),
-            quote: 'SiteMinder’s developer ecosystem pairs with Apaleo’s open platform so mutual teams launch new properties rapidly with accurate real-time rate and reservation sync.',
-            name: 'Build · API-First Platform Partner'
+            quote: 'Approved partner story placeholder: joint hospitality workflow story and approved metrics to be published following partner sign-off.',
+            name: 'Build · Approved Partner Slot'
           }
         ]
       }),
@@ -553,7 +553,7 @@
               h(S.PostCard, {
                 image: M('fg/siteminder-product-photo.webp'),
                 category: 'Strength · Partner Hub',
-                title: 'Multi-Property Fundamentals',
+                title: 'SiteMinder Multi-Property (2024)',
                 text: 'Self-paced LMS enablement covering multi-property setup, portfolio distribution and group onboarding workflows.',
                 href: 'https://partnerhub.siteminder.com/lms/courseinfo?id=00o00000000001V00cy&mode=browsecourses&retUrl=%2Flms%2Findex%2F%3Fmode%3DbrowseCourses%26section%3D%26view%3Dtile%26kw%3D%26lang%3D%26category%3DAll',
                 linkLabel: 'Launch course in Partner Hub'

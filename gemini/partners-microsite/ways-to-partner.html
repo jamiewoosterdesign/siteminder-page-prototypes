@@ -46,6 +46,8 @@
 .pm-gp-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: auto; padding-top: 8px; align-items: center; }
 
 .pm-route-anchor { scroll-margin-top: 96px; }
+/* Breathing room between FeatureRow list divider and CTA button */
+.sm-feature-list + .sm-btn { margin-top: 28px; }
 
 @media (max-width: 900px) {
   .pm-gp-two { grid-template-columns: 1fr; }
@@ -89,7 +91,7 @@
       { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html', active: true },
       { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
       { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
-      { label: 'Partner Hub', href: 'https://partnerhub.siteminder.com/' }
+      { label: 'Partner Hub (Sign in)', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
 
@@ -157,7 +159,7 @@
             'Turn great technology into real results. Help independent properties and multi-property hotel groups configure SiteMinder and unlock stronger distribution from day one.'
           ],
           items: [
-            { icon: KI('users-01'), title: 'Structured onboarding & LMS courses', text: 'Existing partners can sign in to Partner Hub for implementation guides and Multi-Property training.' },
+            { icon: KI('users-01'), title: 'Structured onboarding & LMS courses', text: 'Existing partners can sign in to Partner Hub for implementation guides and SiteMinder Multi-Property (2024) training.' },
             { icon: KI('show_chart'), title: 'Ongoing enablement support', text: 'Stay aligned with our partner team on product updates and rollout best practices.' }
           ],
           action: btn('i-hub', 'primary', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),

@@ -77,7 +77,7 @@
       { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
       { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
       { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html', active: true },
-      { label: 'Partner Hub', href: 'https://partnerhub.siteminder.com/' }
+      { label: 'Partner Hub (Sign in)', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
 
@@ -88,26 +88,28 @@
     if (sent) {
       return h('div', { className: 'pm-done-card', role: 'status' },
         h(S.PartnerBadge, null, 'Enquiry received'),
-        h('h2', { 'data-reveal': 'off' }, 'Thanks, ' + (sent.first || 'partner') + ' — we’ve got your details.'),
-        h('p', null, 'Our partner team will review your ' + (sent.route || 'partnership') + ' enquiry and follow up with the right next steps.'),
+        h('h2', { 'data-reveal': 'off' }, 'Thanks for getting in touch'),
+        h('p', null, 'We’ve received your ' + (sent.route || 'partnership') + ' enquiry. The confirmed SiteMinder partner team will review it and follow up using the contact details you shared.'),
         h('p', null, 'Prototype preview: this form does not submit live data.'),
-        btn('reset', 'secondary', 'Submit another enquiry', { onClick: function () { st[1](null); }, size: 'md' })
+        btn('reset', 'secondary', 'Return to Ways to Partner', { href: PM_BASE + 'ways-to-partner.html', size: 'md' })
       );
     }
 
     return h(S.FormCard, {
       variant: 'partners',
-      title: 'Start a partner conversation',
-      text: 'Tell us about your business and how you’d like to partner with SiteMinder.',
+      title: 'Tell us about your business',
+      text: 'Share the details we need to understand your enquiry and identify the right next step.',
       fields: [
-        { name: 'first', label: 'First name', required: true, autoComplete: 'given-name' },
-        { name: 'last', label: 'Last name', required: true, autoComplete: 'family-name' },
+        { name: 'route', label: 'Partner route', type: 'select', required: true, options: ['Build', 'Implement', 'Refer', 'Resell', 'Not sure yet'] },
+        { name: 'company', label: 'Organisation name', required: true },
+        { name: 'country', label: 'Market / country', required: true },
+        { name: 'name', label: 'Contact name', required: true, autoComplete: 'name' },
         { name: 'email', label: 'Work email', type: 'email', required: true, autoComplete: 'email' },
-        { name: 'company', label: 'Company name', required: true },
-        { name: 'route', label: 'Which route fits best?', type: 'select', options: ['Build (Technology / Integration)', 'Implement (Onboarding & Delivery)', 'Refer (Advisor / Referral)', 'Resell (Commercial Partner)', 'Not sure yet'] }
+        { name: 'website', label: 'Website (if relevant)', type: 'url' },
+        { name: 'explore', label: 'What would you like to explore with SiteMinder?', type: 'textarea', required: true }
       ],
-      consent: 'I agree to SiteMinder contacting me about partnership opportunities, ecosystem updates and events. I can unsubscribe at any time.',
-      submitLabel: 'Send partner enquiry',
+      consent: 'I agree to SiteMinder contacting me about my partnership enquiry. I can unsubscribe at any time.',
+      submitLabel: 'Send partnership enquiry',
       onSubmit: function (vals) { st[1](vals || {}); }
     });
   }
@@ -154,13 +156,13 @@
         ]
       }),
 
-      // 3. Numbered reassurance steps
+      // 3. Numbered reassurance steps (brief-aligned neutral guidance)
       h(S.Steps, {
         variant: 'numbered',
         items: [
-          { title: 'We route your enquiry.', text: 'Your details go straight to the regional or technical partner team that fits your pathway.' },
-          { title: 'Align on the right scope.', text: 'We walk through your goals, hotelier audience and technical or commercial requirements.' },
-          { title: 'Launch with confidence.', text: 'Move forward with clear milestones, Partner Hub enablement and ongoing ecosystem support.' }
+          { title: 'Share your details.', text: 'Tell us your partner route, market and what you would like to explore with SiteMinder.' },
+          { title: 'Right next step.', text: 'We review your enquiry and connect you with the confirmed partner pathway and team.' },
+          { title: 'Move forward together.', text: 'Continue with the approved technical, implementation or commercial process.' }
         ]
       }),
 
