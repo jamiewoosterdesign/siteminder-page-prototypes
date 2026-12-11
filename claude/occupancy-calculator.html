@@ -42,17 +42,8 @@
 /* occ-join: no top padding, so the copy continues the tinted Stats section above it (Figma: 0 desktop, 12px phones). */
 .occ-prose-sec.occ-join { padding-top: 0 !important; }
 @media (max-width: 760px) { .occ-prose-sec.occ-join { padding-top: 12px !important; } }
-/* Download banner: the Figma UI kit Banner (Type=Single action, Theme=Brand, Size=Floating), on the kit waves pattern (SMUI.patternBackground('waves'), the Figma banner's background).
-   Desktop: icon tile, text, navy md button in one row. Phones: centred stack, full-width button. */
-.occ-banner { display: flex; align-items: center; gap: var(--spacing-lg); margin-top: var(--spacing-3xl); padding: 12px; border-radius: var(--radius-xl); background-color: var(--brand-600); background-size: 160px 160px, cover; background-repeat: repeat, no-repeat; background-position: 0 0, center; }
-.occ-banner-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--utility-brand-100); color: var(--brand-600); }
-.occ-banner-icon svg { width: 20px; height: 20px; }
-.occ-prose .occ-banner-text { flex: 1; min-width: 0; margin: 0; font: 500 16px/22px var(--font-body); color: var(--text-primary_on-brand); }
-.occ-banner .sm-btn { flex: none; }
-@media (max-width: 760px) {
-  .occ-banner { flex-direction: column; padding: 16px; text-align: center; }
-  .occ-banner .sm-btn { align-self: stretch; justify-content: center; }
-}
+/* Download banner: the kit Banner (Figma Banner, Single action, Default, Floating), 32 below the copy. */
+.occ-banner { margin-top: var(--spacing-4xl); }
 /* Midweek intro sits directly above the kit Faq: same 1024px measure as the Faq list, and the Faq's own top padding supplies the gap. */
 .occ-lead { padding-top: var(--section-pad); }
 .occ-lead .occ-prose { max-width: 1024px; }
@@ -168,6 +159,15 @@
   // Kit Faq wraps each answer in its own <p>, so multi-paragraph answers are joined with line breaks (no nested <p>).
   function paras(list) { return h(React.Fragment, null, list.map(function (t, i) { return h(React.Fragment, { key: i }, i ? [h('br', { key: 'a' }), h('br', { key: 'b' })] : null, t); })); }
 
+  /* AccordionMedia animations per tip (code, alt, corporate photo fallback). */
+  var IMPROVE_MEDIA = [
+    ['A09', 'Enhance your direct booking offer', 'lounge@1x.webp'],
+    ['A56', 'Country mix of bookings', 'coastal-resort@1x.webp'],
+    ['A14', 'Weekend demand driving competitor rates', 'pool-villa@1x.webp'],
+    ['A08', 'GDS bookings revenue', 'lounge@1x.webp'],
+    ['A16', 'Room nights booked', 'bathroom@1x.webp'],
+    ['A39', 'Repeat booking campaign', 'coastal-resort@1x.webp']
+  ];
   var IMPROVE = [
     { icon: H.UI('upsell'), title: 'Create packages and promotions', text: [
       'When your hotel has something more to offer than the competition around you, your occupancy rates are going to go up. That’s a good thing, and it’s something you want to see. But think carefully about the packages and promotions you want to offer.',
@@ -212,14 +212,12 @@
     { q: '11. Offer midweek breaks as prizes', a: paras(['For example, you can make it your prize in Facebook competitions and boost likes at the same time.']) }
   ];
 
-  /* Formula sheet download: the kit Banner (Figma: Banner, Single action, Brand, Floating) with the kit navy Button. */
+  /* Formula sheet download: the kit Banner (Figma: Banner, Single action, Default, Floating). */
   /* Icons from the Figma instance: rate parity (scales) and download, 20px, coloured by currentColor. */
   var SCALES = h('svg', { viewBox: '0 0 20 20', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': 'true' }, h('path', { key: 0, d: "M9.9996 1C11.3049 1 12.4071 1.90378 12.7615 3.14286H16.5863C17.041 3.14286 17.4096 3.52661 17.4096 4C17.4096 4.47339 17.041 4.85714 16.5863 4.85714H12.7615C12.4848 5.82465 11.7523 6.58649 10.8229 6.87444V17.2857H16.5863C17.041 17.2857 17.4096 17.6695 17.4096 18.1429C17.4096 18.6162 17.041 19 16.5863 19H3.41294C2.95841 18.9998 2.5896 18.6161 2.5896 18.1429C2.5896 17.6696 2.95841 17.2859 3.41294 17.2857H9.17626V6.87444C8.24724 6.58632 7.51514 5.82439 7.23854 4.85714H3.41294C2.95841 4.85691 2.5896 4.47324 2.5896 4C2.58961 3.52676 2.95841 3.14309 3.41294 3.14286H7.23854C7.59284 1.90391 8.69446 1.00019 9.9996 1ZM9.9996 2.71429C9.31772 2.71452 8.7646 3.29006 8.7646 4C8.7646 4.70994 9.31772 5.28548 9.9996 5.28571C10.6817 5.28571 11.2346 4.71008 11.2346 4C11.2346 3.28992 10.6817 2.71429 9.9996 2.71429Z" }), h('path', { key: 1, d: "M4.64794 6.14286C4.92699 6.14286 5.18763 6.28998 5.33941 6.53376L7.79734 10.4813C7.93751 10.7064 8.06334 10.9038 8.1664 11.2213C8.20937 11.3536 8.23976 11.5183 8.25806 11.6364C8.27635 11.7546 8.2975 11.9211 8.29665 12.0608C8.29591 12.1822 8.29182 12.291 8.27816 12.3973C8.26375 12.5093 8.24117 12.5963 8.22831 12.6476C7.80977 14.3159 6.37807 15.5714 4.64794 15.5714C2.91798 15.5712 1.48687 14.3158 1.06837 12.6476C1.0555 12.5963 1.03292 12.5093 1.01852 12.3973C1.00486 12.291 1.00076 12.1822 1.00002 12.0608C0.999178 11.9211 1.02032 11.7546 1.03862 11.6364C1.05692 11.5183 1.08731 11.3536 1.13028 11.2213C1.23334 10.9038 1.35916 10.7064 1.49933 10.4813L3.95727 6.53376C4.10897 6.29009 4.36903 6.143 4.64794 6.14286ZM2.65071 12.1696C2.65213 12.1762 2.65461 12.1855 2.66197 12.2148C2.9033 13.1763 3.71388 13.8569 4.64794 13.8571C5.58217 13.8571 6.39334 13.1764 6.63471 12.2148L6.64596 12.1696C6.64596 12.1696 6.64588 12.1612 6.64677 12.1429H2.64991L2.65071 12.1696ZM3.49495 10.4286H5.80173L4.64794 8.57534L3.49495 10.4286Z" }), h('path', { key: 2, d: "M15.3513 6.14286C15.6303 6.14286 15.891 6.28998 16.0427 6.53376L18.5007 10.4813C18.6408 10.7064 18.7667 10.9038 18.8697 11.2213C18.9127 11.3536 18.9431 11.5183 18.9614 11.6364C18.9797 11.7546 19.0008 11.9211 19 12.0608C18.9992 12.1822 18.9951 12.291 18.9815 12.3973C18.9671 12.5093 18.9445 12.5963 18.9316 12.6476C18.5131 14.3159 17.0814 15.5714 15.3513 15.5714C13.6213 15.5712 12.1902 14.3158 11.7717 12.6476C11.7588 12.5963 11.7362 12.5093 11.7218 12.3973C11.7082 12.291 11.7041 12.1822 11.7034 12.0608C11.7025 11.9211 11.7236 11.7546 11.7419 11.6364C11.7602 11.5183 11.7906 11.3536 11.8336 11.2213C11.9367 10.9038 12.0625 10.7064 12.2027 10.4813L14.6606 6.53376C14.8123 6.29009 15.0724 6.143 15.3513 6.14286ZM13.354 12.1696C13.3555 12.1762 13.3579 12.1855 13.3653 12.2148C13.6066 13.1763 14.4172 13.8569 15.3513 13.8571C16.2855 13.8571 17.0967 13.1764 17.338 12.2148L17.3493 12.1696C17.3493 12.1696 17.3492 12.1612 17.3501 12.1429H13.3532L13.354 12.1696ZM14.1983 10.4286H16.5051L15.3513 8.57534L14.1983 10.4286Z" }));
   var DOWNLOAD = h('svg', { viewBox: '0 0 20 20', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': 'true' }, h('path', { key: 0, d: "M15.3223 16.8433C15.5239 16.8433 15.7176 16.9236 15.8602 17.0662C16.0026 17.2087 16.0823 17.4019 16.0824 17.6034C16.0824 17.805 16.0027 17.9987 15.8602 18.1413C15.7176 18.2839 15.5239 18.3643 15.3223 18.3643H4.67773C4.47608 18.3643 4.2824 18.2839 4.13981 18.1413C3.99726 17.9987 3.91683 17.805 3.91683 17.6034C3.9169 17.4019 3.99741 17.2088 4.13981 17.0662C4.2824 16.9236 4.47608 16.8433 4.67773 16.8433H15.3223Z" }), h('path', { key: 1, d: "M10 1.63574C10.2016 1.63575 10.3953 1.71614 10.5379 1.85872C10.6804 2.00131 10.7601 2.19506 10.7601 2.39665V12.7295L14.0218 9.46045C14.0927 9.38958 14.1774 9.3328 14.27 9.29443C14.3626 9.25615 14.462 9.23665 14.5622 9.23665C14.6621 9.23668 14.7611 9.25626 14.8535 9.29443C14.9461 9.3328 15.0308 9.38955 15.1017 9.46045C15.1725 9.53128 15.2294 9.61532 15.2677 9.70784C15.306 9.80037 15.3255 9.89986 15.3255 10C15.3255 10.1001 15.306 10.1996 15.2677 10.2922C15.2294 10.3847 15.1725 10.4687 15.1017 10.5396L10.5396 15.1017C10.4672 15.1709 10.3822 15.2259 10.2889 15.262C10.1979 15.3022 10.0995 15.3223 10 15.3223C9.90056 15.3223 9.80206 15.3022 9.7111 15.262C9.61709 15.2272 9.53182 15.1721 9.46045 15.1017L4.89827 10.5396C4.82746 10.4687 4.77061 10.3847 4.73226 10.2922C4.69398 10.1996 4.67448 10.1001 4.67448 10C4.67448 9.79754 4.75513 9.60362 4.89827 9.46045C5.04143 9.31729 5.23538 9.23668 5.43783 9.23665C5.64028 9.23665 5.83421 9.3173 5.97738 9.46045L9.23991 12.7295V2.39665C9.23991 2.19504 9.31955 2.00131 9.46208 1.85872C9.60467 1.71613 9.79834 1.63574 10 1.63574Z" }));
-  var FORMULA_BANNER = h('div', { className: 'occ-banner', style: { backgroundImage: S.patternBackground('waves') } },
-    h('span', { className: 'occ-banner-icon' }, SCALES),
-    h('p', { className: 'occ-banner-text' }, 'Get the Occupancy Rate formula sheet'),
-    h(S.Button, { hierarchy: 'navy', size: 'md', href: 'https://www.siteminder.com/downloads/hotel-metrics-formula-sheet/', iconTrailing: DOWNLOAD }, 'Free download'));
+  var FORMULA_BANNER = h(S.Banner, { className: 'occ-banner', icon: SCALES, title: 'Get the Occupancy Rate formula sheet',
+    action: { label: 'Free download', href: 'https://www.siteminder.com/downloads/hotel-metrics-formula-sheet/', icon: DOWNLOAD } });
 
   function PageContent() {
     return h(S.Page, { brand: 'product' },
@@ -277,10 +275,15 @@
         ]
       }),
 
-      h(S.IconCards, {
+      /* Six long tips: the kit AccordionMedia (one open at a time, its animation beside it) instead of six crowded cards.
+         Large A-series animations, one per tip; photos are the corporate fallback. */
+      h(S.AccordionMedia, {
         title: 'How to improve hotel occupancy rate',
         text: 'Fortunately, for any hotel that may be struggling, or that just wants to see higher numbers for occupancy because they have empty rooms, there are plenty of tips to improve hotel occupancy rate numbers. Cleanliness, price, and guest experience are big factors, but there is so much more you can do. Consider the following six ideas to help you improve your current hotel occupancy rate.',
-        items: IMPROVE
+        items: IMPROVE.map(function (it, i) {
+          var a = IMPROVE_MEDIA[i];
+          return { title: it.title, text: it.text, media: H.MA(a[0], { photo: M(a[2]), alt: a[1] }) };
+        })
       }),
 
       h('div', { className: 'sm-band-tint' },

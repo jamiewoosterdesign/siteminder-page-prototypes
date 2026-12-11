@@ -91,7 +91,7 @@
       h('div', { className: 'sm-container bdc-grid' },
         h('div', { className: 'bdc-main' },
           h('header', { className: 'bdc-head' },
-            h(S.Badge, { color: 'brand', size: 'lg' }, 'Free download'),
+            h(S.Badge, { color: 'gray', size: 'lg' }, 'Free download'),
             h('h1', { className: 'bdc-title' }, TITLE),
             h('p', { className: 'bdc-meta' },
               h('span', null, 'Posted in ', h('a', { href: link('/downloads-category/ebooks/') }, 'eBooks')),
@@ -109,7 +109,7 @@
           h('p', null, h('strong', null, 'Simply fill in the form to get your copy.')))),
         h('div', { className: 'bdc-form' },
           h(S.FormCard, {
-            variant: 'tint',
+            variant: 'white',
             title: 'Fill in the form to get your free checklist',
             fields: [
               { name: 'FirstName', label: 'First name', required: true, half: true, autoComplete: 'given-name' },
