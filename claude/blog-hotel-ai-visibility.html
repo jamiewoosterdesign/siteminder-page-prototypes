@@ -75,6 +75,8 @@
 .post-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); }
 @media (max-width: 1100px) { .post-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .post-related-grid { grid-template-columns: minmax(0, 1fr); } }
+/* One page-top fade: the Page shell's cyan gradient runs behind the header, hero and sub nav, so the centred hero adds no second fade of its own. */
+.sm-page .sm-hero-centered { background: none; }
 </style>
 </head>
 <body>
