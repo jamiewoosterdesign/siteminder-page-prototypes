@@ -11,6 +11,106 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
 <style>
+/* Rounded Partner Gradient Hero Badge */
+.pm-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: var(--gradient-partner, linear-gradient(115deg, #8b5cf6 0%, #c026d3 45%, #e11d48 100%));
+  color: var(--text-white);
+  font: 600 13px/18px var(--font-body);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.22);
+}
+.pm-hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--text-white);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+}
+
+/* Layered Animated Partner Hero Stage (H08 / H12 master style) */
+.pm-hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 600 / 560;
+  margin-left: auto;
+  overflow: visible;
+}
+.pm-hs-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 74%;
+  height: 64%;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 18px 40px rgba(0, 61, 165, 0.16);
+}
+.pm-hs-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pm-hs-photo {
+  position: absolute;
+  left: 4%;
+  bottom: 4%;
+  width: 82%;
+  height: auto;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.14));
+}
+.pm-hs-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+@keyframes pmFloatA {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pmFloatB {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(5px); }
+}
+@keyframes pmPulseRing {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes pmDrawLine {
+  0% { stroke-dashoffset: 120; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 120; }
+}
+@keyframes pmBarFill {
+  0%, 100% { transform: scaleX(0.62); }
+  50% { transform: scaleX(1); }
+}
+.pm-card-a { animation: pmFloatA 5.4s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
+.pm-card-b { animation: pmFloatB 6.2s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
+.pm-card-c { animation: pmFloatA 4.8s cubic-bezier(0.22, 0.68, 0, 1) 0.8s infinite; }
+.pm-pulse { transform-box: fill-box; transform-origin: center; animation: pmPulseRing 2.6s ease-out infinite; }
+.pm-spark { stroke-dasharray: 120; stroke-dashoffset: 120; animation: pmDrawLine 4.6s cubic-bezier(0.22, 0.68, 0, 1) infinite; }
+.pm-bar { transform-box: fill-box; transform-origin: left center; animation: pmBarFill 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pm-card-a, .pm-card-b, .pm-card-c, .pm-pulse, .pm-spark, .pm-bar { animation: none !important; }
+  .pm-spark { stroke-dashoffset: 0; }
+}
+
 /* Signature Partner Gradient Showcase (mirrors Figma Brand Assets 10110:37406) */
 .pm-band-wrap { background: var(--bg-primary); }
 .pm-gradient-panel {
@@ -58,9 +158,6 @@
 .pm-post-wrap .sm-postcard { height: auto; flex: 1; }
 .pm-post-sublink { font-size: 14px; line-height: 20px; color: var(--text-tertiary); padding-left: 4px; }
 
-/* Hero subtle partner link beside primary button */
-.pm-hero-sub { display: inline-flex; align-items: center; gap: 6px; font: 500 16px/24px var(--font-body); color: var(--text-secondary); }
-
 @media (max-width: 1100px) {
   .pm-gp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pm-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -79,29 +176,31 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, M = H.M, MA = H.MA, KI = H.KI, btn = H.btn, LOGO = H.LOGO;
 
+  var PM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/partners-microsite/' : '/partners-microsite/';
+  var GEM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/' : '/';
   var LOCAL = {
-    '/partner/': './index.html',
-    '/partner/ways-to-partner/': './ways-to-partner.html',
-    '/partner/resources-events/': './resources-events.html',
-    '/partner/apply-contact/': './apply-contact.html',
-    '/downloads/': '../downloads.html',
-    '/events/': '../events.html',
-    '/r/': '../blog.html',
-    '/case-studies/': '../case-studies.html'
+    '/partner/': PM_BASE,
+    '/partner/ways-to-partner/': PM_BASE + 'ways-to-partner.html',
+    '/partner/resources-events/': PM_BASE + 'resources-events.html',
+    '/partner/apply-contact/': PM_BASE + 'apply-contact.html',
+    '/downloads/': GEM_BASE + 'downloads.html',
+    '/events/': GEM_BASE + 'events.html',
+    '/r/': GEM_BASE + 'blog.html',
+    '/case-studies/': GEM_BASE + 'case-studies.html'
   };
   S.setLinkResolver(function (path) {
-    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('../') === 0) return path;
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/gemini/') === 0 || path.indexOf('/partners-microsite/') === 0) return path;
     return LOCAL[path] || ('https://www.siteminder.com' + path);
   });
 
   var PARTNER_NAV = {
     title: 'SiteMinder Partners',
-    href: './index.html',
+    href: PM_BASE,
     items: [
-      { label: 'Home', href: './index.html', active: true },
-      { label: 'Ways to Partner', href: './ways-to-partner.html' },
-      { label: 'Resources & Events', href: './resources-events.html' },
-      { label: 'Apply / Contact', href: './apply-contact.html' },
+      { label: 'Home', href: PM_BASE, active: true },
+      { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
+      { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
+      { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
       { label: 'Partner Hub ↗', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
@@ -114,36 +213,114 @@
   ];
 
   var PILLARS = [
-    { id: 'reach', icon: KI('globe'), title: 'Reach', text: 'Open doors to new opportunities and connect into an ecosystem that helps hotels worldwide find the solutions they need.', href: './resources-events.html#browse' },
-    { id: 'strength', icon: KI('users-01'), title: 'Strength', text: 'Get the guidance, expertise and practical support to make more of your partnership. We invest in your success.', href: './resources-events.html#build-implement' },
-    { id: 'visibility', icon: KI('Megaphone'), title: 'Visibility', text: 'Stay ahead of what’s changing and put your business in front of the people and moments that matter.', href: './resources-events.html#events' },
-    { id: 'insight', icon: KI('show_chart'), title: 'Insight', text: 'Turn research and learning into your next move. Spot what’s next for your business and the hoteliers you serve.', href: './resources-events.html#latest' }
+    { id: 'reach', icon: KI('globe'), title: 'Reach', text: 'Open doors to new opportunities and connect into an ecosystem that helps hotels worldwide find the solutions they need.', href: PM_BASE + 'resources-events.html#browse' },
+    { id: 'strength', icon: KI('users-01'), title: 'Strength', text: 'Get the guidance, expertise and practical support to make more of your partnership. We invest in your success.', href: PM_BASE + 'resources-events.html#build-implement' },
+    { id: 'visibility', icon: KI('Megaphone'), title: 'Visibility', text: 'Stay ahead of what’s changing and put your business in front of the people and moments that matter.', href: PM_BASE + 'resources-events.html#events' },
+    { id: 'insight', icon: KI('show_chart'), title: 'Insight', text: 'Turn research and learning into your next move. Spot what’s next for your business and the hoteliers you serve.', href: PM_BASE + 'resources-events.html#latest' }
   ];
+
+  function PartnerHeroStage() {
+    return h('div', { className: 'pm-hero-stage', role: 'img', 'aria-label': 'SiteMinder partner ecosystem hero illustration with live channel sync and growth metrics' },
+      // Layer 1: Master animated blue wave pattern (BGP01_lite-waves_animated.svg)
+      h('div', { className: 'pm-hs-bg', 'aria-hidden': 'true' },
+        h('img', { src: M('BGP01_lite-waves_animated.svg'), alt: '' })
+      ),
+      // Layer 2: Etched foreground partner photo breaking out above the rounded frame
+      h('img', {
+        className: 'pm-hs-photo',
+        src: PM_BASE + 'assets/partner-hero-etched.png',
+        alt: 'Two hospitality technology partners shaking hands in a sunlit boutique hotel lobby'
+      }),
+      // Layer 3: Bespoke animated product-like UI cards with subtle Partner gradient accents
+      h('svg', { className: 'pm-hs-svg', viewBox: '0 0 600 560', fill: 'none', 'aria-hidden': 'true' },
+        h('defs', null,
+          h('linearGradient', { id: 'pmGrad', x1: '0', y1: '0', x2: '1', y2: '1' },
+            h('stop', { offset: '0%', stopColor: '#8B5CF6' }),
+            h('stop', { offset: '55%', stopColor: '#D946EF' }),
+            h('stop', { offset: '100%', stopColor: '#F43F5E' })
+          ),
+          h('linearGradient', { id: 'pmGradSoft', x1: '0', y1: '0', x2: '1', y2: '1' },
+            h('stop', { offset: '0%', stopColor: '#EDE9FE' }),
+            h('stop', { offset: '100%', stopColor: '#FFE4E6' })
+          ),
+          h('linearGradient', { id: 'pmBlue', x1: '0', y1: '0', x2: '1', y2: '0' },
+            h('stop', { offset: '0%', stopColor: '#006DFF' }),
+            h('stop', { offset: '100%', stopColor: '#8B5CF6' })
+          ),
+          h('filter', { id: 'pmShadow', x: '-20%', y: '-20%', width: '140%', height: '140%' },
+            h('feDropShadow', { dx: '0', dy: '12', stdDeviation: '14', floodColor: '#0F172A', floodOpacity: '0.14' })
+          )
+        ),
+
+        // Floating Card A (top-right): Live Ecosystem Sync card
+        h('g', { className: 'pm-card-a', filter: 'url(#pmShadow)' },
+          h('rect', { x: '376', y: '24', width: '208', height: '94', rx: '16', fill: '#FFFFFF' }),
+          h('rect', { x: '376.5', y: '24.5', width: '207', height: '93', rx: '15.5', stroke: '#E2E8F0' }),
+          // Partner gradient icon tile
+          h('rect', { x: '392', y: '40', width: '36', height: '36', rx: '10', fill: 'url(#pmGrad)' }),
+          h('path', { d: 'M404 58h12M410 52v12', stroke: '#FFFFFF', strokeWidth: '2.2', strokeLinecap: 'round' }),
+          // Live pulse dot
+          h('circle', { className: 'pm-pulse', cx: '562', cy: '44', r: '5', fill: '#10B981' }),
+          h('circle', { cx: '562', cy: '44', r: '4', fill: '#10B981' }),
+          h('text', { x: '438', y: '55', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, '450+ channels'),
+          h('text', { x: '438', y: '72', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Live ecosystem sync'),
+          // Animated sync bar
+          h('rect', { x: '392', y: '92', width: '176', height: '8', rx: '4', fill: '#F1F5F9' }),
+          h('rect', { className: 'pm-bar', x: '392', y: '92', width: '148', height: '8', rx: '4', fill: 'url(#pmGrad)' })
+        ),
+
+        // Floating Card B (bottom-left): Partner Growth & Performance sparkline card
+        h('g', { className: 'pm-card-b', filter: 'url(#pmShadow)' },
+          h('rect', { x: '8', y: '418', width: '252', height: '106', rx: '18', fill: '#FFFFFF' }),
+          h('rect', { x: '8.5', y: '418.5', width: '251', height: '105', rx: '17.5', stroke: '#E2E8F0' }),
+          // Gradient accent pill bar at left edge
+          h('rect', { x: '22', y: '436', width: '40', height: '40', rx: '12', fill: 'url(#pmGradSoft)' }),
+          h('path', { d: 'M34 462l6-7 5 4 7-9', stroke: 'url(#pmGrad)', strokeWidth: '2.4', strokeLinecap: 'round', strokeLinejoin: 'round' }),
+          h('text', { x: '74', y: '452', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '14', fontWeight: '600' }, 'Partner growth'),
+          h('text', { x: '74', y: '470', fill: '#64748B', fontFamily: 'Source Sans 3, sans-serif', fontSize: '12' }, 'Reach · Strength · Insight'),
+          // Sparkline track + animated curve
+          h('path', { d: 'M24 504 C62 504, 78 494, 114 496 C150 498, 174 484, 240 480', stroke: '#E2E8F0', strokeWidth: '3', strokeLinecap: 'round' }),
+          h('path', { className: 'pm-spark', d: 'M24 504 C62 504, 78 494, 114 496 C150 498, 174 484, 240 480', stroke: 'url(#pmBlue)', strokeWidth: '3', strokeLinecap: 'round' })
+        ),
+
+        // Floating Chip C (mid-right): Certified Partner pill
+        h('g', { className: 'pm-card-c', filter: 'url(#pmShadow)' },
+          h('rect', { x: '414', y: '348', width: '174', height: '48', rx: '24', fill: '#FFFFFF' }),
+          h('rect', { x: '414.5', y: '348.5', width: '173', height: '47', rx: '23.5', stroke: 'url(#pmGrad)', strokeWidth: '1.5' }),
+          h('circle', { cx: '438', cy: '372', r: '12', fill: 'url(#pmGrad)' }),
+          h('path', { d: 'M433 372l3.5 3.5 6.5-7', stroke: '#FFFFFF', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' }),
+          h('text', { x: '458', y: '376', fill: '#0F172A', fontFamily: 'Spline Sans, sans-serif', fontSize: '13', fontWeight: '600' }, 'Certified Partner')
+        )
+      )
+    );
+  }
 
   function PageContent() {
     return h(S.Page, { brand: 'corporate', partner: true },
 
       h(S.AnnouncementBar, {
         text: 'SiteMinder Partner Awards & Q1 Ecosystem Sessions — see what’s coming up for partners.',
-        link: { label: 'Explore events', href: './resources-events.html#events' }
+        link: { label: 'Explore events', href: PM_BASE + 'resources-events.html#events' }
       }),
 
       h(S.SubNav, PARTNER_NAV),
 
-      // 1. Split Hero — Partner eyebrow, clean blue CTA + inline existing-partner link, rich visual media
+      // 1. Split Hero — Rounded Partner Gradient Badge, crisp equal-width CTA buttons, custom layered animated hero
       h(S.PageHero, {
         layout: 'split',
-        eyebrow: 'SiteMinder Partners',
+        lockup: [
+          h('span', { key: 'pb', className: 'pm-hero-badge' },
+            h('span', { className: 'pm-hero-badge-dot', 'aria-hidden': 'true' }),
+            'SiteMinder Partners'
+          )
+        ],
         title: 'Grow With Confidence',
         text: 'Big ideas go further with the right partners. Whether you’re exploring a partnership or already working with us, discover new ways to reach more hotels, create more value and grow together.',
         actions: [
-          btn('w2p', 'primary', 'Explore ways to partner', { href: './ways-to-partner.html' }),
-          h('span', { key: 'sub', className: 'pm-hero-sub' },
-            'Already a partner? ',
-            h('a', { href: './resources-events.html' }, 'Find resources & events →')
-          )
+          btn('w2p', 'primary', 'Explore ways to partner', { href: PM_BASE + 'ways-to-partner.html' }),
+          btn('res', 'secondary', 'Resources & events', { href: PM_BASE + 'resources-events.html' })
         ],
-        media: h(S.MediaFrame, { photo: M('careers/sales-team-at-work.webp'), size: 'photo', alt: 'SiteMinder partners collaborating to grow hospitality businesses' })
+        media: h(PartnerHeroStage)
       }),
 
       // 2. Two-row Logo Marquee — immediate ecosystem scale right under hero (as in Figma 10110:37406)
@@ -151,7 +328,7 @@
         eyebrow: 'Global Ecosystem',
         title: 'Trusted by leading hospitality technology and distribution partners.',
         text: 'Connect alongside the world’s top PMSs, booking channels, RMS platforms and hospitality specialists.',
-        link: { label: 'Explore ways to partner', href: './ways-to-partner.html' },
+        link: { label: 'Explore ways to partner', href: PM_BASE + 'ways-to-partner.html' },
         rows: 2,
         logos: ECOSYSTEM_LOGOS
       }),
@@ -259,7 +436,7 @@
           'Connect with our partner leadership, product specialists and hospitality innovators in London to explore new commercial opportunities, technical integrations and what’s next for hotel commerce.'
         ],
         action: btn('nv', 'primary', 'Register for NoVacancy London ↗', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }),
-        link: { label: 'See all partner events & webinars', href: './resources-events.html#events' },
+        link: { label: 'See all partner events & webinars', href: PM_BASE + 'resources-events.html#events' },
         media: h(S.MediaFrame, { photo: M('fg/about-hero-office.webp'), size: 'photo', alt: 'NoVacancy London partner showcase and hospitality event' })
       }),
 
@@ -317,7 +494,7 @@
               h('h2', { 'data-reveal': 'off' }, 'Latest from the partner ecosystem'),
               h('p', null, 'Research, co-marketing toolkits and practical enablement to help you turn insight into growth.')
             ),
-            btn('allres', 'secondary', 'Browse all resources', { href: './resources-events.html' })
+            btn('allres', 'secondary', 'Browse all resources', { href: PM_BASE + 'resources-events.html' })
           ),
           h('div', { className: 'pm-post-grid' },
             h('div', { className: 'pm-post-wrap' },
@@ -370,7 +547,7 @@
         text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing kits — or explore public resources and upcoming sessions.',
         actions: [
           btn('hub', 'white', 'Sign in to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
-          btn('res2', 'primary', 'Explore partner resources', { href: './resources-events.html' })
+          btn('res2', 'primary', 'Explore partner resources', { href: PM_BASE + 'resources-events.html' })
         ]
       }),
 
@@ -379,8 +556,8 @@
         title: 'Ready to grow with confidence?',
         text: 'Choose your partner route or speak with our team to start your next chapter with SiteMinder.',
         actions: [
-          btn('cta1', 'secondary', 'Apply or get in touch', { href: './apply-contact.html' }),
-          btn('cta2', 'white', 'Explore ways to partner', { href: './ways-to-partner.html' })
+          btn('cta1', 'secondary', 'Apply or get in touch', { href: PM_BASE + 'apply-contact.html' }),
+          btn('cta2', 'white', 'Explore ways to partner', { href: PM_BASE + 'ways-to-partner.html' })
         ]
       })
     );

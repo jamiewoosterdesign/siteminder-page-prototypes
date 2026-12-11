@@ -33,29 +33,31 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, C = H.CONTACT, KI = H.KI, btn = H.btn;
 
+  var PM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/partners-microsite/' : '/partners-microsite/';
+  var GEM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/' : '/';
   var LOCAL = {
-    '/partner/': './index.html',
-    '/partner/ways-to-partner/': './ways-to-partner.html',
-    '/partner/resources-events/': './resources-events.html',
-    '/partner/apply-contact/': './apply-contact.html',
-    '/downloads/': '../downloads.html',
-    '/events/': '../events.html',
-    '/r/': '../blog.html',
-    '/case-studies/': '../case-studies.html'
+    '/partner/': PM_BASE,
+    '/partner/ways-to-partner/': PM_BASE + 'ways-to-partner.html',
+    '/partner/resources-events/': PM_BASE + 'resources-events.html',
+    '/partner/apply-contact/': PM_BASE + 'apply-contact.html',
+    '/downloads/': GEM_BASE + 'downloads.html',
+    '/events/': GEM_BASE + 'events.html',
+    '/r/': GEM_BASE + 'blog.html',
+    '/case-studies/': GEM_BASE + 'case-studies.html'
   };
   S.setLinkResolver(function (path) {
-    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('../') === 0) return path;
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/gemini/') === 0 || path.indexOf('/partners-microsite/') === 0) return path;
     return LOCAL[path] || ('https://www.siteminder.com' + path);
   });
 
   var PARTNER_NAV = {
     title: 'SiteMinder Partners',
-    href: './index.html',
+    href: PM_BASE,
     items: [
-      { label: 'Home', href: './index.html' },
-      { label: 'Ways to Partner', href: './ways-to-partner.html' },
-      { label: 'Resources & Events', href: './resources-events.html' },
-      { label: 'Apply / Contact', href: './apply-contact.html', active: true },
+      { label: 'Home', href: PM_BASE },
+      { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
+      { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
+      { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html', active: true },
       { label: 'Partner Hub ↗', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
@@ -128,7 +130,7 @@
             title: [h(React.Fragment, { key: 't' }, 'Already a SiteMinder', h('br'), 'partner?')],
             text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing toolkits.',
             action: btn('hub', 'white', 'Sign in to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
-            link: { label: 'Browse public resources & events', href: './resources-events.html' }
+            link: { label: 'Browse public resources & events', href: PM_BASE + 'resources-events.html' }
           }
         ]
       }),
@@ -149,8 +151,8 @@
         eyebrow: 'Still exploring?',
         title: 'More from SiteMinder Partners.',
         items: [
-          { label: 'Ways to Partner', text: 'Compare Build, Implement, Refer and Resell pathways.', href: './ways-to-partner.html' },
-          { label: 'Resources & Events', text: 'Research, toolkits, LMS learning and upcoming events.', href: './resources-events.html' },
+          { label: 'Ways to Partner', text: 'Compare Build, Implement, Refer and Resell pathways.', href: PM_BASE + 'ways-to-partner.html' },
+          { label: 'Resources & Events', text: 'Research, toolkits, LMS learning and upcoming events.', href: PM_BASE + 'resources-events.html' },
           { label: 'Developer Guide ↗', text: 'API standards and technical certification documentation.', href: 'https://www.siteminder.com/developer-guide/' }
         ]
       })

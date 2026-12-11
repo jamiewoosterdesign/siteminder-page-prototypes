@@ -38,29 +38,31 @@
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, M = H.M, MA = H.MA, btn = H.btn;
 
+  var PM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/partners-microsite/' : '/partners-microsite/';
+  var GEM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/' : '/';
   var LOCAL = {
-    '/partner/': './index.html',
-    '/partner/ways-to-partner/': './ways-to-partner.html',
-    '/partner/resources-events/': './resources-events.html',
-    '/partner/apply-contact/': './apply-contact.html',
-    '/downloads/': '../downloads.html',
-    '/events/': '../events.html',
-    '/r/': '../blog.html',
-    '/case-studies/': '../case-studies.html'
+    '/partner/': PM_BASE,
+    '/partner/ways-to-partner/': PM_BASE + 'ways-to-partner.html',
+    '/partner/resources-events/': PM_BASE + 'resources-events.html',
+    '/partner/apply-contact/': PM_BASE + 'apply-contact.html',
+    '/downloads/': GEM_BASE + 'downloads.html',
+    '/events/': GEM_BASE + 'events.html',
+    '/r/': GEM_BASE + 'blog.html',
+    '/case-studies/': GEM_BASE + 'case-studies.html'
   };
   S.setLinkResolver(function (path) {
-    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('./') === 0 || path.indexOf('../') === 0) return path;
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/gemini/') === 0 || path.indexOf('/partners-microsite/') === 0) return path;
     return LOCAL[path] || ('https://www.siteminder.com' + path);
   });
 
   var PARTNER_NAV = {
     title: 'SiteMinder Partners',
-    href: './index.html',
+    href: PM_BASE,
     items: [
-      { label: 'Home', href: './index.html' },
-      { label: 'Ways to Partner', href: './ways-to-partner.html' },
-      { label: 'Resources & Events', href: './resources-events.html', active: true },
-      { label: 'Apply / Contact', href: './apply-contact.html' },
+      { label: 'Home', href: PM_BASE },
+      { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
+      { label: 'Resources & Events', href: PM_BASE + 'resources-events.html', active: true },
+      { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
       { label: 'Partner Hub ↗', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
@@ -212,7 +214,7 @@
             'In-person trade show and partner showcase. Meet SiteMinder’s partner leadership and technical specialists to discuss integrations, co-marketing and commercial opportunities across EMEA.'
           ],
           action: btn('nv-reg', 'primary', 'Register for NoVacancy London ↗', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }),
-          link: { label: 'Book a meeting with our partner team', href: './apply-contact.html' },
+          link: { label: 'Book a meeting with our partner team', href: PM_BASE + 'apply-contact.html' },
           media: h(S.MediaFrame, { photo: M('fg/about-hero-office.webp'), size: 'photo', alt: 'NoVacancy London partner showcase' })
         })
       ),
@@ -269,7 +271,7 @@
         text: 'Sign in to Partner Hub to access gated LMS courses, technical implementation resources, product updates and partner-only toolkits.',
         actions: [
           btn('hub-go', 'white', 'Sign in to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
-          btn('w2p-go', 'primary', 'Explore ways to partner', { href: './ways-to-partner.html' })
+          btn('w2p-go', 'primary', 'Explore ways to partner', { href: PM_BASE + 'ways-to-partner.html' })
         ]
       }),
 
@@ -278,8 +280,8 @@
         title: 'Want to collaborate on content, events or an integration?',
         text: 'Reach out to our partner team and we’ll connect you with the right specialist.',
         actions: [
-          btn('c1', 'secondary', 'Apply or get in touch', { href: './apply-contact.html' }),
-          btn('c2', 'white', 'Explore ways to partner', { href: './ways-to-partner.html' })
+          btn('c1', 'secondary', 'Apply or get in touch', { href: PM_BASE + 'apply-contact.html' }),
+          btn('c2', 'white', 'Explore ways to partner', { href: PM_BASE + 'ways-to-partner.html' })
         ]
       })
     );
