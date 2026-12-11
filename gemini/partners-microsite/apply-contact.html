@@ -24,6 +24,25 @@
 }
 .pm-done-card h2 { margin: 0; font: 400 28px/36px var(--font-display); color: var(--text-primary); }
 .pm-done-card p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+
+/* ContactChoices icon contrast & Partner branding on the dark Partner Hub card */
+.sm-contact-card-sales .sm-contact-icon {
+  color: var(--text-white);
+}
+.sm-contact-card-support::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--gradient-partner, linear-gradient(90deg, #8b5cf6 0%, #d946ef 50%, #f43f5e 100%));
+  z-index: 2;
+}
+.sm-contact-card-support .sm-contact-icon {
+  background: var(--gradient-partner, linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #f43f5e 100%));
+  color: var(--text-white);
+}
 </style>
 </head>
 <body>
@@ -58,7 +77,7 @@
       { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
       { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
       { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html', active: true },
-      { label: 'Partner Hub ↗', href: 'https://partnerhub.siteminder.com/' }
+      { label: 'Partner Hub', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
 
@@ -119,8 +138,8 @@
             icon: KI('PresentationChart'),
             title: [h(React.Fragment, { key: 't' }, 'Technology partner', h('br'), 'ready to integrate?')],
             text: 'Fast-track your connectivity application directly through SiteMinder’s Integrations portal, or review our API standards first.',
-            action: btn('tech', 'primary', 'Apply to integrate ↗', { href: 'https://www.siteminder.com/integrations/apply-now/#apply-now', target: '_blank', rel: 'noopener noreferrer' }),
-            link: { label: 'Read the Developer Guide ↗', href: 'https://www.siteminder.com/developer-guide/' }
+            action: btn('tech', 'primary', 'Apply to integrate', { href: 'https://www.siteminder.com/integrations/apply-now/#apply-now', target: '_blank', rel: 'noopener noreferrer' }),
+            link: { label: 'Read the Developer Guide', href: 'https://www.siteminder.com/developer-guide/' }
           },
           {
             tone: 'support',
@@ -129,7 +148,7 @@
             icon: KI('users-01'),
             title: [h(React.Fragment, { key: 't' }, 'Already a SiteMinder', h('br'), 'partner?')],
             text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing toolkits.',
-            action: btn('hub', 'white', 'Sign in to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
+            action: btn('hub', 'white', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
             link: { label: 'Browse public resources & events', href: PM_BASE + 'resources-events.html' }
           }
         ]
@@ -153,7 +172,7 @@
         items: [
           { label: 'Ways to Partner', text: 'Compare Build, Implement, Refer and Resell pathways.', href: PM_BASE + 'ways-to-partner.html' },
           { label: 'Resources & Events', text: 'Research, toolkits, LMS learning and upcoming events.', href: PM_BASE + 'resources-events.html' },
-          { label: 'Developer Guide ↗', text: 'API standards and technical certification documentation.', href: 'https://www.siteminder.com/developer-guide/' }
+          { label: 'Developer Guide', text: 'API standards and technical certification documentation.', href: 'https://www.siteminder.com/developer-guide/' }
         ]
       })
     );

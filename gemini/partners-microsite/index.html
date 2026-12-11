@@ -217,7 +217,7 @@
       { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
       { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
       { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
-      { label: 'Partner Hub ↗', href: 'https://partnerhub.siteminder.com/' }
+      { label: 'Partner Hub', href: 'https://partnerhub.siteminder.com/' }
     ]
   };
 
@@ -318,7 +318,7 @@
       partner: true,
       announcement: h(S.AnnouncementBar, {
         text: 'SiteMinder Partner Awards & Q1 Ecosystem Sessions — see what’s coming up for partners.',
-        link: { label: 'Explore events →', href: PM_BASE + 'resources-events.html#events' }
+        link: { label: 'Explore events', href: PM_BASE + 'resources-events.html#events' }
       })
     },
 
@@ -367,7 +367,12 @@
                   h('span', { className: 'pm-gp-ico', 'aria-hidden': 'true' }, pl.icon),
                   h('h3', { 'data-reveal': 'off' }, pl.title),
                   h('p', null, pl.text),
-                  h('span', { className: 'sm-text-link' }, 'Explore ' + pl.title.toLowerCase() + ' →')
+                  h('span', { className: 'sm-text-link', style: { display: 'inline-flex', alignItems: 'center', gap: '4px' } },
+                    'Explore ' + pl.title.toLowerCase(),
+                    h('svg', { width: 16, height: 16, viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': 'true' },
+                      h('path', { d: 'M7.5 15l5-5-5-5', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' })
+                    )
+                  )
                 );
               })
             )
@@ -454,7 +459,7 @@
         text: [
           'Connect with our partner leadership, product specialists and hospitality innovators in London to explore new commercial opportunities, technical integrations and what’s next for hotel commerce.'
         ],
-        action: btn('nv', 'primary', 'Register for NoVacancy London ↗', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }),
+        action: btn('nv', 'primary', 'Register for NoVacancy London', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }),
         link: { label: 'See all partner events & webinars', href: PM_BASE + 'resources-events.html#events' },
         media: h(S.MediaFrame, { photo: M('fg/about-hero-office.webp'), size: 'photo', alt: 'NoVacancy London partner showcase and hospitality event' })
       }),
@@ -464,7 +469,7 @@
         className: 'sm-pad-108',
         eyebrow: 'Partner Proof',
         title: 'Partnerships that move hospitality forward.',
-        link: { label: 'Read Hotel Hirsch 1783 case study ↗', href: 'https://www.siteminder.com/case-studies/hotel-hirsch-1783/' },
+        link: { label: 'Read Hotel Hirsch 1783 case study', href: 'https://www.siteminder.com/case-studies/hotel-hirsch-1783/' },
         items: [
           {
             company: 'Cloudbeds',
@@ -527,7 +532,7 @@
               }),
               h('div', { className: 'pm-post-sublink' },
                 'External resource · ',
-                h('a', { href: 'https://for.siteminder.com/AfPzegKDa', target: '_blank', rel: 'noopener noreferrer' }, 'Open partner toolkit ↗')
+                h('a', { href: 'https://for.siteminder.com/AfPzegKDa', target: '_blank', rel: 'noopener noreferrer' }, 'Open partner toolkit')
               )
             ),
             h('div', { className: 'pm-post-wrap' },
@@ -541,7 +546,7 @@
               }),
               h('div', { className: 'pm-post-sublink' },
                 'Direct download · ',
-                h('a', { href: 'https://downloads.siteminder.com/brand-research/brand-research-whitepaper-en.pdf', target: '_blank', rel: 'noopener noreferrer' }, 'Download PDF whitepaper ↗')
+                h('a', { href: 'https://downloads.siteminder.com/brand-research/brand-research-whitepaper-en.pdf', target: '_blank', rel: 'noopener noreferrer' }, 'Download PDF whitepaper')
               )
             ),
             h('div', { className: 'pm-post-wrap' },
@@ -565,7 +570,7 @@
         title: 'Already a partner? There’s more ahead.',
         text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing kits — or explore public resources and upcoming sessions.',
         actions: [
-          btn('hub', 'white', 'Sign in to Partner Hub ↗', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
+          btn('hub', 'white', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
           btn('res2', 'primary', 'Explore partner resources', { href: PM_BASE + 'resources-events.html' })
         ]
       }),
