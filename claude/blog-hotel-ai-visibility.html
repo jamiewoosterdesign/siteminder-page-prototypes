@@ -46,11 +46,15 @@
 .post-author p { margin: 0; }
 
 .post-aside { display: grid; gap: var(--spacing-3xl); }
-.post-aside-promo { display: block; border-radius: var(--radius-xl); overflow: hidden; }
-.post-aside-promo img { display: block; width: 100%; height: auto; }
-.post-aside-demo { display: grid; gap: var(--spacing-xl); justify-items: center; text-align: center; }
-.post-aside-demo h3 { margin: 0; font: 400 20px/28px var(--font-display); color: var(--text-primary); }
-.post-aside-demo a.post-aside-promo { width: 100%; }
+.post-cta-card { overflow: hidden; border: 1px solid var(--border-secondary); border-radius: var(--radius-3xl); background: var(--bg-primary); box-shadow: var(--shadow-xs); }
+.post-cta-card-art, .post-cta-card-art img { display: block; width: 100%; height: auto; }
+.post-cta-card-body { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3xl); padding: var(--spacing-3xl) var(--spacing-3xl) 28px; text-align: center; }
+.post-cta-card-icon { display: block; margin-bottom: calc(var(--spacing-xl) - var(--spacing-3xl)); }
+.post-cta-card h3 { margin: 0; font: 400 24px/28px var(--font-display); color: var(--text-primary); }
+.post-cta-card h3 + p { margin: calc(var(--spacing-md) - var(--spacing-3xl)) 0 0; font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
+.post-cta-card h3.post-cta-card-narrow { max-width: 281px; }
+.post-cta-card-accent { color: var(--text-brand-tertiary, var(--brand-600)); }
+.post-cta-card .sm-btn { align-self: stretch; justify-content: center; }
 
 @media (max-width: 1100px) {
   .post-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-6xl); }
@@ -190,14 +194,21 @@
         submitLabel: 'Subscribe',
         onSubmit: function (v) { console.log('newsletter', v); }
       }),
-      h('a', { className: 'post-aside-promo', href: SM + '/dynamic-revenue-plus/' },
-        h('img', { src: IMG + 'sidebar-dynamic-revenue-plus.jpg', width: 516, height: 516, alt: '' })),
-      h('div', { className: 'post-aside-demo' },
-        h('h3', null, 'See how SiteMinder gives hotels unbeatable revenue results'),
-        h('a', { className: 'post-aside-promo', href: SM + '/watch-demo/' },
-          h('img', { src: IMG + 'sidebar-demo.png', width: 520, height: 380, alt: 'siteminder watch demo cta' })),
-        btn('wd', 'secondary', 'Watch demo')
-      )
+      /* Sidebar CTA cards (Figma: CTA card concepts · review, 4413:32860). The art panels are exported from Figma at 2x;
+         copy, icon and full-width kit Buttons are live. */
+      h('div', { className: 'post-cta-card' },
+        h('img', { className: 'post-cta-card-art', src: IMG + 'promo-dynamic-revenue-plus@2x.webp', width: 358, height: 300, alt: 'SiteMinder mobile app showing dynamic pricing recommendations', loading: 'lazy' }),
+        h('div', { className: 'post-cta-card-body' },
+          h('img', { className: 'post-cta-card-icon', src: IMG + 'dynamic-revenue-plus-icon.svg', width: 48, height: 48, alt: '' }),
+          h('h3', null, 'Dynamic Revenue ', h('span', { className: 'post-cta-card-accent' }, 'Plus')),
+          h('p', null, 'Tailored pricing recommendations powered by real-time property and market performance'),
+          h(S.Button, { hierarchy: 'primary', size: 'lg', href: SM + '/dynamic-revenue-plus/' }, 'Learn more'))),
+      h('div', { className: 'post-cta-card' },
+        h('a', { className: 'post-cta-card-art', href: SM + '/watch-demo/', 'aria-label': 'Watch the SiteMinder demo' },
+          h('img', { src: IMG + 'promo-watch-demo@2x.webp', width: 358, height: 232, alt: '', loading: 'lazy' })),
+        h('div', { className: 'post-cta-card-body' },
+          h('h3', { className: 'post-cta-card-narrow' }, 'See how SiteMinder gives hotels unbeatable revenue results.'),
+          h(S.Button, { hierarchy: 'secondary', size: 'lg', href: SM + '/watch-demo/' }, 'Watch demo')))
     );
   }
 
