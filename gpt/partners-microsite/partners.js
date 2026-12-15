@@ -96,9 +96,16 @@
       ),
     )
   }
-  // Original transparent master compositions include the feathered photograph and blue panel.
+  // The scene fades into the kit pattern independently of the full-opacity portrait.
   function heroArt(isWays = false) {
-    const file = isWays ? 'BG23_dynamic-revenue-plus-hero@2x.webp' : 'BG28_channels-plus-hero@2x.webp'
+    const layer = (file, className) =>
+      h('img', {
+        src: base + 'media/' + file + '.webp',
+        className,
+        alt: '',
+        width: 1254,
+        height: 1254,
+      })
     const nodes = [
       [20, 23],
       [78, 17],
@@ -138,7 +145,9 @@
     return h(
       'div',
       { className: 'heroArt ' + (isWays ? 'pathsArt' : 'homeArt'), 'aria-hidden': true },
-      h('img', { src: base + 'media/' + file, alt: '', className: 'portrait', width: 1296, height: 1260 }),
+      photo(isWays ? 'BGP03_lite-come-together.svg' : 'BGP01_lite-waves.svg', '', 'heroPattern'),
+      layer(isWays ? 'lounge' : 'courtyard', 'heroSetting'),
+      layer(isWays ? 'consultant' : 'conversation', 'portrait'),
       box('floatCard emblem', graphic),
       box('floatCard caption', caption),
     )

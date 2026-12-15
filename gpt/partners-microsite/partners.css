@@ -137,11 +137,52 @@ body {
   width: min(100%, 548px);
   margin-inline: auto;
   container-type: inline-size;
+  aspect-ratio: 1.05;
+  --frame: 4.6cqw;
+  --offset: 8%;
+}
+.heroArt > img {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--frame);
+}
+.heroPattern {
+  width: 78%;
+  height: 64%;
+  top: 16%;
+  right: 3%;
+  background: var(--brand-600);
+}
+.heroSetting,
+.portrait {
+  width: 81%;
+  bottom: 4%;
+  left: var(--offset);
+}
+.heroSetting {
+  height: 65%;
+  mask-image: linear-gradient(125deg, black 12%, rgba(0, 0, 0, 0.8) 27%, transparent 53%),
+    linear-gradient(0deg, black 0%, black 35%, transparent 72%);
+  box-shadow: inset 0 0 0 1px #ffffff66;
 }
 .portrait {
-  display: block;
-  width: 100%;
   height: auto;
+}
+.pathsArt .heroPattern {
+  left: 3%;
+  top: 17%;
+  right: auto;
+}
+.pathsArt .heroSetting,
+.pathsArt .portrait {
+  left: auto;
+  right: var(--offset);
+}
+.pathsArt .heroSetting {
+  height: 68%;
+  mask-image: linear-gradient(222deg, black 5%, transparent 69%),
+    linear-gradient(0deg, black 28%, transparent 87%);
 }
 .floatCard {
   position: absolute;
@@ -160,20 +201,20 @@ body {
   aspect-ratio: 1;
 }
 .homeArt .emblem {
-  right: 4%;
-  top: 22%;
+  right: 0;
+  top: 10%;
 }
 .homeArt .caption {
-  left: 5%;
-  bottom: 13%;
+  left: 2%;
+  bottom: 14%;
 }
 .pathsArt .emblem {
-  left: 4%;
-  top: 20%;
+  left: 5%;
+  top: 23%;
 }
 .pathsArt .caption {
   right: 0;
-  bottom: 13%;
+  bottom: 19%;
 }
 .constellation {
   position: relative;
