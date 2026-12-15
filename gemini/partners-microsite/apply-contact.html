@@ -10,6 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<script src="/gemini/partners-microsite/partner-shell.js"></script>
 <style>
 .pm-done-card {
   padding: 40px 32px;
@@ -51,39 +52,15 @@
 (function () {
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, C = H.CONTACT, KI = H.KI, btn = H.btn;
-
-  var PM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/partners-microsite/' : '/partners-microsite/';
-  var GEM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/' : '/';
-  var LOCAL = {
-    '/partner/': PM_BASE,
-    '/partner/ways-to-partner/': PM_BASE + 'ways-to-partner.html',
-    '/partner/resources-events/': PM_BASE + 'resources-events.html',
-    '/partner/apply-contact/': PM_BASE + 'apply-contact.html',
-    '/downloads/': GEM_BASE + 'downloads.html',
-    '/events/': GEM_BASE + 'events.html',
-    '/r/': GEM_BASE + 'blog.html',
-    '/case-studies/': GEM_BASE + 'case-studies.html'
-  };
-  S.setLinkResolver(function (path) {
-    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/gemini/') === 0 || path.indexOf('/partners-microsite/') === 0) return path;
-    return LOCAL[path] || ('https://www.siteminder.com' + path);
-  });
-
-  var PARTNER_NAV = {
-    title: 'SiteMinder Partners',
-    href: PM_BASE,
-    items: [
-      { label: 'Home', href: PM_BASE },
-      { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
-      { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
-      { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html', active: true },
-      { label: 'Partner Hub (Sign in)', href: 'https://partnerhub.siteminder.com/' }
-    ]
-  };
+  var PM = window.PM_SHELL, PM_BASE = PM.PM_BASE;
 
   function PartnerFormPanel() {
     var st = React.useState(null);
     var sent = st[0];
+    var validRoutes = ['Build', 'Implement', 'Refer', 'Resell', 'Not sure yet'];
+    var preRoute = PM.getParam('route');
+    if (validRoutes.indexOf(preRoute) === -1) preRoute = '';
+    var routeOptions = preRoute ? [preRoute].concat(validRoutes.filter(function (r) { return r !== preRoute; })) : validRoutes;
 
     if (sent) {
       return h('div', { className: 'pm-done-card', role: 'status' },
@@ -100,7 +77,7 @@
       title: 'Tell us about your business',
       text: 'Share the details we need to understand your enquiry and identify the right next step.',
       fields: [
-        { name: 'route', label: 'Partner route', type: 'select', required: true, options: ['Build', 'Implement', 'Refer', 'Resell', 'Not sure yet'] },
+        { name: 'route', label: 'Partner route', type: 'select', required: true, options: routeOptions },
         { name: 'company', label: 'Organisation name', required: true },
         { name: 'country', label: 'Market / country', required: true },
         { name: 'name', label: 'Contact name', required: true, autoComplete: 'name' },
@@ -115,9 +92,9 @@
   }
 
   function PageContent() {
-    return h(S.Page, { brand: 'corporate', partner: true },
+    return h(S.Page, { brand: 'corporate', partner: true, nav: false },
 
-      h(S.SubNav, PARTNER_NAV),
+      h(PM.PartnerHeader, { active: 'apply' }),
 
       // 1. Official UI Kit Partner Hero pattern: split hero with PartnerBadge lock-up + FormCard (variant="partners")
       h(S.PageHero, {
@@ -140,7 +117,7 @@
             icon: KI('PresentationChart'),
             title: [h(React.Fragment, { key: 't' }, 'Technology partner', h('br'), 'ready to integrate?')],
             text: 'Fast-track your connectivity application directly through SiteMinder’s Integrations portal, or review our API standards first.',
-            action: btn('tech', 'primary', 'Apply to integrate', { href: 'https://www.siteminder.com/integrations/apply-now/#apply-now', target: '_blank', rel: 'noopener noreferrer' }),
+            action: btn('tech', 'primary', 'Apply to integrate', { href: 'https://www.siteminder.com/integrations/apply-now/#apply-now', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() }),
             link: { label: 'Read the Developer Guide', href: 'https://www.siteminder.com/developer-guide/' }
           },
           {
@@ -150,7 +127,7 @@
             icon: KI('users-01'),
             title: [h(React.Fragment, { key: 't' }, 'Already a SiteMinder', h('br'), 'partner?')],
             text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing toolkits.',
-            action: btn('hub', 'white', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
+            action: btn('hub', 'white', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() }),
             link: { label: 'Browse public resources & events', href: PM_BASE + 'resources-events.html' }
           }
         ]

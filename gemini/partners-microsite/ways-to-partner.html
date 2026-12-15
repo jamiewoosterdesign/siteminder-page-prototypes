@@ -10,6 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<script src="/gemini/partners-microsite/partner-shell.js"></script>
 <style>
 .pm-band-wrap { background: var(--bg-primary); }
 .pm-gradient-panel {
@@ -65,40 +66,12 @@
 (function () {
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, M = H.M, MA = H.MA, KI = H.KI, btn = H.btn, LOGO = H.LOGO;
-
-  var PM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/partners-microsite/' : '/partners-microsite/';
-  var GEM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/' : '/';
-  var LOCAL = {
-    '/partner/': PM_BASE,
-    '/partner/ways-to-partner/': PM_BASE + 'ways-to-partner.html',
-    '/partner/resources-events/': PM_BASE + 'resources-events.html',
-    '/partner/apply-contact/': PM_BASE + 'apply-contact.html',
-    '/downloads/': GEM_BASE + 'downloads.html',
-    '/events/': GEM_BASE + 'events.html',
-    '/r/': GEM_BASE + 'blog.html',
-    '/case-studies/': GEM_BASE + 'case-studies.html'
-  };
-  S.setLinkResolver(function (path) {
-    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/gemini/') === 0 || path.indexOf('/partners-microsite/') === 0) return path;
-    return LOCAL[path] || ('https://www.siteminder.com' + path);
-  });
-
-  var PARTNER_NAV = {
-    title: 'SiteMinder Partners',
-    href: PM_BASE,
-    items: [
-      { label: 'Home', href: PM_BASE },
-      { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html', active: true },
-      { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
-      { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
-      { label: 'Partner Hub (Sign in)', href: 'https://partnerhub.siteminder.com/' }
-    ]
-  };
+  var PM = window.PM_SHELL, PM_BASE = PM.PM_BASE;
 
   function PageContent() {
-    return h(S.Page, { brand: 'corporate', partner: true },
+    return h(S.Page, { brand: 'corporate', partner: true, nav: false },
 
-      h(S.SubNav, PARTNER_NAV),
+      h(PM.PartnerHeader, { active: 'ways' }),
 
       // 1. Centered Hero
       h(S.PageHero, {
@@ -108,7 +81,7 @@
         text: 'Whether you build hospitality technology, implement solutions for hotels, refer your network or resell SiteMinder, explore the pathway that fits your business.',
         actions: [
           btn('apply', 'primary', 'Apply or enquire', { href: PM_BASE + 'apply-contact.html' }),
-          btn('dev', 'secondary', 'Developer Guide', { href: 'https://www.siteminder.com/developer-guide/', target: '_blank', rel: 'noopener noreferrer' })
+          btn('dev', 'secondary', 'Developer Guide', { href: 'https://www.siteminder.com/developer-guide/', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() })
         ]
       }),
 
@@ -141,7 +114,7 @@
             { icon: KI('book-closed'), title: 'Review the Developer Guide', text: 'Explore API standards, integration scopes and certification expectations before you build.' },
             { icon: KI('globe'), title: 'Fast-track technical application', text: 'Submit your integration details directly via the Integrations application portal.' }
           ],
-          action: btn('b-apply', 'primary', 'Apply to integrate', { href: 'https://www.siteminder.com/integrations/apply-now/#apply-now', target: '_blank', rel: 'noopener noreferrer' }),
+          action: btn('b-apply', 'primary', 'Apply to integrate', { href: 'https://www.siteminder.com/integrations/apply-now/#apply-now', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() }),
           link: { label: 'Open Developer Guide', href: 'https://www.siteminder.com/developer-guide/' },
           media: MA('A02', { force: true, alt: 'One update synced across every hospitality channel' })
         })
@@ -162,8 +135,8 @@
             { icon: KI('users-01'), title: 'Structured onboarding & LMS courses', text: 'Existing partners can sign in to Partner Hub for implementation guides and SiteMinder Multi-Property (2024) training.' },
             { icon: KI('show_chart'), title: 'Ongoing enablement support', text: 'Stay aligned with our partner team on product updates and rollout best practices.' }
           ],
-          action: btn('i-hub', 'primary', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
-          link: { label: 'New to SiteMinder? Speak with our team', href: PM_BASE + 'apply-contact.html' },
+          action: btn('i-hub', 'primary', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() }),
+          link: { label: 'New to SiteMinder? Speak with our team', href: PM.routeUrl('Implement') },
           media: MA('A19', { force: true, alt: 'Multi-property portfolio health and onboarding overview' })
         })
       ),
@@ -190,7 +163,7 @@
                   ]
                 }),
                 h('div', { className: 'pm-gp-actions' },
-                  btn('ref-cta', 'primary', 'Enquire about referring', { href: PM_BASE + 'apply-contact.html' })
+                  btn('ref-cta', 'primary', 'Enquire about referring', { href: PM.routeUrl('Refer') })
                 )
               ),
               h('div', { id: 'route-resell', className: 'pm-gp-card' },
@@ -205,7 +178,7 @@
                   ]
                 }),
                 h('div', { className: 'pm-gp-actions' },
-                  btn('res-cta', 'primary', 'Enquire about reselling', { href: PM_BASE + 'apply-contact.html' })
+                  btn('res-cta', 'primary', 'Enquire about reselling', { href: PM.routeUrl('Resell') })
                 )
               )
             )
@@ -218,7 +191,7 @@
         layout: 'split',
         title: ['Join a connected', h('br', { key: 'br' }), 'global ecosystem.'],
         text: 'SiteMinder connects PMSs, RMSs, booking channels, payment gateways and hospitality specialists into one seamless commerce ecosystem.',
-        actions: btn('int', 'primary', 'Explore Integrations Hub', { href: 'https://www.siteminder.com/integrations/', target: '_blank', rel: 'noopener noreferrer', size: 'sm' }),
+        actions: btn('int', 'primary', 'Explore Integrations Hub', { href: 'https://www.siteminder.com/integrations/', target: '_blank', rel: 'noopener noreferrer', size: 'sm', iconTrailing: PM.extIcon() }),
         logos: [LOGO('Cloudbeds'), LOGO('Oracle'), LOGO('Mews'), LOGO('Apaleo'), LOGO('Protel'), LOGO('RMS'), LOGO('Booking.com'), LOGO('Expedia'), LOGO('Airbnb')]
       }),
 

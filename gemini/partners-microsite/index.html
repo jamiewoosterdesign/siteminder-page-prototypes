@@ -10,6 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://siteminder-ui-kit-26.vercel.app/kit/smui.js"></script>
+<script src="/gemini/partners-microsite/partner-shell.js"></script>
 <style>
 /* Refined Rounded Partner Gradient Pill Badge (crisp white pill + subtle Partner gradient border) */
 .pm-hero-badge {
@@ -193,35 +194,7 @@ section.sm-navy .sm-sec-eyebrow { color: var(--brand-200); }
 (function () {
   var S = window.SMUI, h = React.createElement;
   var H = window.SMUI_HELPERS, M = H.M, MA = H.MA, KI = H.KI, btn = H.btn, LOGO = H.LOGO;
-
-  var PM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/partners-microsite/' : '/partners-microsite/';
-  var GEM_BASE = location.pathname.indexOf('/gemini/') !== -1 ? '/gemini/' : '/';
-  var LOCAL = {
-    '/partner/': PM_BASE,
-    '/partner/ways-to-partner/': PM_BASE + 'ways-to-partner.html',
-    '/partner/resources-events/': PM_BASE + 'resources-events.html',
-    '/partner/apply-contact/': PM_BASE + 'apply-contact.html',
-    '/downloads/': GEM_BASE + 'downloads.html',
-    '/events/': GEM_BASE + 'events.html',
-    '/r/': GEM_BASE + 'blog.html',
-    '/case-studies/': GEM_BASE + 'case-studies.html'
-  };
-  S.setLinkResolver(function (path) {
-    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/' || path.indexOf('/gemini/') === 0 || path.indexOf('/partners-microsite/') === 0) return path;
-    return LOCAL[path] || ('https://www.siteminder.com' + path);
-  });
-
-  var PARTNER_NAV = {
-    title: 'SiteMinder Partners',
-    href: PM_BASE,
-    items: [
-      { label: 'Home', href: PM_BASE, active: true },
-      { label: 'Ways to Partner', href: PM_BASE + 'ways-to-partner.html' },
-      { label: 'Resources & Events', href: PM_BASE + 'resources-events.html' },
-      { label: 'Apply / Contact', href: PM_BASE + 'apply-contact.html' },
-      { label: 'Partner Hub (Sign in)', href: 'https://partnerhub.siteminder.com/' }
-    ]
-  };
+  var PM = window.PM_SHELL, PM_BASE = PM.PM_BASE;
 
   var ECOSYSTEM_LOGOS = [
     LOGO('Booking.com'), LOGO('Airbnb'), LOGO('Google'), LOGO('Trip.com'),
@@ -231,10 +204,10 @@ section.sm-navy .sm-sec-eyebrow { color: var(--brand-200); }
   ];
 
   var PILLARS = [
-    { id: 'reach', icon: KI('globe'), title: 'Reach', text: 'Open doors to new opportunities and connect into an ecosystem that helps hotels worldwide find the solutions they need.', href: PM_BASE + 'resources-events.html#browse' },
-    { id: 'strength', icon: KI('users-01'), title: 'Strength', text: 'Get the guidance, expertise and practical support to make more of your partnership. We invest in your success.', href: PM_BASE + 'resources-events.html#build-implement' },
-    { id: 'visibility', icon: KI('Megaphone'), title: 'Visibility', text: 'Stay ahead of what’s changing and put your business in front of the people and moments that matter.', href: PM_BASE + 'resources-events.html#events' },
-    { id: 'insight', icon: KI('show_chart'), title: 'Insight', text: 'Turn research and learning into your next move. Spot what’s next for your business and the hoteliers you serve.', href: PM_BASE + 'resources-events.html#latest' }
+    { id: 'reach', icon: KI('globe'), title: 'Reach', text: 'Open doors to new opportunities and connect into an ecosystem that helps hotels worldwide find the solutions they need.', href: PM.topicUrl('Reach') },
+    { id: 'strength', icon: KI('users-01'), title: 'Strength', text: 'Get the guidance, expertise and practical support to make more of your partnership. We invest in your success.', href: PM.topicUrl('Strength') },
+    { id: 'visibility', icon: KI('Megaphone'), title: 'Visibility', text: 'Stay ahead of what’s changing and put your business in front of the people and moments that matter.', href: PM.topicUrl('Visibility') },
+    { id: 'insight', icon: KI('show_chart'), title: 'Insight', text: 'Turn research and learning into your next move. Spot what’s next for your business and the hoteliers you serve.', href: PM.topicUrl('Insight') }
   ];
 
   function PartnerHeroStage() {
@@ -318,13 +291,10 @@ section.sm-navy .sm-sec-eyebrow { color: var(--brand-200); }
     return h(S.Page, {
       brand: 'corporate',
       partner: true,
-      announcement: h(S.AnnouncementBar, {
-        text: 'NoVacancy London (24–25 February 2027) — meet the SiteMinder partner team in London.',
-        link: { label: 'Event details', href: PM_BASE + 'resources-events.html#events' }
-      })
+      nav: false
     },
 
-      h(S.SubNav, PARTNER_NAV),
+      h(PM.PartnerHeader, { active: 'home' }),
 
       // 1. Split Hero — Rounded Partner Gradient Badge, crisp equal-width CTA buttons, custom layered animated hero
       h(S.PageHero, {
@@ -451,19 +421,19 @@ section.sm-navy .sm-sec-eyebrow { color: var(--brand-200); }
         ]
       }),
 
-      // 5. Featured Event Spotlight — Editorial Split FeatureRow (photo left, copy right)
+      // 5. Featured Event Spotlight — Editorial Split FeatureRow with real NoVacancy London artwork
       h(S.FeatureRow, {
         className: 'sm-band-tint',
         align: 'start',
         reverse: true,
-        kicker: 'Featured Event · 24–25 Feb 2027 · London, UK',
-        title: 'Meet the SiteMinder partner team at NoVacancy London.',
+        kicker: 'In person · 24–25 February 2027 · London, UK',
+        title: 'Meet us at NoVacancy London.',
         text: [
-          'Connect with our partner leadership, product specialists and hospitality innovators in London to explore new commercial opportunities, technical integrations and what’s next for hotel commerce.'
+          'Connect with our partner team at Stand E36, ExCeL London. Explore integrations, commercial opportunities and what’s next for hotel commerce.'
         ],
-        action: btn('nv', 'primary', 'Register for NoVacancy London', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer' }),
+        action: btn('nv', 'primary', 'View NoVacancy London', { href: 'https://www.siteminder.com/events/novacancy-london-2027/', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() }),
         link: { label: 'See all partner events & webinars', href: PM_BASE + 'resources-events.html#events' },
-        media: h(S.MediaFrame, { photo: M('fg/about-hero-office.webp'), size: 'photo', alt: 'NoVacancy London partner showcase and hospitality event' })
+        media: h(S.MediaFrame, { photo: M('pages/events/novacancy-london.png'), size: 'photo', alt: 'NoVacancy London hospitality event artwork' })
       }),
 
       // 6. Interactive Partner Proof — StoryAccordion (approved Hotel Hirsch proof + partner story slots awaiting final approved copy)
@@ -572,7 +542,7 @@ section.sm-navy .sm-sec-eyebrow { color: var(--brand-200); }
         title: 'Already a partner? There’s more ahead.',
         text: 'Sign in to Partner Hub for LMS courses, technical documentation, implementation playbooks and co-marketing kits — or explore public resources and upcoming sessions.',
         actions: [
-          btn('hub', 'white', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer' }),
+          btn('hub', 'white', 'Sign in to Partner Hub', { href: 'https://partnerhub.siteminder.com/', target: '_blank', rel: 'noopener noreferrer', iconTrailing: PM.extIcon() }),
           btn('res2', 'primary', 'Explore partner resources', { href: PM_BASE + 'resources-events.html' })
         ]
       }),
