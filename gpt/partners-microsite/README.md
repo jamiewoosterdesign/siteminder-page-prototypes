@@ -4,6 +4,8 @@ Open `/gpt/` or `/gpt/partners-microsite/` on the prototype host. Serve the repo
 
 ## Design and content decisions
 
+- Use regular weight (400) for all button labels, navigation, filters and action links. Reserve medium and semibold for occasional emphasis outside controls.
+
 - The kit Page uses Product with the Partners switch. PageHero, IconCards, FeatureRow, MediaFrame, Button and SiteFooter come from the kit. Header uses the kit navigation styles with a partner-specific menu. Page-specific work includes the layered photography, route chooser, event image crop, filterable resource cards and Hub band.
 - Home and Ways use four original AI-generated photographs in `media/`. Each pairs a transparent foreground with a separately masked hotel scene over the kit’s Waves or Come Together pattern. The people and locations are illustrative. Two original motion elements sit above each hero and remain static under reduced motion. A02 demonstrates distribution on Ways. All other assets resolve through the kit. Photography is illustrative. Confirm approved property photography before treating images as the featured hotel.
 - Home uses the text-led Hotel Hirsch proof journey. Shorter copy makes room for the next step. Each pillar links to a filtered view. The report and toolkit have separate actions on the same card.
