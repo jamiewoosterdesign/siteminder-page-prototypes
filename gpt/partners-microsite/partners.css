@@ -659,9 +659,7 @@ body {
   margin-top: 28px;
   gap: 24px;
 }
-#details small {
-  font-size: 16px;
-}
+
 .compare {
   padding: 32px 0 96px;
 }
@@ -906,7 +904,50 @@ body {
     font-size: 14px;
     padding: 9px 10px;
   }
-  .choices button:last-child:nth-child(odd) {
-    grid-column: 1/-1;
+}
+.enquiryHero .sm-hero-trust {
+  width: 100%;
+}
+.directPaths {
+  display: grid;
+  gap: 24px;
+}
+.directPath {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-secondary);
+}
+.directPath p {
+  font: 400 18px/1.35 var(--font-body);
+  margin: 0 0 6px;
+  color: var(--text-primary);
+}
+.enquiryDone {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 56px 32px;
+  text-align: center;
+  background: white;
+  box-shadow: var(--elevation-2-card);
+  border-radius: 24px;
+}
+.enquiryDone h2 {
+  font: 400 32px/1.2 var(--font-display);
+  margin: 0;
+}
+.enquiryDone p {
+  font: 400 18px/1.4 var(--font-body);
+  margin: 0;
+}
+.enquiryDone .previewNote {
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .directPaths {
+    gap: 16px;
+  }
+  .directPath {
+    padding-top: 12px;
   }
 }

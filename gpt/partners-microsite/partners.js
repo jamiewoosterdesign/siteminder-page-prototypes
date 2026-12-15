@@ -24,7 +24,6 @@
   const integration = site + '/integrations/'
   const application = integration + 'apply-now/#apply-now'
   const programs = site + '/partner-programs/'
-  const signup = 'https://sm.siteminder.com/sm-partner-programs-signup-en.html'
   const event = site + '/events/novacancy-london-2027/'
   const story = site + '/case-studies/hotel-hirsch-1783/'
   const course =
@@ -232,7 +231,8 @@
     ['Insight', 'show_chart', 'Use traveller research to help hotels plan their next move.'],
   ]
   const topicURL = (name) => resources + '?topic=' + name + '#library'
-  const routeURL = (url, name) => url + '?route=' + name + '#routes'
+  const routeURL = (url, name) =>
+    url + '?route=' + encodeURIComponent(name) + (url === apply ? '#enquiry' : '#routes')
   const hubBand = () =>
     block(
       'hub',
@@ -352,62 +352,24 @@
     url.hash = id
     history.replaceState(null, '', url)
   }
-  function Routes({ enquiry = false }) {
+  function Routes() {
     const [choice, set] = React.useState(
-      enquiry && query.get('route') === 'Not sure yet'
-        ? 4
-        : Math.max(
-            0,
-            routes.findIndex((r) => r[0] === query.get('route')),
-          ),
+      Math.max(
+        0,
+        routes.findIndex(([name]) => name === query.get('route')),
+      ),
     )
-    const [name, , , heading, text, label, url] = routes[choice] || ['Not sure yet', 'comms']
-    const options = enquiry
-      ? [...routes, ['Not sure yet', 'search', 'I’m still exploring the options.']]
-      : routes
-    const handoffs = [
-      [
-        'Apply as a technology partner',
-        'Use the existing Integrations application to tell us about your product and the connection you want to build.',
-        application,
-        'Open Integrations form',
-      ],
-      [
-        'Help hotels get started',
-        'Use the Partner Programs sign-up form to introduce your business and the services you provide.',
-        signup,
-        'Open partner sign-up form',
-      ],
-      [
-        'Make an introduction',
-        'Review referral eligibility and rewards before joining a programme.',
-        programs,
-        'Review partner programmes',
-      ],
-      [
-        'Explore reseller opportunities',
-        'The reseller route is still being confirmed. Visit Partner Programs for the options currently available.',
-        programs,
-        'View partner programmes',
-      ],
-      [
-        'Find the right fit',
-        'Compare the routes to see where your expertise fits, or explore SiteMinder’s current partner programmes.',
-        programs,
-        'View partner programmes',
-      ],
-    ]
-    const [intro, description, destination, cta] = handoffs[choice]
+    const [name, , , heading, text, label, url] = routes[choice]
     return block(
       'routes',
       'selector',
-      title(enquiry ? 'What would you like to do?' : 'Compare partner routes'),
+      title('Compare partner routes'),
       box(
         'chooser',
         h(
           'div',
           { className: 'choices', role: 'group', 'aria-label': 'Choose a route' },
-          options.map(([route, symbol, summary], i) =>
+          routes.map(([route, symbol, summary], i) =>
             h(
               'button',
               {
@@ -419,7 +381,7 @@
                   choose('route', route, 'routes')
                 },
               },
-              symbol === 'search' ? KI('search-lg', 26) : UI(symbol, 26),
+              UI(symbol, 26),
               box('option', h('strong', null, route), h('span', null, summary)),
               chevronRight,
             ),
@@ -429,21 +391,9 @@
           'div',
           { id: 'details', 'aria-live': 'polite' },
           tag(name),
-          h('h3', null, enquiry ? intro : heading),
-          h('p', null, enquiry ? description : text),
-          enquiry
-            ? box(
-                'actions',
-                btn(cta, destination),
-                h(
-                  'small',
-                  null,
-                  destination === programs
-                    ? 'Opens SiteMinder Partner Programs'
-                    : 'You’ll enter your details on the next page.',
-                ),
-              )
-            : box('actions', link(label, url), btn('Start a partnership enquiry', routeURL(apply, name))),
+          h('h3', null, heading),
+          h('p', null, text),
+          box('actions', link(label, url), btn('Start a partnership enquiry', routeURL(apply, name))),
         ),
       ),
     )
@@ -625,24 +575,126 @@
       hubBand(),
     )
   }
+  const partnerOptions = [...routes.map(([name]) => name), 'Not sure yet']
+  function Enquiry() {
+    const [submitted, setSubmitted] = React.useState(false)
+    const panel = React.useRef(null)
+    const selected = query.get('route')
+    const restarting = React.useRef(false)
+    React.useLayoutEffect(() => {
+      if (submitted) {
+        panel.current.querySelector('[role="status"]').focus()
+        return
+      }
+      // FormCard starts its native select empty, even for a route-specific link.
+      const field = panel.current.querySelector('select[name="route"]')
+      if (partnerOptions.includes(selected)) field.value = selected
+      if (restarting.current) {
+        restarting.current = false
+        field.focus()
+      }
+    }, [submitted, selected])
+
+    return h(
+      'div',
+      { id: 'enquiry', ref: panel },
+      submitted
+        ? h(
+            'div',
+            { className: 'enquiryDone', role: 'status', tabIndex: -1 },
+            h(S.PartnerBadge, null, 'Confirmation preview'),
+            h('h2', null, 'Thanks for getting in touch'),
+            h('p', null, 'Our team will review your enquiry and contact you about the next step.'),
+            h('p', { className: 'previewNote' }, 'This is a prototype. No enquiry was sent.'),
+            link('Return to Ways to partner', ways),
+            h(
+              S.Button,
+              {
+                hierarchy: 'link-color',
+                size: 'md',
+                onClick: () => {
+                  restarting.current = true
+                  setSubmitted(false)
+                },
+              },
+              'Start another enquiry',
+            ),
+          )
+        : h(S.FormCard, {
+            variant: 'partners',
+            title: 'Tell us about your business',
+            text: 'Prototype only. Use sample details to preview the confirmation.',
+            fields: [
+              {
+                name: 'route',
+                label: 'Partner route',
+                type: 'select',
+                required: true,
+                options: partnerOptions,
+              },
+              {
+                name: 'organisation',
+                label: 'Organisation name',
+                required: true,
+                half: true,
+                autoComplete: 'organization',
+              },
+              {
+                name: 'market',
+                label: 'Country or market',
+                required: true,
+                half: true,
+                autoComplete: 'country-name',
+              },
+              { name: 'contact', label: 'Contact name', required: true, half: true, autoComplete: 'name' },
+              {
+                name: 'email',
+                label: 'Work email',
+                type: 'email',
+                required: true,
+                half: true,
+                autoComplete: 'email',
+              },
+              { name: 'website', label: 'Website (optional)', autoComplete: 'url' },
+              {
+                name: 'message',
+                label: 'What would you like to explore with SiteMinder?',
+                type: 'textarea',
+                required: true,
+              },
+            ],
+            submitLabel: 'Send partnership enquiry',
+            onSubmit: () => setSubmitted(true),
+          }),
+    )
+  }
   function Apply() {
     return h(
       React.Fragment,
       null,
       h(S.PageHero, {
-        layout: 'centered',
+        layout: 'split',
+        className: 'enquiryHero',
+        lockup: h(S.PartnerBadge, null, 'SiteMinder Partners'),
         title: 'Let’s explore what we could do together',
-        text: 'Choose how you’d like to work with us. We’ll link you to the relevant SiteMinder form or programme page.',
-        actions: [link('Already a partner? Go to Partner Hub', hub)],
+        text: 'Tell us how you’d like to work with SiteMinder. If you’re still deciding which route fits your business, choose “Not sure yet”.',
+        trust: box(
+          'directPaths',
+          box(
+            'directPath',
+            h('p', null, 'Ready to connect your technology?'),
+            link('Apply for an integration', application),
+          ),
+          box('directPath', h('p', null, 'Already a partner?'), link('Go to Partner Hub', hub)),
+        ),
+        media: h(Enquiry),
       }),
-      h(Routes, { enquiry: true }),
       block(
         'compare',
         'compare',
         title('Still exploring?'),
         box('actions', link('Compare partner routes', ways), link('Explore resources and events', resources)),
       ),
-      hubBand(),
     )
   }
   function App() {
