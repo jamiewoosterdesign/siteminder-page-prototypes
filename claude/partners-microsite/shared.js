@@ -54,7 +54,7 @@
   var STR = {
     en: {
       section: 'Partners', navLabel: 'Partner microsite',
-      home: 'Home', ways: 'Ways to Partner', resources: 'Resources & Events', apply: 'Apply / Contact', hub: 'Partner Hub',
+      home: 'Home', ways: 'Ways to partner', resources: 'Resources & events', apply: 'Apply / Contact', hub: 'Partner Hub',
       hubSr: ' (Partner Hub sign-in, opens partnerhub.siteminder.com)',
       language: 'Language', english: 'English', spanish: 'Español', esNote: 'Draft translation',
       opens: 'Opens {host}', opensSr: 'Leaves the partner microsite and opens {host}',
@@ -246,17 +246,17 @@
       pattern: 'be-bold',
       /* Deep link to the course after sign-in: to confirm with Ian. Lands on Partner Hub for now. */
       actions: [{ label: { en: 'Open the course', es: 'Abrir el curso' }, href: LINKS.hub, hub: true }] },
-    { id: 'developer-guide', kind: 'content', filter: 'technical', pillar: 'strength', access: 'external',
+    { id: 'developer-guide', kind: 'content', teaser: { en: '[Teaser to be supplied by Partner Marketing]', es: '[Resumen por confirmar]' }, filter: 'technical', pillar: 'strength', access: 'external',
       type: { en: 'Technical guidance', es: 'Guía técnica' },
       title: { en: 'Developer Guide', es: 'Developer Guide' },
       pattern: 'create-simplicity',
       actions: [{ label: { en: 'Explore the Developer Guide', es: 'Explorar la Developer Guide' }, href: LINKS.developer, external: true }] },
-    { id: 'integrations-apply', kind: 'content', filter: 'technical', pillar: 'reach', access: 'public',
+    { id: 'integrations-apply', kind: 'content', teaser: { en: '[Teaser to be supplied by Partner Marketing]', es: '[Resumen por confirmar]' }, filter: 'technical', pillar: 'reach', access: 'public',
       type: { en: 'Application', es: 'Solicitud' },
       title: { en: 'Apply as a technology partner', es: 'Solicita ser partner tecnológico' },
       pattern: 'waves',
       actions: [{ label: { en: 'Apply as a technology partner', es: 'Solicita ser partner tecnológico' }, href: LINKS.integrationsApply, external: true }] },
-    { id: 'hotel-hirsch', kind: 'content', filter: 'insight', access: 'public',
+    { id: 'hotel-hirsch', kind: 'content', teaser: { en: '[Teaser to be supplied by Partner Marketing]', es: '[Resumen por confirmar]' }, filter: 'insight', access: 'public',
       type: { en: 'Case study', es: 'Caso de éxito' },
       title: { en: 'Hotel Hirsch 1783', es: 'Hotel Hirsch 1783' },
       actions: [{ label: { en: 'Read the story', es: 'Leer la historia' }, href: LINKS.hirsch, external: true }] },
@@ -424,14 +424,16 @@
       H.MA(p.code, { force: true, alt: p.alt || a.title, ratio: p.ratio, bg: a.bgType === 'Gradient' ? null : undefined }));
   }
 
-  /** PM.HeroArt({ code, alt, chip }): the layered hero media: a bold partner-gradient panel, an animated master card over it (default C03
+  /** PM.HeroArt({ code, photo, alt, chip }): photo = a kit photo in the card instead of the animation (use it where an animation would show
+      figures the brief doesn't supply, e.g. C03's partner count).
+       the layered hero media: a bold partner-gradient panel, an animated master card over it (default C03
       "Partner network", the master's corporate Careers card, 342×428) and an optional glass chip (chip: { icon, title, text }).
       Same deliberate force: true exception as PM.Visual. Decorative layers are aria-hidden; the card keeps the animation's alt. */
   function HeroArt(p) {
     var code = p.code || 'C03', a = anim(code) || { w: 342, h: 428 };
     return h('div', { className: 'pm-hero-art' },
       h('div', { className: 'pm-hero-art-panel', 'aria-hidden': 'true' }),
-      h('div', { className: 'pm-hero-art-card' }, H.MA(code, { force: true, alt: p.alt || a.title, ratio: a.w + ' / ' + a.h })),
+      h('div', { className: 'pm-hero-art-card' }, p.photo ? h(S.MediaFrame, { photo: p.photo, size: 'photo', ratio: '342 / 428', alt: p.alt || '' }) : H.MA(code, { force: true, alt: p.alt || a.title, ratio: a.w + ' / ' + a.h })),
       p.chip && h('div', { className: 'pm-hero-art-chip' },
         h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, p.chip.icon),
         h('span', { className: 'pm-hero-art-chip-copy' }, h('strong', null, p.chip.title), p.chip.text && h('span', null, p.chip.text))));
@@ -598,6 +600,128 @@
         p.aside && h('div', { className: 'pm-rd-aside' }, p.aside)));
   }
 
+  /* ------------------------------------------------------------------ Standalone shell (round 4) ------------------------------------------------------------------ */
+  /* The microsite is standalone: its own header (no siteminder.com SiteNav, no announcement bar), the kit SiteFooter underneath.
+     KIT GAP: the kit has no microsite header, so PM.Header is custom, built from kit tokens, the kit logo and the kit Button. */
+
+  /** PM.Header({ active }): the microsite header. SiteMinder logo | "Partners" (home link), four page links (active one underlined in the
+      partner gradient) and Partner Hub (external, sign-in) on the right. Under 960px the links fold into a menu button. */
+  function Header(p) {
+    var active = (p && p.active) || 'home';
+    var open = React.useState(false), menuOpen = open[0], setOpen = open[1];
+    React.useEffect(function () {
+      if (!menuOpen) return;
+      var onKey = function (e) { if (e.key === 'Escape') setOpen(false); };
+      document.addEventListener('keydown', onKey); return function () { document.removeEventListener('keydown', onKey); };
+    }, [menuOpen]);
+    var links = [['home', 'home'], ['ways', 'ways'], ['resources', 'resources'], ['apply', 'apply']].map(function (l) {
+      return h('a', { key: l[0], href: page(l[0]), className: 'pm-hdr-link' + (active === l[0] ? ' is-active' : ''), 'aria-current': active === l[0] ? 'page' : undefined }, s(l[1]));
+    });
+    var hub = h(S.Button, { hierarchy: 'primary', size: 'md', href: LINKS.hub, className: 'pm-hdr-hub', iconLeading: LOCK },
+      s('hub'), h('span', { className: 'sm-visually-hidden' }, s('hubSr')));
+    return h('header', { className: 'pm-hdr' + (menuOpen ? ' is-open' : '') },
+      h('div', { className: 'pm-hdr-inner' },
+        h('a', { className: 'pm-hdr-brand', href: page('home'), 'aria-label': 'SiteMinder Partners home' },
+          h('img', { src: (S.assets && S.assets.logo) || H.M('logo.svg'), alt: 'SiteMinder', width: 132, height: 24 }),
+          h('span', { className: 'pm-hdr-sep', 'aria-hidden': 'true' }),
+          h('span', { className: 'pm-hdr-name' }, s('section'))),
+        h('nav', { className: 'pm-hdr-nav', 'aria-label': s('navLabel') }, links),
+        h('div', { className: 'pm-hdr-right' }, hub,
+          h('button', { type: 'button', className: 'pm-hdr-menu', 'aria-expanded': menuOpen, 'aria-controls': 'pm-hdr-panel', onClick: function () { setOpen(!menuOpen); } },
+            h('span', { className: 'sm-visually-hidden' }, menuOpen ? 'Close menu' : 'Open menu'),
+            h('span', { className: 'pm-hdr-burger', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))))),
+      h('div', { id: 'pm-hdr-panel', className: 'pm-hdr-panel', hidden: !menuOpen },
+        h('nav', { 'aria-label': s('navLabel') }, links),
+        h('div', { className: 'pm-hdr-panel-hub' }, h(Handoff, { href: LINKS.hub, hub: true, noHubLabel: true }, hub))));
+  }
+
+  /** PM.Shell({ active, children }): the page wrapper for every microsite page: kit Page (Corporate) without the siteminder.com SiteNav,
+      the microsite header, the page sections, then the kit SiteFooter. */
+  function Shell(p) {
+    return h(S.Page, { brand: 'corporate', nav: false, className: 'pm-page' }, h(Header, { active: p.active }), p.children);
+  }
+
+  /** PM.AnnounceChip({ label, text, href }): the slot for big announcements (brief: "design a slot for it"), shown above a hero title.
+      A small partner-pill label + the announcement + chevron, as one link (external ones get the handoff text for screen readers). */
+  function AnnounceChip(p) {
+    var ext = isExternal(p.href);
+    return h('a', { className: 'pm-announce', href: p.href },
+      h('span', { className: 'pm-announce-label' }, tx(p.label)),
+      h('span', { className: 'pm-announce-text' }, tx(p.text)),
+      ext && h('span', { className: 'sm-visually-hidden' }, ' (' + s('opensSr', { host: host(p.href) }) + ')'),
+      h('span', { className: 'pm-announce-chev', 'aria-hidden': 'true' }, ext ? EXT : CHEV));
+  }
+
+  /** PM.Spotlight({ id, eyebrow, title, text, actions, media, reverse, tint, className }): a split section, copy on one side and media
+      (photo, PM.Visual, a card) on the other. eyebrow renders as PM.Pill. reverse puts the media first on wide screens. */
+  function Spotlight(p) {
+    var tid = p.id ? p.id + '-title' : undefined;
+    return h('section', { id: p.id, 'aria-labelledby': tid, className: 'pm-sec pm-spot' + (p.tint ? ' sm-band-tint' : '') + (p.reverse ? ' pm-spot-rev' : '') + (p.className ? ' ' + p.className : '') },
+      h('div', { className: 'sm-container pm-spot-grid' },
+        h('div', { className: 'pm-spot-copy' },
+          p.eyebrow && h(Pill, null, p.eyebrow),
+          h('h2', { id: tid }, p.title),
+          [].concat(p.text || []).map(function (x, i) { return h('p', { key: i }, x); }),
+          p.children,
+          p.actions && h('div', { className: 'pm-spot-actions' }, p.actions)),
+        p.media && h('div', { className: 'pm-spot-media' }, p.media)));
+  }
+
+  /** PM.SplitBand({ id, items: [{ eyebrow, title, text, actions }] }): the closing navy panel, one or two columns side by side (divider
+      between), e.g. "Already a partner? There's more ahead." + "Your partner toolkit, all in one place". Actions sit on dark: pass
+      onDark: true / hierarchy 'white' to PM.Action. */
+  function SplitBand(p) {
+    var its = p.items || [];
+    return h('section', { id: p.id, className: 'pm-sec pm-splitband-sec' },
+      h('div', { className: 'sm-container' },
+        h('div', { className: 'pm-splitband' + (its.length > 1 ? ' pm-splitband-2' : '') },
+          its.map(function (it, i) {
+            var tid = (p.id || 'pm-sb') + '-' + i;
+            return h('div', { key: i, className: 'pm-splitband-col', role: 'group', 'aria-labelledby': tid },
+              it.eyebrow && h(Pill, null, it.eyebrow),
+              h('h2', { id: tid }, it.title),
+              [].concat(it.text || []).map(function (x, j) { return h('p', { key: j }, x); }),
+              it.actions && h('div', { className: 'pm-splitband-actions' }, it.actions));
+          }))));
+  }
+
+  /** PM.RoutePicker({ items, value, onChange, renderDetail, label, hash, idPrefix }): pattern 1, compact form. A list of routes on the left
+      (kit icon tile, name, one line) and the selected route's detail on the right, in a white panel topped with the partner gradient.
+      items: [{ key, icon, title, lead }]. renderDetail(key) returns the panel content. hash: true keeps the selection in the URL hash
+      (#build) and selects from it, so links like ways-to-partner#build open that route. Under 900px the panel follows the list. */
+  function RoutePicker(p) {
+    var keys = p.items.map(function (i) { return i.key; });
+    var fromHash = function () { var k = (window.location.hash || '').slice(1); return keys.indexOf(k) >= 0 ? k : null; };
+    var st = React.useState((p.hash && fromHash()) || p.value || keys[0]), cur = st[0], setCur = st[1];
+    var panelRef = React.useRef(null), rootRef = React.useRef(null);
+    React.useEffect(function () {
+      if (!p.hash) return;
+      var on = function () { var k = fromHash(); if (k) { setCur(k); if (rootRef.current) rootRef.current.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+      window.addEventListener('hashchange', on);
+      if (fromHash() && rootRef.current) setTimeout(function () { rootRef.current.scrollIntoView({ block: 'start' }); }, 300);
+      return function () { window.removeEventListener('hashchange', on); };
+    }, []);
+    React.useEffect(function () { if (p.value && p.value !== cur && keys.indexOf(p.value) >= 0) setCur(p.value); }, [p.value]);
+    function pick(k) {
+      setCur(k); if (p.onChange) p.onChange(k);
+      if (p.hash) { try { history.replaceState(null, '', '#' + k); } catch (e) {} }
+      if (window.innerWidth < 900 && panelRef.current) panelRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    var pid = (p.idPrefix || 'pm-rp') + '-panel';
+    return h('div', { ref: rootRef, className: 'pm-rp' },
+      h('div', { className: 'pm-rp-list' },
+        p.label && h('p', { className: 'pm-rp-label' }, p.label),
+        h('ul', null, p.items.map(function (it) {
+          var on = it.key === cur;
+          return h('li', { key: it.key },
+            h('button', { type: 'button', className: 'pm-rp-item' + (on ? ' is-on' : ''), 'aria-pressed': on, 'aria-controls': pid, onClick: function () { pick(it.key); } },
+              h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, it.icon),
+              h('span', { className: 'pm-rp-item-copy' }, h('strong', null, tx(it.title)), it.lead && h('span', null, tx(it.lead))),
+              h('span', { className: 'pm-rp-chev', 'aria-hidden': 'true' }, CHEV)));
+        }))),
+      h('div', { ref: panelRef, id: pid, className: 'pm-rp-panel', 'aria-live': 'polite' }, p.renderDetail(cur)));
+  }
+
   window.PM = {
     lang: function () { return LANG; }, setLang: setLang, t: t, tx: tx, str: s, STR: STR,
     url: url, page: page, host: host, isExternal: isExternal,
@@ -607,6 +731,7 @@
     Announcement: Announcement, Nav: Nav, Head: Head, Section: Section,
     Pill: Pill, Band: Band, Visual: Visual, HeroArt: HeroArt, LogoBand: LogoBand, LinkCard: LinkCard,
     AccessLabel: AccessLabel, Handoff: Handoff, Action: Action, PillarBadge: PillarBadge,
-    ContentCard: ContentCard, EventCard: EventCard, RouteCard: RouteCard, RouteDetail: RouteDetail
+    ContentCard: ContentCard, EventCard: EventCard, RouteCard: RouteCard, RouteDetail: RouteDetail,
+    Header: Header, Shell: Shell, AnnounceChip: AnnounceChip, Spotlight: Spotlight, SplitBand: SplitBand, RoutePicker: RoutePicker
   };
 })();

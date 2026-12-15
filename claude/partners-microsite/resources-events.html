@@ -13,127 +13,125 @@
 <link rel="stylesheet" href="/claude/partners-microsite/shared.css">
 <script src="/claude/partners-microsite/shared.js"></script>
 <style>
-/* Resources & Events only. CUSTOM (kit gap): the browse filters (kit sm-chip buttons in two labelled groups + a result count), the
-   selected-pillar note, the access-label legend, the layered hero art, the featured-event split and compact event rows (restyles of the
-   shared PM.EventCard) and the grids that hold the shared PM cards. Everything else is kit (PageHero, MediaFrame, Carousel, CtaBand) or the
-   shared PM patterns (PM.Band, PM.Visual, PM.Pill). Kit tokens only, no hex colours.
-   BRAND (round 3): plain Corporate page, no Partners switch. Partner brand ratio: red pill eyebrows on most section heads (Events, Latest,
-   Resources, Technical, Commercial and marketing, Next step) and a bold partner-gradient moment every 2 to 3 sections: the hero art panel,
-   the Multi-Property course card art in Latest, the A02 visual's art panel and the one PM.Band ("Grow your partnership"). The featured event sits on
-   the kit's deep-blue gradient (--gradient-brand-600-900) for contrast. */
+/* Resources & Events only (round 4: standalone microsite, PM.Shell; one idea per section, no repeated card blocks). CUSTOM (kit gap): the
+   compact event rows beside the featured event (restyles of the shared PM.EventCard), the browse filters (kit sm-chip buttons in two
+   labelled groups + a result count), the two white collection panels on the partner band with their link rows, and the three small
+   "Keep exploring" tiles. Everything else is kit (PageHero, MediaFrame, Carousel, Button, Badge) or the shared PM patterns. Kit tokens only.
+   BRAND: plain Corporate page. Partner brand ratio: red pill eyebrows on the section heads; bold partner moments: the Multi-Property card
+   art in Latest (section 3) and the one partner-gradient band holding the two collections (section 5). The featured event sits on the
+   kit's deep-blue gradient. No pale pink / violet fills. */
 .re-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
-.re-grid > li, .re-grid-2 > li { min-width: 0; }
-.re-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
+.re-grid > li { min-width: 0; }
 
-/* Hero: layered art (partner-gradient panel, team photo, glass chip linking to the featured event) */
-.re-hero-art { position: relative; width: 100%; max-width: 572px; aspect-ratio: 572 / 500; margin-inline: auto; }
-.re-hero-panel { position: absolute; top: 0; right: 0; width: 70%; height: 76%; border-radius: var(--radius-4xl); background: var(--gradient-partner); box-shadow: var(--shadow-xl); }
-.re-hero-photo { position: absolute; left: 0; bottom: 9%; width: 84%; overflow: hidden; border-radius: var(--radius-4xl); box-shadow: var(--shadow-2xl); }
-.re-hero-photo > * { display: block; width: 100%; height: auto; }
-.re-hero-chip { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--spacing-lg); max-width: 62%; padding: var(--spacing-lg) var(--spacing-xl); border: 1px solid var(--border-subtle-alpha); border-radius: var(--radius-xl); background: color-mix(in srgb, var(--base-white) 86%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--shadow-xl); color: inherit; text-decoration: none; font-family: var(--font-body); transition: transform .2s ease, box-shadow .2s ease; }
-.re-hero-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-2xl); }
-.re-hero-chip:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
-.re-hero-chip .sm-icon-tile { flex: none; margin: 0; }
-.re-hero-chip-copy { display: grid; gap: var(--spacing-xxs); min-width: 0; }
-.re-hero-chip-copy > span { font: 600 12px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text-quaternary); }
-.re-hero-chip-copy strong { font: 500 16px/22px var(--font-display); color: var(--text-primary); }
-.re-hero-chip-copy em { font-style: normal; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
-.re-hero-chip-chev { display: inline-flex; flex: none; width: 20px; height: 20px; color: var(--fg-brand-primary); }
-.re-hero-chip-chev svg { width: 100%; height: 100%; }
+/* Hero: compact centred kit PageHero, partner pill as the lock-up */
+.re-hero .pm-pill { margin-inline: auto; }
 
-/* Events: featured split on the deep-blue art panel, then compact rows */
-.re-events-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-3xl); margin-bottom: var(--spacing-5xl); }
-.re-events-head .sm-sec-head { margin: 0; }
-.re-feat.pm-event { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--spacing-7xl); overflow: visible; border: 0; border-radius: 0; background: none; }
-.re-feat .pm-event-media { display: flex; align-items: center; padding: var(--spacing-4xl); border-radius: var(--radius-4xl); background: var(--gradient-brand-600-900); box-shadow: var(--shadow-xl); }
+/* Section head with an action on the right */
+.re-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-2xl) var(--spacing-3xl); margin-bottom: var(--spacing-4xl); }
+.re-head-row .sm-sec-head { margin: 0; }
+
+/* Events: featured (deep-blue art panel) left, the two other events as compact rows right */
+.re-events { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--spacing-3xl); align-items: stretch; }
+.re-feat.pm-event { display: flex; flex-direction: column; }
+.re-feat .pm-event-media { padding: var(--spacing-2xl); background: var(--gradient-brand-600-900); }
 .re-feat .pm-event-frame { box-shadow: var(--shadow-2xl); }
-.re-feat .pm-event-body { justify-content: center; padding: 0; }
-.re-feat .pm-event-title { font-size: 40px; line-height: 48px; letter-spacing: -0.02em; }
-.re-feat .pm-ev-row dd { font-size: 18px; line-height: 26px; }
-.re-feat .pm-event-foot { margin-top: var(--spacing-xl); }
-.re-more-events-wrap { margin-top: var(--spacing-6xl); }
-.re-kicker { margin: 0 0 var(--spacing-lg); font: 600 14px/20px var(--font-body); color: var(--text-tertiary); }
-.re-ev-row.pm-event { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: center; height: 100%; box-sizing: border-box; transition: box-shadow .2s ease, transform .2s ease; }
-.re-ev-row:hover { box-shadow: var(--shadow-lg); }
-.re-ev-row .pm-event-media { padding: var(--spacing-xl) 0 var(--spacing-xl) var(--spacing-xl); }
-.re-ev-row .pm-event-body { gap: var(--spacing-md); padding: var(--spacing-xl) var(--spacing-2xl); }
-.re-ev-row .pm-event-title { font-size: 20px; line-height: 28px; letter-spacing: 0; }
-.re-ev-row .pm-event-foot { margin-top: var(--spacing-xs); padding-top: 0; }
-
+.re-feat .pm-event-body { gap: var(--spacing-md); padding: var(--spacing-2xl) var(--spacing-3xl) var(--spacing-3xl); }
+.re-feat .pm-event-title { font-size: 28px; line-height: 36px; }
+.re-ev-list { display: grid; grid-template-rows: auto 1fr 1fr; gap: var(--spacing-xl); margin: 0; padding: 0; list-style: none; }
+.re-ev-list > li { min-width: 0; }
+.re-kicker { margin: 0; font: 600 14px/20px var(--font-body); color: var(--text-tertiary); }
+.re-ev-row.pm-event { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: start; height: 100%; box-sizing: border-box; }
+.re-ev-row .pm-event-media { padding: var(--spacing-xl) 0 0 var(--spacing-xl); }
+.re-ev-row .pm-event-body { gap: var(--spacing-sm); padding: var(--spacing-xl); }
+.re-ev-row .pm-event-title { font-size: 18px; line-height: 25px; letter-spacing: 0; }
+.re-ev-row .pm-ev-list { gap: var(--spacing-xs); }
 .re-ev-row .pm-ev-row dd { font-size: 14px; line-height: 20px; }
+.re-ev-row .pm-event-foot { padding-top: var(--spacing-md); }
+.re-ev-row .pm-event-foot .sm-btn { min-height: 0; padding: var(--spacing-sm) var(--spacing-lg); font-size: 14px; }
 
-/* Latest (kit Carousel, cards variant, chevrons under the track; our own head so the eyebrow can be the red pill) */
+/* Latest (kit Carousel, cards variant, chevrons under the track; own head so the eyebrow can be the red pill) */
 .re-latest .sm-carousel { padding-block: 0; }
 .re-latest .sm-carousel-track { padding-inline: max(var(--gutter), calc((100% - 1146px) / 2)); scroll-padding-inline: max(var(--gutter), calc((100% - 1146px) / 2)); }
 .re-latest .sm-carousel-slide { display: flex; }
 .re-latest .sm-carousel-slide > .pm-card { width: 100%; }
-.re-latest .sm-carousel-nav { margin-top: var(--spacing-3xl); }
+.re-latest .sm-carousel-nav { margin-top: var(--spacing-2xl); }
+.re-latest .re-head-row { margin-bottom: var(--spacing-3xl); }
 
 /* Browse */
-.re-filters { display: grid; gap: var(--spacing-2xl); margin-bottom: var(--spacing-3xl); padding: var(--spacing-3xl); border-radius: var(--radius-2xl); background: var(--bg-secondary); }
-.re-fgroup { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--spacing-lg); align-items: center; }
+.re-filters { display: grid; gap: var(--spacing-xl); margin-bottom: var(--spacing-2xl); padding: var(--spacing-2xl) var(--spacing-3xl); border-radius: var(--radius-2xl); background: var(--bg-secondary); }
+.re-fgroup { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--spacing-lg); align-items: center; }
 .re-flabel { margin: 0; font: 600 14px/20px var(--font-body); color: var(--text-secondary); }
 .re-filters .sm-chips { justify-content: flex-start; gap: var(--spacing-md); margin: 0; }
 .re-filters .sm-chip { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
 .re-filters .sm-chip:not([aria-pressed="true"]) { background: var(--bg-primary); }
 .re-chip-n { min-width: 20px; padding: 0 6px; border-radius: var(--radius-full); background: var(--bg-tertiary); font: 500 12px/18px var(--font-body); color: var(--text-tertiary); }
 .re-chip-off { opacity: .5; }
-.re-fbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-lg); margin-bottom: var(--spacing-3xl); }
+.re-fbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl); }
 .re-count { margin: 0; font: 500 16px/24px var(--font-body); color: var(--text-secondary); }
-.re-pillar { display: flex; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-3xl); padding: var(--spacing-2xl) var(--spacing-3xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); }
+.re-pillar { display: flex; align-items: flex-start; gap: var(--spacing-xl); margin-bottom: var(--spacing-2xl); padding: var(--spacing-xl) var(--spacing-2xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); }
 .re-pillar .sm-icon-tile { margin: 0; }
 .re-pillar h3 { margin: 0 0 var(--spacing-xs); font: 500 18px/25px var(--font-body); color: var(--text-primary); }
 .re-pillar p { margin: 0; font-size: 16px; line-height: 22px; color: var(--text-tertiary); }
 .re-empty { padding: var(--spacing-5xl); border: 1px dashed var(--border-primary); border-radius: var(--radius-xl); text-align: center; color: var(--text-tertiary); }
-.re-more { display: flex; justify-content: center; margin-top: var(--spacing-5xl); }
+.re-more { display: flex; justify-content: center; margin-top: var(--spacing-4xl); }
 
-/* Access legend */
-.re-legend { display: flex; flex-wrap: wrap; gap: var(--spacing-lg) var(--spacing-4xl); margin: 0 0 var(--spacing-4xl); padding: 0; list-style: none; }
-.re-legend li { display: flex; align-items: center; gap: var(--spacing-md); font: 400 14px/20px var(--font-body); color: var(--text-tertiary); }
+/* The one bold partner band: two white collection panels side by side */
+.re-band.pm-band { padding: var(--spacing-5xl); }
+.re-colls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2xl); margin: 0; padding: 0; list-style: none; }
+.re-colls > li { min-width: 0; }
+.re-coll { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: var(--spacing-4xl); border-radius: var(--radius-3xl); background: var(--bg-primary); box-shadow: var(--shadow-xl); font-family: var(--font-body); }
+.re-coll h2 { margin: 0 0 var(--spacing-lg); font: 400 32px/40px var(--font-display); letter-spacing: -0.4px; color: var(--text-primary); }
+.re-coll > p:not(.pm-pill) { margin: 0 0 var(--spacing-md); font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+.re-rows { margin: var(--spacing-lg) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border-secondary); }
+.re-rows > li { border-bottom: 1px solid var(--border-secondary); }
+.re-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: var(--spacing-lg); padding: var(--spacing-lg) 0; color: inherit; text-decoration: none; border-radius: var(--radius-xs); }
+.re-row:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
+.re-row-copy { display: grid; gap: 2px; min-width: 0; }
+.re-row-copy strong { font: 500 17px/24px var(--font-display); color: var(--text-primary); }
+.re-row-copy > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--spacing-lg); font-size: 13px; line-height: 18px; color: var(--text-quaternary); }
+.re-row-host { display: inline-flex; align-items: center; gap: var(--spacing-xs); white-space: nowrap; }
+.re-row-chev { display: inline-flex; width: 20px; height: 20px; color: var(--fg-brand-primary); transition: transform .2s ease; }
+.re-row-chev svg { width: 100%; height: 100%; }
+.re-row:hover strong { color: var(--text-brand-secondary_hover); text-decoration: underline; text-underline-offset: 2px; }
+.re-row:hover .re-row-chev { transform: translateX(2px); }
+.re-coll-cta { margin-top: auto; padding-top: var(--spacing-3xl); }
 
-/* Build and implement: heading, legend, CTA and the animated A02 visual left; the four resources stacked right */
-.re-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-7xl); align-items: start; }
-.re-split-copy .sm-sec-head { margin-bottom: var(--spacing-4xl); }
-.re-split .re-legend { flex-direction: column; gap: var(--spacing-lg); }
-.re-split-cta { margin-top: var(--spacing-4xl); }
-.re-split-visual { margin-top: var(--spacing-5xl); }
-.re-stack { display: grid; gap: var(--spacing-2xl); margin: 0; padding: 0; list-style: none; }
-.re-stack > li { min-width: 0; }
-
-/* Grow: white cards on the one bold partner band */
-.re-band-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xl); margin: 0; padding: 0; list-style: none; }
-.re-band-grid > li { min-width: 0; }
-html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--shadow-xl); }
-
-/* Keep exploring */
-.re-col { display: flex; flex-direction: column; }
-.re-col > :last-child { flex: 1; }
+/* Keep exploring: three small tiles */
+.re-next { display: flex; flex-direction: column; gap: var(--spacing-md); height: 100%; box-sizing: border-box; padding: var(--spacing-2xl); border: 1px solid var(--border-secondary); border-radius: var(--radius-2xl); background: var(--bg-primary); font-family: var(--font-body); }
+.re-next h3 { margin: 0; font: 500 20px/28px var(--font-display); color: var(--text-primary); }
+.re-next-meta { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-tertiary); }
+.re-next-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-md); margin-top: auto; padding-top: var(--spacing-lg); border-top: 1px solid var(--border-secondary); }
 
 @media (max-width: 1100px) {
   .re-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .re-fgroup { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
-  .re-split { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
-  .re-split-visual { max-width: 600px; }
-  .re-feat.pm-event { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
-  .re-feat .pm-event-media { padding: var(--spacing-4xl); }
-  .re-more-events-list { grid-template-columns: minmax(0, 1fr); }
+  .re-events { grid-template-columns: minmax(0, 1fr); }
+  .re-ev-list { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .re-ev-list > li:first-child { grid-column: 1 / -1; }
+  .re-colls { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .re-grid, .re-grid-2, .re-band-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
-  .re-hero-chip { max-width: 78%; padding: var(--spacing-md) var(--spacing-lg); gap: var(--spacing-md); }
-  .re-hero-chip .sm-icon-tile { display: none; }
-  .re-feat .pm-event-media { padding: var(--spacing-xl); border-radius: var(--radius-3xl); }
-  .re-feat .pm-event-title { font-size: 28px; line-height: 36px; }
-  .re-feat .pm-ev-row dd { font-size: 16px; line-height: 22px; }
-  .re-ev-row.pm-event { grid-template-columns: minmax(0, 1fr); }
-  .re-ev-row .pm-event-media { padding: var(--spacing-xl) var(--spacing-xl) 0; }
-  .re-filters { padding: var(--spacing-2xl) var(--spacing-xl); }
+  .re-grid, .re-ev-list { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); }
+  .re-ev-row.pm-event { grid-template-columns: 96px minmax(0, 1fr); }
+  .re-ev-row .pm-event-body { padding: var(--spacing-lg); }
+  .re-feat .pm-event-media { padding: var(--spacing-xl); }
+  .re-feat .pm-event-body { padding: var(--spacing-xl); }
+  .re-feat .pm-event-title { font-size: 24px; line-height: 32px; }
+  .re-filters { padding: var(--spacing-xl); }
   /* Wrap the chips on phones (the kit default scrolls them sideways) so every filter stays visible. */
   .re-filters .sm-chips { flex-wrap: wrap; overflow: visible; padding-bottom: 0; gap: var(--spacing-sm); }
   .re-pillar { padding: var(--spacing-xl); }
-  .re-more .sm-btn, .re-split-cta .sm-btn { width: 100%; justify-content: center; }
+  .re-more .sm-btn, .re-coll-cta .sm-btn { width: 100%; justify-content: center; }
+  .re-band.pm-band { padding: var(--spacing-lg); }
+  .re-coll { padding: var(--spacing-2xl) var(--spacing-xl); }
+  .re-coll h2 { font-size: 28px; line-height: 36px; }
+  .re-row { grid-template-columns: minmax(0, 1fr) 20px; }
+  .re-row .pm-access { grid-column: 1; grid-row: 2; justify-self: start; }
+  .re-row .re-row-chev { grid-column: 2; grid-row: 1 / span 2; }
 }
-@media (prefers-reduced-motion: reduce) { .re-hero-chip, .re-ev-row { transition: none; } .re-hero-chip:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .re-row-chev { transition: none; } .re-row:hover .re-row-chev { transform: none; } }
+/* Link-colour action on the navy panel */
+.pm-splitband .re-onDark, .pm-splitband .re-onDark .sm-icon, .pm-splitband .re-onDark svg { color: var(--base-white); }
 </style>
 </head>
 <body>
@@ -141,24 +139,25 @@ html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--sh
 <script>
 (function () {
   var S = window.SMUI, h = React.createElement, F = React.Fragment;
-  var H = window.SMUI_HELPERS, M = H.M, btn = H.btn, PM = window.PM, tx = PM.tx;
+  var H = window.SMUI_HELPERS, M = H.M, PM = window.PM, tx = PM.tx;
 
   /* Resources & Events copy: copy map V2 (Partner Marketing brief, section 3) word for word for headings, intros and CTAs. Short UI labels (filters,
-     counts, legend) are interface text. es = DRAFT translation for layout testing only: not reviewed by a translator or Partner Marketing. */
+     counts, kickers) are interface text. es = DRAFT translation for layout testing only (parked: English only for now); round 4 keys are en only. */
   var D = {
     en: {
       title: 'Partners: Resources and events | SiteMinder',
+      heroPill: 'Resources & Events',
       heroTitle: 'Resources and events',
       heroText: 'Explore practical guidance, fresh insights, upcoming sessions and new opportunities to do more for your business and the hoteliers you serve.',
       heroCta: 'Browse what is useful to you',
-      heroPhotoAlt: 'SiteMinder team members working together at a desk',
-      heroChipLabel: 'Featured event',
       eventsEyebrow: 'Events',
       browseEyebrow: 'Resources',
       techEyebrow: 'Technical',
       keepEyebrow: 'Next step',
+      hubEyebrow: 'Partner Hub',
       eventsTitle: 'Join an upcoming event',
       eventsAll: 'All SiteMinder events',
+      featuredEvent: 'Featured event',
       moreEvents: 'More upcoming events',
       latestEyebrow: 'Latest',
       latestTitle: 'Latest from our partner ecosystem',
@@ -176,24 +175,20 @@ html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--sh
       pillarNote: 'Pillar',
       techTitle: 'Build and implement with confidence',
       techText: 'Bring together verified Developer Guide, API, integration and implementation resources.',
+      techLabelNote: 'Each resource is labelled as public or as needing Partner Hub access.',
       techCta: 'Explore technical resources',
-      techVisualAlt: 'Animated product view: one rate update pushed from SiteMinder to every connected channel',
-      legendPublic: 'Open to everyone on this site',
-      legendExternal: 'Opens another SiteMinder site',
-      legendHub: 'Sign in to Partner Hub to open',
-      legendLabel: 'Access labels',
       growEyebrow: 'Commercial and marketing',
       growTitle: 'Grow your partnership',
       growText: 'Find approved resources to tell our story together and support your work with hoteliers.',
       growCta: 'Explore partner resources',
+      ctrRow: 'Changing Traveller Report 2027 and partner toolkit',
       keepTitle: 'Keep exploring',
       keepCta: 'Explore a related item',
       keepRelated: 'Related item', keepSession: 'Upcoming session', keepRoute: 'Matching route',
       hubTitle: 'Looking for partner-only tools?',
       hubText: 'Go to Partner Hub for authenticated partner resources and workflows.',
       hubCta: 'Go to Partner Hub',
-      dateTbc: '[Date to confirm]',
-      srcSm: 'Source: SiteMinder', srcHub: 'Source: SiteMinder Partner Hub', srcDev: 'Source: SiteMinder Developer Guide'
+      dateTbc: '[Date to confirm]'
     },
     es: {
       title: 'Partners: Recursos y eventos | SiteMinder',
@@ -272,11 +267,9 @@ html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--sh
   var LBY = {}; LOCAL.forEach(function (c) { LBY[c.id] = c; });
   function get(id) { return PM.item(id) || LBY[id]; }
 
-  /* Governance rule (brief: date, source, access label, one next action on every card) now lives in PM.ContentCard (shared.js), so the
-     cards read the same on every microsite page. */
   /* Photo-led cards: items that have no cover of their own get a decorative kit photo (alt "", SiteMinder people at work) instead of the
-     pattern. They are stand-ins, not the items' real covers: swap for real artwork when Partner Marketing supplies it. Hotel Hirsch 1783
-     keeps its pattern on purpose (a random hotel photo would read as that hotel). */
+     pattern. Stand-ins, not the items' real covers: swap for real artwork when Partner Marketing supplies it. Hotel Hirsch 1783 keeps its
+     pattern on purpose (a random hotel photo would read as that hotel). */
   var PHOTO = {
     'ctr-2027': ['BG10_woman-phone.webp', 1200, 1040],
     'multi-property-course': ['careers/team-02.webp', 863, 992],
@@ -297,9 +290,16 @@ html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--sh
       p.layout ? { layout: p.layout } : {}, p.headingLevel ? { headingLevel: p.headingLevel } : {}));
   }
 
-  /* Browse: everything on the microsite (shared items + local ones). Order: events first, then the rest as listed in PM.CONTENT. */
-  var ALL = PM.items(function (c) { return c.kind === 'event'; }).concat(PM.items(function (c) { return c.kind !== 'event'; }), LOCAL);
-  var PAGE_SIZE = matchMedia('(max-width: 760px)').matches ? 6 : 9; // fewer cards before "Show more" on phones
+  /* Latest: the curated row (journey 6: the CTR 2027 card with both actions). */
+  var LATEST = ['ctr-2027', 'response-gap', 'multi-property-course', 'ctr-groups-chains', 'ai-agents-guide', 'ai-cheatsheet'];
+
+  /* Browse: everything on the microsite (shared items + local ones). So the unfiltered first screen of results does not repeat the
+     Latest row or the events above it, items that are not in Latest come first, then the Latest items, then the events. Filtering still
+     finds every item (journey 3: Insight → Response Gap; journey 5: Strength → Multi-Property course). */
+  var CONTENT_ALL = PM.items(function (c) { return c.kind !== 'event'; }).concat(LOCAL);
+  var ALL = CONTENT_ALL.filter(function (c) { return LATEST.indexOf(c.id) < 0; })
+    .concat(LATEST.map(get), PM.items(function (c) { return c.kind === 'event'; }));
+  var PAGE_SIZE = matchMedia('(max-width: 760px)').matches ? 4 : 6; // two rows of three before "Show more"
 
   function readFilters() {
     var q = new URLSearchParams(window.location.search);
@@ -367,9 +367,34 @@ html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--sh
         h(S.Button, { hierarchy: 'secondary', size: 'cta', onClick: function () { setShown(list.length); } }, t('showMore', { n: list.length - shown }))));
   }
 
+  /* One link row in a collection panel: title (+ a short line: the destination, or a placeholder), access label, kit chevron. External and
+     Partner Hub rows say where they open (screen readers get the full "leaves the microsite" text). */
+  function Row(p) {
+    var c = get(p.id), a = (c.actions || [])[0], href = a.href, ext = PM.isExternal(href);
+    var note = p.note || (c.meta ? tx(c.meta) : null);
+    return h('li', null,
+      h('a', { className: 're-row', href: href },
+        h('span', { className: 're-row-copy' },
+          h('strong', null, p.title || tx(c.title)),
+          h('span', null,
+            ext && h('span', { className: 're-row-host' }, PM.icon(PM.ICONS.external, 'pm-ic-xs'), PM.str('opens', { host: PM.host(href) })),
+            note && h('span', null, note))),
+        ext && h('span', { className: 'sm-visually-hidden' }, ' (' + PM.str('opensSr', { host: PM.host(href) }) + ')'),
+        h(PM.AccessLabel, { kind: c.access }),
+        h('span', { className: 're-row-chev', 'aria-hidden': 'true' }, PM.ICONS.chev)));
+  }
+
   /* "Keep exploring" follows the chosen pillar where there is one (suggested pairing, confirm with Partner Marketing). */
   var RELATED = { reach: 'roi-tip-sheet', strength: 'developer-guide', visibility: 'concert-playbook', insight: 'ai-agents-guide' };
   var ROUTE_FOR = { reach: 'refer', strength: 'build', visibility: 'implement', insight: 'build' };
+
+  function Next(p) {
+    return h('article', { className: 're-next', id: p.id },
+      h('p', { className: 're-kicker' }, p.kicker),
+      h('h3', null, p.title),
+      p.meta && h('p', { className: 're-next-meta' }, p.meta),
+      h('div', { className: 're-next-foot' }, h(PM.Action, p.action), p.access && h(PM.AccessLabel, { kind: p.access })));
+  }
 
   function Page() {
     var fs = React.useState(readFilters), filters = fs[0], setFilters = fs[1];
@@ -383,95 +408,83 @@ html body .re-band-grid .pm-card { height: 100%; border: 0; box-shadow: var(--sh
       window.addEventListener('load', jump, { once: true });
     }, []);
 
-    // In-page filter links ("Explore technical resources", "Explore partner resources", "Explore") set the filters without a reload.
+    // In-page filter links ("Explore", "Explore technical resources", "Explore partner resources") set the filters without a reload.
     function filterLink(label, nf, key, hier) {
       return h(S.Button, { key: key, hierarchy: hier || 'primary', size: 'cta', href: PM.page('resources', 'browse', nf.type || nf.pillar ? nf : null),
         onClick: function (e) { e.preventDefault(); var x = { pillar: nf.pillar || null, type: nf.type || null }; setFilters(x); writeFilters(x); goTo('browse', nf.type ? '.re-fgroup:nth-child(2) .sm-chip[aria-pressed="true"]' : '.sm-chip[aria-pressed="true"]'); } }, label);
     }
 
-    var latest = ['ctr-2027', 'response-gap', 'multi-property-course', 'ctr-groups-chains', 'ai-agents-guide', 'ai-cheatsheet'];
-    var relId = RELATED[filters.pillar] || 'ai-agents-guide';
-    var routeKey = ROUTE_FOR[filters.pillar] || 'build';
+    var rel = get(RELATED[filters.pillar] || 'hotel-hirsch'); // default: the published partner story (not shown in Latest)
+    var route = PM.ROUTE[ROUTE_FOR[filters.pillar] || 'build'];
+    var next = PM.item('fitur-2027'); // the next upcoming event by date (21–25 January 2027)
+    var src = function (c) { return c.access === 'hub' ? 'SiteMinder Partner Hub' : 'SiteMinder'; };
 
-    var feat = PM.item('novacancy-london-2027');
-    // Plain Corporate page (no Partners switch). Partner brand ratio: see the note at the top of the style block.
-    return h(S.Page, { brand: 'corporate', announcement: PM.Announcement() },
+    return h(PM.Shell, { active: 'resources' },
 
-      PM.Nav({ active: 'resources' }),
-
-      // 1. Intro: layered hero art (partner-gradient panel + team photo + glass chip that jumps to the featured event)
-      h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
+      // 1. Intro: compact centred hero, partner pill lock-up, no art (the page's bold moments come further down).
+      h(S.PageHero, { layout: 'centered', className: 're-hero', lockup: h(PM.Pill, null, t('heroPill')),
         title: t('heroTitle'), text: t('heroText'),
-        actions: [h(S.Button, { key: 'b', hierarchy: 'primary', size: 'cta', href: '#browse', onClick: function (e) { e.preventDefault(); goTo('browse', '.sm-chip'); } }, t('heroCta'))],
-        media: h('div', { className: 're-hero-art' },
-          h('div', { className: 're-hero-panel', 'aria-hidden': 'true' }),
-          h('div', { className: 're-hero-photo' }, h(S.MediaFrame, { photo: M('careers/sales-team-at-work.webp'), size: 'photo', ratio: '1410 / 938', alt: t('heroPhotoAlt') })),
-          h('a', { className: 're-hero-chip', href: '#events', onClick: function (e) { e.preventDefault(); goTo('events', '.re-feat a'); } },
-            h('span', { className: 'sm-icon-tile', 'aria-hidden': 'true' }, H.UI('rooms')),
-            h('span', { className: 're-hero-chip-copy' }, h('span', null, t('heroChipLabel')), h('strong', null, tx(feat.title)), h('em', null, tx(feat.when))),
-            h('span', { className: 're-hero-chip-chev', 'aria-hidden': 'true' }, PM.ICONS.chev))) }),
+        actions: [h(S.Button, { key: 'b', hierarchy: 'primary', size: 'cta', href: '#browse', onClick: function (e) { e.preventDefault(); goTo('browse', '.sm-chip'); } }, t('heroCta'))] }),
 
-      // 2. Featured webinars and events (first module). Journey 4 lands here from Home: NoVacancy London → "View event" (external, labelled).
-      //    Featured event = split on the kit deep-blue gradient art panel; the other events are compact rows.
+      // 2. Featured webinars and events (first module). Journey 4: NoVacancy London → "View event" (external, labelled). Featured event left
+      //    on the kit deep-blue art panel; FITUR and Independent Hotel Show as compact rows beside it.
       h(PM.Section, { id: 'events', labelledBy: 'events-title' },
-        h('div', { className: 're-events-head' },
+        h('div', { className: 're-head-row' },
           h(PM.Head, { id: 'events-title', align: 'start', eyebrow: t('eventsEyebrow'), pill: true, title: t('eventsTitle') }),
           h(PM.Action, { label: t('eventsAll'), href: PM.LINKS.events, external: true })),
-        h(Card, { id: 'novacancy-london-2027', layout: 'featured', className: 're-feat' }),
-        h('div', { className: 're-more-events-wrap' },
-          h('h3', { className: 're-kicker re-more-events-title', id: 'more-events' }, t('moreEvents')),
-          h('ul', { className: 're-grid-2 re-more-events-list', 'aria-labelledby': 'more-events' },
+        h('div', { className: 're-events' },
+          h(Card, { id: 'novacancy-london-2027', className: 're-feat' }),
+          h('ul', { className: 're-ev-list', 'aria-labelledby': 'more-events' },
+            h('li', null, h('h3', { className: 're-kicker', id: 'more-events' }, t('moreEvents'))),
             ['fitur-2027', 'ihs-amsterdam-2027'].map(function (id) { return h('li', { key: id }, h(Card, { id: id, headingLevel: 4, className: 're-ev-row' })); })))),
 
-      // 3. Latest carousel (kit Carousel: prev/next always visible under the track, no auto-rotation; the track is a plain scrollable
-      //    list, so it still works as a static row without the buttons). Journey 6: CTR 2027 card with its two actions. Red "Latest" pill.
+      // 3. Latest carousel (kit Carousel: prev/next always visible under the track, no auto-rotation; the track is a plain scrollable list,
+      //    so it still works as a static row). Journey 6: CTR 2027 card with its two actions. The Multi-Property course card (no cover of its
+      //    own) carries the partner-gradient art: the first bold partner moment.
       h('section', { id: 'latest', className: 'pm-sec sm-band-tint re-latest', 'aria-labelledby': 'latest-title' },
-        h('div', { className: 'sm-container' }, h(PM.Head, { id: 'latest-title', eyebrow: t('latestEyebrow'), pill: true, title: t('latestTitle') })),
+        h('div', { className: 'sm-container' },
+          h('div', { className: 're-head-row' },
+            h(PM.Head, { id: 'latest-title', align: 'start', eyebrow: t('latestEyebrow'), pill: true, title: t('latestTitle') }),
+            filterLink(t('latestCta'), {}, 'l', 'secondary'))),
         h(S.Carousel, { variant: 'cards', nav: 'below', label: t('latestLabel'),
-          // The Multi-Property course card (no cover of its own, so no real artwork is replaced) carries the partner-gradient art: the bold
-          // moment for the events / latest / browse run.
-          items: latest.map(function (id) { return h(Card, Object.assign({ key: id, id: id }, id === 'multi-property-course' ? { art: 'partner' } : {})); }) }),
-        h('div', { className: 'sm-container' }, h('div', { className: 'pm-foot-actions' }, filterLink(t('latestCta'), {}, 'l')))),
+          items: LATEST.map(function (id) { return h(Card, Object.assign({ key: id, id: id }, id === 'multi-property-course' ? { art: 'partner' } : {})); }) })),
 
-      // 4. Browse by need or pillar. Journeys 3 (Insight → Response Gap "Read the research") and 5 (Strength → Multi-Property "Open the course").
+      // 4. Browse by need or pillar ("Browse a topic" is the topic filter's label). Journeys 3 and 5. Honours ?pillar= / ?type= from Home.
       h(Browse, { filters: filters, setFilters: setFilters }),
 
-      // 5. Build and Implement resources, each labelled Public / External / Partner Hub sign-in; animated A02 visual on the partner art panel.
-      h(PM.Section, { id: 'technical', tint: true, labelledBy: 'tech-title' },
-        h('div', { className: 're-split' },
-          h('div', { className: 're-split-copy' },
-            h(PM.Head, { id: 'tech-title', align: 'start', eyebrow: t('techEyebrow'), pill: true, title: t('techTitle'), text: t('techText') }),
-            h('ul', { className: 're-legend', 'aria-label': t('legendLabel') },
-              h('li', null, h(PM.AccessLabel, { kind: 'public' }), t('legendPublic')),
-              h('li', null, h(PM.AccessLabel, { kind: 'external' }), t('legendExternal')),
-              h('li', null, h(PM.AccessLabel, { kind: 'hub' }), t('legendHub'))),
-            h('div', { className: 're-split-cta' }, filterLink(t('techCta'), { type: 'technical' }, 't')),
-            // PM.Visual passes force: true: the deliberate, user-requested exception to "animations are Product only" (see shared.js).
-            h('div', { className: 're-split-visual' }, h(PM.Visual, { code: 'A02', alt: t('techVisualAlt') }))),
-          h('ul', { className: 're-stack' }, ['developer-guide', 'integrations-apply', 'find-expert', 'multi-property-course'].map(function (id) {
-            return h('li', { key: id }, h(Card, { id: id, layout: 'horizontal' }));
-          })))),
+      // 5. THE bold partner-gradient band: two white collection panels (copy map 5 "Build and implement with confidence" and 6 "Grow your
+      //    partnership"), each a short list of labelled links and its CTA into Browse, pre-filtered.
+      h('section', { id: 'collections', className: 'pm-sec pm-band-sec' },
+        h('div', { className: 'sm-container' },
+          h('div', { className: 'pm-band re-band' },
+            h('ul', { className: 're-colls' },
+              h('li', null, h('div', { className: 're-coll', id: 'technical', role: 'group', 'aria-labelledby': 'tech-title' },
+                h(PM.Pill, null, t('techEyebrow')),
+                h('h2', { id: 'tech-title' }, t('techTitle')),
+                h('p', null, t('techText')),
+                h('p', null, t('techLabelNote')),
+                h('ul', { className: 're-rows' },
+                  h(Row, { id: 'developer-guide' }), h(Row, { id: 'integrations-apply' }), h(Row, { id: 'find-expert' }), h(Row, { id: 'multi-property-course' })),
+                h('div', { className: 're-coll-cta' }, filterLink(t('techCta'), { type: 'technical' }, 't')))),
+              h('li', null, h('div', { className: 're-coll', id: 'grow', role: 'group', 'aria-labelledby': 'grow-title' },
+                h(PM.Pill, null, t('growEyebrow')),
+                h('h2', { id: 'grow-title' }, t('growTitle')),
+                h('p', null, t('growText')),
+                h('ul', { className: 're-rows' },
+                  h(Row, { id: 'partner-programs' }),
+                  h(Row, { id: 'ctr-2027', title: t('ctrRow'), note: tx(get('ctr-2027').actions[1].note) }),
+                  h(Row, { id: 'roi-tip-sheet' }), h(Row, { id: 'hub-assets' })),
+                h('div', { className: 're-coll-cta' }, filterLink(t('growCta'), { type: 'enablement' }, 'g')))))))),
 
-      // 6. Commercial and marketing resources: THE bold partner-gradient band, white cards. Public overviews; partner-only assets behind
-      //    Partner Hub (labelled).
-      h(PM.Band, { id: 'grow', eyebrow: t('growEyebrow'), title: t('growTitle'), text: t('growText'),
-        actions: [filterLink(t('growCta'), { type: 'enablement' }, 'g', 'secondary')] },
-        h('ul', { className: 're-band-grid' }, ['partner-programs', 'ctr-2027', 'roi-tip-sheet', 'hub-assets'].map(function (id) {
-          return h('li', { key: id }, h(Card, { id: id }));
-        }))),
-
-      // 7. Related content and next step: one related item, an upcoming session and the matching route on Ways to Partner.
-      h(PM.Section, { id: 'keep-exploring', tint: true, labelledBy: 'keep-title' },
-        h(PM.Head, { id: 'keep-title', align: 'start', eyebrow: t('keepEyebrow'), pill: true, title: t('keepTitle'),
-          actions: [h(S.Button, { key: 'k', hierarchy: 'primary', size: 'cta', href: '#related-item', onClick: function (e) { e.preventDefault(); goTo('related-item', 'a'); } }, t('keepCta'))] }),
-        h('ul', { className: 're-grid' },
-          h('li', { className: 're-col', id: 'related-item' }, h('p', { className: 're-kicker' }, t('keepRelated')), h(Card, { id: relId })),
-          h('li', { className: 're-col' }, h('p', { className: 're-kicker' }, t('keepSession')), h(Card, { id: 'ihs-amsterdam-2027' })),
-          h('li', { className: 're-col' }, h('p', { className: 're-kicker' }, t('keepRoute')), h(PM.RouteCard, { route: PM.ROUTE[routeKey] })))),
-
-      // 8. Partner Hub signpost (kit CtaBand closer, the page's only closing band)
-      h(S.CtaBand, { title: t('hubTitle'), text: t('hubText'),
-        actions: [h(PM.Handoff, { key: 'hub', href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta')))] })
+      // 6 + 7. Closing navy panel: "Keep exploring" (one related item and the matching route on Ways to Partner; the next upcoming session is
+      // the Events section above, so it isn't repeated) beside the Partner Hub signpost.
+      h(PM.SplitBand, { id: 'hub', items: [
+        { eyebrow: t('keepEyebrow'), title: t('keepTitle'),
+          text: [h(F, { key: 'r' }, h('strong', null, t('keepRelated') + ': '), tx(rel.title)), h(F, { key: 'm' }, h('strong', null, t('keepRoute') + ': '), tx(route.title), ' · ', tx(route.lead))],
+          actions: [h(PM.Action, Object.assign({ key: 'rel' }, rel.actions[0], { label: t('keepCta'), hierarchy: 'white', onDark: true })),
+            h(S.Button, { key: 'route', hierarchy: 'link-color', size: 'md', href: route.href, className: 'pm-action-link re-onDark', iconTrailing: PM.ICONS.chev }, tx(route.cta))] },
+        { eyebrow: t('hubEyebrow'), title: t('hubTitle'), text: t('hubText'),
+          actions: [h(PM.Action, { key: 'hub', label: t('hubCta'), href: PM.LINKS.hub, hub: true, hierarchy: 'white', onDark: true })] }] })
     );
   }
 

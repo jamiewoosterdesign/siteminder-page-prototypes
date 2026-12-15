@@ -13,32 +13,36 @@
 <link rel="stylesheet" href="/claude/partners-microsite/shared.css">
 <script src="/claude/partners-microsite/shared.js"></script>
 <style>
-/* Home only. CUSTOM (kit gap): the partner proof wall (clickable logo tiles that open a kit Dialog), the proof / event layouts and the
-   foot CTA under the kit TabbedSplit. Kit tokens only. The partner highlights (band, art panels, pill, hero art) live in shared.css. */
-/* Pillar cards (kit IconCards links in the partner band): a chevron line so the card reads as a link, as the route cards do. */
-.sm-icard:has(.hm-pillar-more) { display: flex; flex-direction: column; }
-.sm-icard:has(.hm-pillar-more) > p { display: flex; flex: 1; flex-direction: column; }
-.hm-pillar-more { display: flex; align-items: center; gap: var(--spacing-xs); margin-top: auto; padding-top: var(--spacing-2xl); font: 500 16px/24px var(--font-body); color: var(--text-brand-secondary); }
+/* Home only. CUSTOM (kit gap): the hero top line (announcement slot + partner badge), the pillar link line, the route grid inside the
+   partner band, the partner proof wall (clickable logo tiles that open a kit Dialog) and the latest grid. Kit tokens only. The shared
+   patterns (header, band, spotlight, split band, pill, hero art) live in shared.css. */
+/* Hero top: partner badge, then the announcement slot right above the title. One lockup child, so the kit lockup divider doesn't show. */
+.hm-hero-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2xl); }
+.hm-hero-top .pm-announce { margin: 0; }
+.sm-hero .sm-hero-lockup:has(.hm-hero-top) { margin-bottom: var(--spacing-3xl); }
+
+/* Four pillars: kit IconCards (plain), each column a link to Resources & Events filtered to the pillar; chevron line shows it. */
+.hm-pillars .sm-icards-grid { align-items: stretch; }
+/* The link line sits on the column's bottom edge so the four links line up (columns stretch to the tallest). */
+html body .hm-pillars .sm-icard { position: relative; box-sizing: border-box; padding-bottom: 48px; text-decoration: none; color: inherit; }
+.hm-pillar-more { position: absolute; bottom: 0; display: flex; align-items: center; gap: var(--spacing-xs); font: 500 16px/24px var(--font-body); color: var(--text-brand-secondary); }
 .hm-pillar-more svg { flex: none; width: 20px; height: 20px; color: var(--fg-brand-primary); }
-.sm-icard:hover .hm-pillar-more { text-decoration: underline; text-underline-offset: 2px; }
+.hm-pillars .sm-icard:hover .hm-pillar-more { text-decoration: underline; text-underline-offset: 2px; }
+.hm-pillars .sm-icard:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); border-radius: var(--radius-md); }
 
-/* Routes: kit TabbedSplit (animated visual per route) + the brief's section CTA under it. */
-.hm-routes .sm-tabsplit { padding-bottom: var(--spacing-5xl); }
-.hm-routes .sm-tabsplit .sm-container, .hm-routes-foot.sm-container { max-width: 1146px; }
-.hm-routes .sm-chips { flex-wrap: wrap; justify-content: center; }
-.hm-route-cta { margin-top: var(--spacing-xl); }
-.hm-routes-foot { display: flex; justify-content: center; padding-bottom: var(--section-pad, 80px); }
+/* Partner routes: four white route cards in the partner band. */
+.hm-routes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-xl); margin: 0; padding: 0; list-style: none; }
+.hm-routes-grid > li { min-width: 0; }
+.hm-routes-grid .pm-route { padding: var(--spacing-3xl) var(--spacing-2xl); border: 0; box-shadow: var(--shadow-xl); }
+.hm-routes-grid .pm-route .sm-icon-tile { margin-bottom: var(--spacing-2xl); }
+.hm-routes-grid .pm-route .pm-route-title { font-size: 26px; line-height: 34px; }
 
-/* Partner proof */
-.hm-proof-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--spacing-3xl) var(--spacing-7xl); align-items: end; margin-bottom: var(--spacing-5xl); }
-.hm-proof-head .sm-sec-head { margin-bottom: 0; }
-.hm-proof-head .pm-head-actions { margin-top: 0; justify-content: flex-end; }
-.hm-proof { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--spacing-3xl); align-items: stretch; }
-.hm-proof .pm-card { height: 100%; }
-.hm-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--spacing-lg); margin: 0; padding: 0; list-style: none; }
-.hm-wallbox { display: flex; flex-direction: column; }
-.hm-logo { display: grid; place-items: center; width: 100%; height: 100%; min-height: 96px; padding: var(--spacing-xl) var(--spacing-2xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); cursor: pointer; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
-.hm-logo img { display: block; max-width: 100%; max-height: 34px; width: auto; height: auto; filter: grayscale(1); opacity: .75; transition: filter .2s ease, opacity .2s ease; }
+/* Partner proof: copy + Hotel Hirsch card (pm-spot grid), the logo wall under it. */
+.hm-proof .pm-spot-media .pm-card { height: auto; }
+.hm-wall-wrap { margin-top: var(--spacing-5xl); }
+.hm-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--spacing-lg); margin: 0; padding: 0; list-style: none; }
+.hm-logo { display: grid; place-items: center; width: 100%; height: 100%; min-height: 80px; padding: var(--spacing-lg) var(--spacing-xl); box-sizing: border-box; border: 1px solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--bg-primary); cursor: pointer; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.hm-logo img { display: block; max-width: 100%; max-height: 30px; width: auto; height: auto; filter: grayscale(1); opacity: .75; transition: filter .2s ease, opacity .2s ease; }
 .hm-logo:hover { border-color: var(--border-brand); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .hm-logo:hover img, .hm-logo:focus-visible img { filter: none; opacity: 1; }
 .hm-logo:focus-visible { outline: none; box-shadow: var(--focus-ring-shadow); }
@@ -53,25 +57,24 @@
 .hm-story-parts strong { display: block; font-weight: 500; font-size: 16px; line-height: 22px; color: var(--text-secondary); }
 .hm-story-parts span { font-size: 14px; line-height: 20px; color: var(--text-quaternary); }
 
-.hm-events { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--spacing-7xl); align-items: center; }
-.hm-events .sm-sec-head { margin-bottom: 0; }
+/* Latest */
 .hm-latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-3xl); margin: 0; padding: 0; list-style: none; }
 .hm-latest-grid > li { min-width: 0; }
 
 @media (max-width: 1100px) {
-  .hm-proof-head, .hm-proof, .hm-events { grid-template-columns: minmax(0, 1fr); }
-  .hm-proof-head .pm-head-actions { justify-content: flex-start; }
-  .hm-events { gap: var(--spacing-5xl); }
+  .hm-routes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .hm-latest-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
-  .hm-routes .sm-chips { justify-content: flex-start; }
-  .hm-routes-foot { padding-bottom: 56px; }
-  .hm-routes-foot .sm-btn { width: 100%; justify-content: center; }
+  .hm-routes-grid, .hm-latest-grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); }
+  .hm-routes-grid .pm-route .pm-route-title { font-size: 24px; line-height: 32px; }
   .hm-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm); }
-  .hm-logo { min-height: 72px; padding: var(--spacing-md); }
-  .hm-logo img { max-height: 24px; }
+  .hm-logo { min-height: 64px; padding: var(--spacing-md); }
+  .hm-logo img { max-height: 22px; }
+  .hm-wall-wrap { margin-top: var(--spacing-4xl); }
+  .hm-pillars .sm-icards-grid { row-gap: var(--spacing-5xl); }
+  .pm-spot-actions .sm-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .hm-logo, .hm-logo img { transition: none; } .hm-logo:hover { transform: none; } }
 </style>
@@ -91,7 +94,7 @@
       heroText: 'Big ideas go further with the right partners. Whether you’re exploring a partnership or already working with us, discover new ways to reach more hotels, create more value and grow together.',
       heroCta1: 'Explore ways to partner',
       heroCta2: 'Already a partner? Find the latest resources and events.',
-      heroArtAlt: 'Animated card: a partner meeting, with SiteMinder’s partner network count',
+      heroArtAlt: 'A small team working together around a laptop',
       heroChipTitle: 'Ways to Partner',
       heroChipText: 'Build · Implement · Refer · Resell',
       logosLabel: 'Partner and integration logos from across the SiteMinder ecosystem',
@@ -135,7 +138,9 @@
       hubText1: 'Already working with SiteMinder? Sign in to Partner Hub for partner-only resources and workflows that help you do more, faster. Need help getting in? Use ',
       hubSupport: '[confirmed support link]',
       hubText2: '.',
-      hubCta: 'Go to Partner Hub'
+      hubCta: 'Go to Partner Hub',
+      hubEyebrow: 'Partner Hub',
+      announceLabel: 'New'
     },
     es: {
       title: 'Partners: Crece con confianza | SiteMinder',
@@ -197,7 +202,7 @@
   function ProofWall() {
     var st = React.useState(null), open = st[0], setOpen = st[1];
     var logo = open && H.LOGO(open);
-    return h('div', { className: 'hm-wallbox' },
+    return h('div', { id: 'partner-stories', className: 'hm-wall-wrap pm-anchor' },
       h('ul', { className: 'hm-wall', 'aria-label': t('wallLabel') }, PM.PARTNER_LOGOS.map(function (name) {
         var l = H.LOGO(name);
         return h('li', { key: name }, h('button', { type: 'button', className: 'hm-logo', 'aria-haspopup': 'dialog', 'aria-label': t('openStory', { name: name }), onClick: function () { setOpen(name); } },
@@ -214,83 +219,68 @@
           h(PM.Action, { label: t('storyMeanwhile') + ': Hotel Hirsch 1783', href: PM.LINKS.hirsch, external: true }))));
   }
 
-  /* One animated master visual per route, on the partner-gradient art panel (PM.Visual; A-series, 600×520).
-     Build: integration and sync. Implement: connections live and healthy. Refer: results for the hotels you introduce. Resell: the
-     Channel Manager you would bring to customers. */
-  var ROUTE_VISUAL = { build: 'A02', implement: 'A19', refer: 'A16', resell: 'A48' };
-
+  /* Round 4 (standalone microsite): one idea per section, no content shown twice. Copy map sections 4 (existing partner callout) and
+     8 (Partner Hub signpost) share the closing SplitBand. Partner brand ratio: red pills on the section heads; bold partner-gradient
+     moments = hero art, the routes band, and the Latest card art; white / tint / navy in between. */
   function Home() {
-    var latest = PM.items(function (c) { return c.latest; });
-    function jump(e) { var el = document.getElementById('story-hirsch'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); var a = el.querySelector('a'); if (a) a.focus({ preventScroll: true }); } }
-    // Plain Corporate page (no Partners switch). Partner brand ratio: red pills on most section heads; a bold partner-gradient moment every
-    // 2 to 3 sections (hero art, pillars band, route visuals, the Hotel Hirsch card art), with logos / navy / tint / white in between.
-    return h(S.Page, { brand: 'corporate', announcement: PM.Announcement() },
+    var latest = ['ctr-2027', 'response-gap', 'multi-property-course'].map(PM.item);
+    // "Explore partner stories" jumps to the Hotel Hirsch story card (the published story) and focuses its link; the logo wall follows below.
+    function jump(e) { var el = document.getElementById('story-hirsch'); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); var a = el.querySelector('a'); if (a) setTimeout(function () { a.focus({ preventScroll: true }); }, 400); } }
+    return h(PM.Shell, { active: 'home' },
 
-      PM.Nav({ active: 'home' }),
-
-      // 1. Hero: layered partner art (gradient panel + animated C03 "Partner network" card + glass chip with the four routes)
-      h(S.PageHero, { layout: 'split', lockup: h(S.PartnerBadge, null, PM.str('badge')),
+      // 1. Hero: partner badge + big-announcement slot above the title; layered partner art (gradient panel + C03 card + glass chip)
+      h(S.PageHero, { layout: 'split',
+        lockup: h('div', { className: 'hm-hero-top' },
+          h(PM.AnnounceChip, { label: t('announceLabel'), text: PM.str('announce'), href: PM.LINKS.ctr })),
         title: t('heroTitle'), text: t('heroText'),
         actions: [btn('w', 'primary', t('heroCta1'), { href: PM.page('ways') })],
-        // CTA 2 is a sentence, so it sits under the main button in the hero's trust slot (kit rule line) as a link-colour button with the chevron.
+        // CTA 2 is a sentence, so it sits under the main button in the hero's trust slot as a link-colour button with the kit chevron.
         trust: h(S.Button, { hierarchy: 'link-color', size: 'md', href: PM.page('resources'), className: 'pm-action-link', iconTrailing: PM.ICONS.chev }, t('heroCta2')),
-        media: h(PM.HeroArt, { code: 'C03', alt: t('heroArtAlt'), chip: { icon: H.UI('atom'), title: t('heroChipTitle'), text: t('heroChipText') } }) }),
+        media: h(PM.HeroArt, { photo: M('careers/team-05.webp'), alt: t('heroArtAlt'), chip: { icon: H.UI('atom'), title: t('heroChipTitle'), text: t('heroChipText') } }) }),
 
-      // 2. Ecosystem logo marquee (kit Marquee + LogoTiles; decorative, not links)
-      h(PM.LogoBand, { label: t('logosLabel') }),
+      // 2. Ecosystem logo marquee (quiet, decorative)
 
-      // 3. Four pillars: THE bold partner-gradient band, white kit IconCards; each card opens Resources & Events filtered to that pillar
-      h(PM.Band, { id: 'pillars', eyebrow: t('pillarsEyebrow'), title: t('pillarsTitle'),
-        actions: [btn('p', 'secondary', t('pillarsCta'), { href: PM.page('resources', 'browse') })] },
-        h(S.IconCards, { cols: 4,
-          // The whole card is the link (kit IconCards href); the chevron line underneath shows it (label is UI copy, not from the brief).
+      // 3. Four pillars: plain kit IconCards columns, each opens Resources & Events filtered to that pillar
+      h('div', { id: 'pillars', className: 'pm-anchor' },
+        h(S.IconCards, { variant: 'plain', cols: 4, className: 'pm-pilled hm-pillars',
+          eyebrow: t('pillarsEyebrow'), title: t('pillarsTitle'),
+          actions: [btn('p', 'secondary', t('pillarsCta'), { href: PM.page('resources', 'browse') })],
           items: PM.PILLARS.map(function (p) { return { icon: p.icon, title: PM.tx(p.title), text: h(F, null, PM.tx(p.text), h('span', { className: 'hm-pillar-more', 'aria-hidden': 'true' }, t('pillarMore', { name: PM.tx(p.title) }), PM.ICONS.chev)), href: PM.page('resources', 'browse', { pillar: p.key }) }; }) })),
 
-      // 4. Partner routes: kit TabbedSplit, one animated visual per route, the route CTA in its copy; section CTA under it
-      h('div', { id: 'routes', className: 'hm-routes pm-anchor' },
-        h(S.TabbedSplit, { className: 'pm-pilled', eyebrow: t('routesEyebrow'), title: t('routesTitle'), text: t('routesText'), tabsLabel: t('routesTabs'),
-          items: PM.ROUTES.map(function (r) {
-            return { label: PM.tx(r.title), pictograph: false, media: h(PM.Visual, { code: ROUTE_VISUAL[r.key] }),
-              title: PM.tx(r.title), subtitle: PM.tx(r.lead),
-              text: [PM.tx(r.text), h('span', { key: 'cta', className: 'hm-route-cta' }, h(S.Button, { hierarchy: 'primary', size: 'md', href: r.href }, PM.tx(r.cta)))] };
-          }) }),
-        h('div', { className: 'sm-container hm-routes-foot' }, btn('rt', 'secondary', t('routesCta'), { href: PM.page('ways', 'routes') }))),
+      // 4. Partner routes: THE bold partner-gradient band, four white route cards (each → its section on Ways to Partner)
+      h(PM.Band, { id: 'routes', eyebrow: t('routesEyebrow'), title: t('routesTitle'), text: t('routesText'),
+        actions: [btn('rt', 'secondary', t('routesCta'), { href: PM.page('ways') })] },
+        h('ul', { className: 'hm-routes-grid', 'aria-label': t('routesTabs') }, PM.ROUTES.map(function (r) { return h('li', { key: r.key }, h(PM.RouteCard, { route: r })); }))),
 
-      // 5. Existing partner callout: kit NavyBand, with a link card into Resources & Events
-      h(S.NavyBand, { className: 'hm-navy pm-pilled', eyebrow: t('calloutEyebrow'), title: t('calloutTitle'), text: t('calloutText'),
-        actions: [btn('c', 'white', t('calloutCta'), { href: PM.page('resources') })],
-        aside: h(PM.LinkCard, { title: t('calloutCard'), items: [
-          { label: t('calloutLatest'), href: PM.page('resources', 'latest') },
-          { label: t('calloutEvents'), href: PM.page('resources', 'events') },
-          { label: t('calloutTech'), href: PM.page('resources', 'technical') }] }) }),
-
-      // 6. Partner proof: Hotel Hirsch 1783 story card + logo wall with story dialogs. The card's art is the bold partner-gradient moment
-      //    for the proof / events / latest run (kit --gradient-partner + white Come Together pictograph; not a video, so no play icon).
-      h(PM.Section, { id: 'stories', tint: true, labelledBy: 'stories-title' },
-        h('div', { className: 'hm-proof-head' },
-          h(PM.Head, { id: 'stories-title', align: 'start', eyebrow: t('proofEyebrow'), pill: true, title: t('proofTitle'), text: t('proofText') }),
-          h('div', { className: 'pm-head-actions' }, h('a', { className: 'sm-btn sm-btn-cta sm-btn-primary', href: '#story-hirsch', onClick: jump }, t('proofCta')))),
-        h('div', { className: 'hm-proof' },
-          h('div', { id: 'story-hirsch', className: 'pm-anchor' }, h(PM.ContentCard, { item: PM.item('hotel-hirsch'), pattern: 'come-together', art: 'partner' })),
+      // 5. Partner proof: copy + the Hotel Hirsch 1783 text-led proof card, then the clickable logo wall (kit Dialog per partner)
+      h('section', { id: 'stories', 'aria-labelledby': 'stories-title', className: 'pm-sec pm-spot hm-proof' },
+        h('div', { className: 'sm-container' },
+          h('div', { className: 'pm-spot-grid' },
+            h('div', { className: 'pm-spot-copy' },
+              h(PM.Pill, null, t('proofEyebrow')),
+              h('h2', { id: 'stories-title' }, t('proofTitle')),
+              h('p', null, t('proofText')),
+              h('div', { className: 'pm-spot-actions' }, h('a', { className: 'sm-btn sm-btn-cta sm-btn-primary', href: '#story-hirsch', onClick: jump }, t('proofCta')))),
+            h('div', { id: 'story-hirsch', className: 'pm-spot-media pm-anchor' }, h(PM.ContentCard, { item: PM.item('hotel-hirsch'), pattern: 'come-together' }))),
           h(ProofWall))),
 
-      // 7. Event teaser
-      h(PM.Section, { id: 'events', labelledBy: 'events-title' },
-        h('div', { className: 'hm-events' },
-          h(PM.Head, { id: 'events-title', align: 'start', eyebrow: t('eventsEyebrow'), pill: true, title: t('eventsTitle'), text: t('eventsText'),
-            actions: [btn('e', 'primary', t('eventsCta'), { href: PM.page('resources', 'events') })] }),
-          h(PM.EventCard, { item: PM.item('novacancy-london-2027'), layout: 'featured' }))),
+      // 6. Events: tinted spotlight with the featured event
+      h(PM.Spotlight, { id: 'events', tint: true, eyebrow: t('eventsEyebrow'), title: t('eventsTitle'), text: t('eventsText'),
+        actions: [btn('e', 'primary', t('eventsCta'), { href: PM.page('resources', 'events') })],
+        media: h(PM.EventCard, { item: PM.item('novacancy-london-2027') }) }),
 
-      // 8. Latest content (partner-red "Latest" pill)
-      h(PM.Section, { id: 'latest', tint: true, labelledBy: 'latest-title' },
+      // 7. Latest: three cards; the report card carries the partner-gradient art (bold beat for this run)
+      h(PM.Section, { id: 'latest', labelledBy: 'latest-title' },
         h(PM.Head, { id: 'latest-title', eyebrow: t('latestEyebrow'), pill: true, title: t('latestTitle'), text: t('latestText') }),
-        h('ul', { className: 'hm-latest-grid' }, latest.map(function (c) { return h('li', { key: c.id }, h(PM.ContentCard, { item: c })); })),
+        h('ul', { className: 'hm-latest-grid' }, latest.map(function (c) { return h('li', { key: c.id }, h(PM.ContentCard, { item: c, art: c.id === 'ctr-2027' ? 'partner' : undefined })); })),
         h('div', { className: 'pm-foot-actions' }, btn('l', 'primary', t('latestCta'), { href: PM.page('resources', 'latest') }))),
 
-      // 9. Partner Hub signpost (kit CtaBand closer, the page's only closing band)
-      h(S.CtaBand, { title: t('hubTitle'),
-        text: h(F, null, t('hubText1'), t('hubSupport'), t('hubText2')),
-        actions: [h(PM.Handoff, { key: 'hub', href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta')))] })
+      // 8. Closing navy panel: existing partners (copy map 4) + Partner Hub signpost (copy map 8)
+      h(PM.SplitBand, { id: 'next', items: [
+        { eyebrow: t('calloutEyebrow'), title: t('calloutTitle'), text: t('calloutText'),
+          actions: [btn('c', 'white', t('calloutCta'), { href: PM.page('resources') })] },
+        { eyebrow: t('hubEyebrow'), title: t('hubTitle'), text: h(F, null, t('hubText1'), t('hubSupport'), t('hubText2')),
+          actions: [h(PM.Handoff, { key: 'hub', href: PM.LINKS.hub, hub: true, onDark: true }, h(S.Button, { hierarchy: 'white', size: 'cta', href: PM.LINKS.hub, iconLeading: PM.ICONS.lock }, t('hubCta')))] }] })
     );
   }
 
