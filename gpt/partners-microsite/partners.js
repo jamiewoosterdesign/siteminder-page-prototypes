@@ -96,23 +96,57 @@
       ),
     )
   }
-  function art() {
-    return box(
-      'scene',
-      photo('coastal-resort@1x.webp', '', 'resort'),
-      photo('hotel-manager-cutout@1x.webp', 'Hotelier working on a tablet', 'person'),
-      box(
-        'network',
-        reduced
-          ? photo('fg/siteminder-product-photo.webp')
-          : photo('AS01_connecting-tech_en.svg', 'Hotel technology connected through SiteMinder'),
-      ),
+  // Original transparent master compositions include the feathered photograph and blue panel.
+  function heroArt(isWays = false) {
+    const file = isWays ? 'BG23_dynamic-revenue-plus-hero@2x.webp' : 'BG28_channels-plus-hero@2x.webp'
+    const nodes = [
+      [20, 23],
+      [78, 17],
+      [88, 72],
+      [39, 88],
+      [11, 58],
+    ]
+    const graphic = isWays
+      ? box(
+          'appGrid',
+          ...routes.map(([, icon], i) => h('span', { key: icon, style: { '--i': i } }, UI(icon, 24))),
+        )
+      : box(
+          'constellation',
+          h(
+            'svg',
+            { viewBox: '0 0 100 100' },
+            nodes.map(([x, y], i) =>
+              h(
+                'g',
+                { key: i, style: { '--i': i } },
+                h('line', { x1: 50, y1: 50, x2: x, y2: y, pathLength: 1 }),
+                h('circle', { cx: x, cy: y, r: 6 }),
+              ),
+            ),
+          ),
+          photo('logos/siteminder-logomark-brand.svg'),
+        )
+    const caption = isWays
+      ? box(
+          'routeRoll',
+          ...routes.map(([name, icon], i) =>
+            h('span', { key: name, style: { '--i': i } }, box('tileIcon', UI(icon, 26)), name),
+          ),
+        )
+      : box('networkLabel', box('tileIcon', KI('users-01', 26)), 'Partner network')
+    return h(
+      'div',
+      { className: 'heroArt ' + (isWays ? 'pathsArt' : 'homeArt'), 'aria-hidden': true },
+      h('img', { src: base + 'media/' + file, alt: '', className: 'portrait', width: 1296, height: 1260 }),
+      box('floatCard emblem', graphic),
+      box('floatCard caption', caption),
     )
   }
   const routes = [
     [
       'Build',
-      'apps',
+      'atom',
       'Connect your technology to SiteMinder.',
       'Build with SiteMinder',
       'For software companies that want to connect a product to the systems hotels use. Identify the information your product needs to exchange, then check the integration process in the Developer Guide.',
@@ -182,16 +216,7 @@
           ? 'How is technology changing the way hotels work? Meet the team at Stand E36, ExCeL London. Hotel and technology professionals can book a meeting on the event page.'
           : 'Explore upcoming conversations for hospitality professionals and technology partners.',
         media: upcoming
-          ? box(
-              'invitation',
-              box('skyline', photo('pages/events/novacancy-london.png')),
-              box(
-                'dateTile',
-                h('span', null, 'February'),
-                h('strong', null, '24–25'),
-                h('span', null, '2027'),
-              ),
-            )
+          ? box('skyline', photo('pages/events/novacancy-london.png', 'London skyline'))
           : box('eventArt', photo('corp-office.webp', 'SiteMinder team')),
         action: teaser
           ? btn('See upcoming events', resources + '#events')
@@ -211,7 +236,7 @@
         eyebrow: 'SiteMinder Partners',
         title: 'Grow with confidence',
         className: 'opening',
-        media: art(),
+        media: heroArt(),
         text: 'Big ideas go further with the right partners. Work with SiteMinder to reach more hotels and help hoteliers get more from their technology.',
         actions: [btn('Explore ways to partner', ways)],
         trust: link('Partner resources and events', resources),
@@ -260,21 +285,7 @@
           ),
           link('Read the story', story),
         ),
-        box(
-          'storyArt',
-          photo('fg/role-owner-hero.webp'),
-          reduced
-            ? null
-            : box(
-                'counter',
-                MA('C03', {
-                  size: 'card',
-                  force: true,
-                  ratio: '342 / 428',
-                  alt: 'SiteMinder partner network',
-                }),
-              ),
-        ),
+        photo('fg/role-owner-hero.webp', '', 'storyPhoto'),
       ),
       h(Event, { teaser: true }),
       block(
@@ -315,13 +326,13 @@
         'Apply as a technology partner',
         'Use the existing Integrations application to tell us about your product and the connection you want to build.',
         application,
-        'Open Integrations application',
+        'Open Integrations form',
       ],
       [
         'Help hotels get started',
         'Use the Partner Programs sign-up form to introduce your business and the services you provide.',
         signup,
-        'Open partner sign-up',
+        'Open partner sign-up form',
       ],
       [
         'Make an introduction',
@@ -385,7 +396,7 @@
                   null,
                   destination === programs
                     ? 'Opens SiteMinder Partner Programs'
-                    : 'Continues on SiteMinder’s existing form',
+                    : 'You’ll enter your details on the next page.',
                 ),
               )
             : box('actions', link(label, url), btn('Start a partnership enquiry', routeURL(apply, name))),
@@ -402,11 +413,7 @@
         title: 'Choose your path to growth',
         text: 'Build, implement, refer or resell. Explore how your expertise can open new opportunities for your business and help hoteliers thrive.',
         actions: [btn('Compare partner routes', '#routes')],
-        media: box(
-          'duo',
-          photo('fg/siteminder-product-photo.webp', 'A hotel team at reception'),
-          photo('corp-team.webp', 'Colleagues working together'),
-        ),
+        media: heroArt(true),
       }),
       h(Routes),
       h(S.FeatureRow, {
@@ -581,7 +588,7 @@
       h(S.PageHero, {
         layout: 'centered',
         title: 'Let’s explore what we could do together',
-        text: 'Choose a route to find the right SiteMinder application or programme for your business.',
+        text: 'Choose how you’d like to work with us. We’ll link you to the relevant SiteMinder form or programme page.',
         actions: [link('Already a partner? Go to Partner Hub', hub)],
       }),
       h(Routes, { enquiry: true }),
