@@ -22,9 +22,10 @@
     return LOCAL[path] || ('https://www.siteminder.com' + path);
   });
 
+  /* Official SiteMinder UI kit 20x20 right-facing arrow (never diagonal up-right arrows) */
   function extIcon() {
-    return h('svg', { width: 15, height: 15, viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': 'true' },
-      h('path', { d: 'M6 14L14 6M8 6h6v6', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' })
+    return h('svg', { viewBox: '0 0 20 20', width: 20, height: 20, fill: 'none', 'aria-hidden': 'true' },
+      h('path', { fill: 'currentColor', d: 'M9.41 3.58a.83.83 0 0 1 1.18 0l5.83 5.83a.83.83 0 0 1 0 1.18l-5.83 5.83a.83.83 0 1 1-1.18-1.18l4.41-4.41H4.17a.83.83 0 0 1 0-1.66h9.65L9.41 4.76a.83.83 0 0 1 0-1.18Z' })
     );
   }
 
@@ -70,6 +71,7 @@
       '.pm-mobile-drawer a[aria-current="page"] { color: var(--text-brand-secondary, #006dff); background: var(--bg-brand-secondary, #f0fbff); font-weight: 600; }',
       '.pm-mobile-drawer .pm-drawer-cta { margin-top: 8px; }',
       '.sm-text-link { display: inline-flex; align-items: center; gap: 4px; }',
+      '.pm-event-img { width: 100%; height: auto; display: block; border-radius: var(--radius-2xl, 16px); border: 1px solid var(--border-secondary); }',
       '@media (max-width: 960px) { .pm-header-bar { padding: 0 24px; height: 68px; } .pm-nav, .pm-header-actions .sm-btn { display: none; } .pm-menu-btn { display: inline-flex; } }'
     ].join('\n');
     document.head.appendChild(st);
