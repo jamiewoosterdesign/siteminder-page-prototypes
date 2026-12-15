@@ -30,19 +30,54 @@
   const course =
     hub +
     'lms/courseinfo?id=00o00000000001V00cy&mode=browsecourses&retUrl=%2Flms%2Findex%2F%3Fmode%3DbrowseCourses%26section%3D%26view%3Dtile%26kw%3D%26lang%3D%26category%3DAll'
-  const out = ic(['M7 17L17 7', 'M7 7H17V17'])
-  const next = ic('M9 6l6 6-6 6')
+  // UI kit SVGs from CtaBand and PostCard. Keep direction indicators horizontal.
+  const arrowRight = h(
+    'svg',
+    {
+      className: 'sm-btn-arrow',
+      viewBox: '0 0 20 20',
+      width: 20,
+      height: 20,
+      fill: 'none',
+      'aria-hidden': 'true',
+    },
+    h('path', {
+      fill: 'currentColor',
+      d: 'M9.41097 3.57757C9.73641 3.25214 10.2639 3.25214 10.5894 3.57757L16.4227 9.41091C16.7481 9.73635 16.7481 10.2639 16.4227 10.5893L10.5894 16.4226C10.2639 16.748 9.7364 16.748 9.41097 16.4226C9.08554 16.0972 9.08556 15.5697 9.41097 15.2442L13.8218 10.8334H4.16683C3.70661 10.8334 3.33352 10.4603 3.3335 10.0001C3.3335 9.53986 3.70659 9.16677 4.16683 9.16677H13.8218L9.41097 4.75596C9.08554 4.43053 9.08556 3.90301 9.41097 3.57757Z',
+    }),
+  )
+  const chevronRight = h(
+    'svg',
+    {
+      className: 'sm-postcard-chev',
+      viewBox: '0 0 24 24',
+      width: 20,
+      height: 20,
+      fill: 'currentColor',
+      'aria-hidden': 'true',
+      focusable: 'false',
+    },
+    h('path', {
+      d: 'M8.29 5.29a1 1 0 0 1 1.42 0l6 6a1 1 0 0 1 0 1.42l-6 6a1 1 0 0 1-1.42-1.42L13.59 12 8.29 6.71a1 1 0 0 1 0-1.42Z',
+    }),
+  )
   const lock = ic(['M5 10h14v11H5z', 'M8 10V7a4 4 0 0 1 8 0v3'])
   const box = (cls, ...children) => h('div', { className: cls }, ...children)
   const photo = (file, alt = '', cls = '') => h('img', { src: M(file), alt, className: cls })
   const btn = (label, href, hierarchy = 'primary', size = 'lg') =>
     h(
       S.Button,
-      { key: label, href, hierarchy, size, iconTrailing: href.startsWith('https') ? out : undefined },
+      {
+        key: label,
+        href,
+        hierarchy,
+        size,
+        iconTrailing: href.startsWith('#') ? undefined : href.startsWith('https') ? arrowRight : chevronRight,
+      },
       label,
     )
   const link = (label, href) =>
-    h('a', { className: 'jump', href }, label, href.startsWith('https') ? out : next)
+    h('a', { className: 'jump', href }, label, href.startsWith('https') ? arrowRight : chevronRight)
   const tag = (text) => h('span', { className: 'tag' }, text)
   const title = (heading, body) => box('heading', h('h2', null, heading), body && h('p', null, body))
   const block = (id, cls, ...children) =>
@@ -79,7 +114,7 @@
         ),
         box(
           'sn-actions tools',
-          h('a', { className: 'sn-start', href: hub }, 'Partner Hub', out),
+          h('a', { className: 'sn-start', href: hub }, 'Partner Hub', arrowRight),
           h(
             'button',
             {
@@ -275,7 +310,7 @@
               UI(icon, 32),
               h('h3', null, name),
               h('p', null, text),
-              box('jump', 'Explore ' + name, next),
+              box('jump', 'Explore ' + name, chevronRight),
             ),
           ),
         ),
@@ -386,7 +421,7 @@
               },
               symbol === 'search' ? KI('search-lg', 26) : UI(symbol, 26),
               box('option', h('strong', null, route), h('span', null, summary)),
-              next,
+              chevronRight,
             ),
           ),
         ),

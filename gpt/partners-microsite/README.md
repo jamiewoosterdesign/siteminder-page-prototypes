@@ -9,16 +9,16 @@ Open `/gpt/` or `/gpt/partners-microsite/` on the prototype host. Serve the repo
 - Home uses the text-led Hotel Hirsch proof journey. Shorter copy makes room for the next step. Each pillar links to a filtered view. The report and toolkit have separate actions on the same card.
 - Ways passes the chosen route into Apply. Build opens the existing Integrations application. Implement points to Partner Programs sign-up. Refer, Resell and undecided visitors can review current programmes. Confirm those non-technical handoffs with Partner Marketing. No reseller terms, new enquiry form, response time, or support address are assumed.
 - The event switches to general listings after 25 February 2027 London time. Replace the event, artwork and cutoff together. The listing supplies dates but no session time.
-- Confirm Partner Hub returns signed-out visitors to the course after authentication. Check the toolkit and PDF permissions and confirm publication dates for undated items before launch. All external actions use the current tab. The diagonal arrow identifies a handoff.
+- Confirm Partner Hub returns signed-out visitors to the course after authentication. Check the toolkit and PDF permissions and confirm publication dates for undated items before launch. All external actions use the current tab. Use the UI kit’s straight right arrow for external destinations and right chevron for internal navigation. Never use text arrows or diagonal arrows.
 - For production, source the catalogue, routes and event from the CMS. Preserve the topic and route query parameters and section IDs so visitors can share a selection. English only in this iteration.
 
 ## Review paths
 
 | Start | Check |
 | --- | --- |
-| Ways → Build | Developer Guide and existing application via Apply |
-| Home → Insight | Response Gap research and English PDF |
-| Home → See upcoming events | Event listing and appointment handoff |
-| Home → Strength | Multi Property course with sign-in notice |
-| Home → Explore the report and toolkit | Separate report and toolkit links |
-| Home → Read the story | Public Hotel Hirsch story |
+| Ways / Build | Developer Guide and existing application via Apply |
+| Home / Insight | Response Gap research and English PDF |
+| Home / See upcoming events | Event listing and appointment handoff |
+| Home / Strength | Multi Property course with sign-in notice |
+| Home / Explore the report and toolkit | Separate report and toolkit links |
+| Home / Read the story | Public Hotel Hirsch story |
