@@ -747,7 +747,9 @@
             ),
           )
         : h(S.FormCard, {
-            variant: 'partners',
+            // Use FormCard's external labels with the Partners card styling.
+            variant: 'white',
+            className: 'sm-formcard-partners sm-formcard-accent',
             title: 'Tell us about your business',
             text: h(
               React.Fragment,
@@ -759,30 +761,31 @@
               {
                 name: 'organisation',
                 label: 'Organisation name',
+                placeholder: 'Organisation name',
                 required: true,
-                half: true,
                 autoComplete: 'organization',
               },
               {
                 name: 'market',
                 label: 'Country or market',
+                placeholder: 'Country or market',
                 required: true,
-                half: true,
                 autoComplete: 'country-name',
               },
-              { name: 'contact', label: 'Contact name', required: true, half: true, autoComplete: 'name' },
+              { name: 'contact', label: 'Contact name', placeholder: 'Full name', required: true, autoComplete: 'name' },
               {
                 name: 'email',
                 label: 'Work email',
+                placeholder: 'name@company.com',
                 type: 'email',
                 required: true,
-                half: true,
                 autoComplete: 'email',
               },
-              { name: 'website', label: 'Website (optional)', autoComplete: 'url' },
+              { name: 'website', label: 'Website (optional)', placeholder: 'https://', autoComplete: 'url' },
               {
                 name: 'message',
                 label: 'What would you like to explore with SiteMinder?',
+                placeholder: 'Tell us about your plans',
                 type: 'textarea',
                 required: true,
               },
