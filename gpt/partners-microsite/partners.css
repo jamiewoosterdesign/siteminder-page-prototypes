@@ -32,15 +32,13 @@ body {
 .tools,
 .actions,
 .jump,
-.band,
 .meta,
 .access,
 .filters {
   display: flex;
   align-items: center;
 }
-.bar,
-.band {
+.bar {
   justify-content: space-between;
   gap: 24px;
 }
@@ -496,12 +494,10 @@ body {
 .storyCopy p,
 .resource p,
 #details p,
-.band p,
 .path p {
   margin-top: 16px;
 }
-.spectrum .wrap,
-.band {
+.spectrum .wrap {
   border-radius: 36px;
   padding: 64px 48px;
 }
@@ -633,16 +629,80 @@ body {
 .latest .wrap > .jump {
   margin-inline: auto;
 }
-.hub {
-  padding: 0 0 80px;
+/* Horizontal Partner Hub variant of the kit CTA card. */
+#hub .partnerHubCta {
+  padding: 96px var(--gutter);
 }
-.band {
-  color: white;
-  background: linear-gradient(112deg, var(--brand-800), var(--brand-600));
+#hub .sm-cta-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-content: center;
+  max-width: 1200px;
+  min-height: 324px;
+  padding: 48px 64px;
+  text-align: left;
 }
-.band p {
-  color: white;
-  margin-top: 10px;
+#hub .sm-cta-bg,
+#hub .sm-cta-noise {
+  display: none;
+}
+#hub .sm-cta-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-partner-bar) top / 100% 4px no-repeat, var(--hub-fill, var(--gradient-brand-700-900));
+}
+#hub .sm-cta-panel h2 {
+  margin: 0;
+  font: 400 48px/60px var(--font-display);
+  letter-spacing: -1.4px;
+}
+#hub .sm-cta-panel > p {
+  margin: 0;
+  font: 400 20px/28px var(--font-body);
+}
+#hub .sm-cta-actions {
+  grid-area: 1 / 2 / 3 / 3;
+  margin: 0;
+}
+#hub .sm-cta-actions .sm-btn.sm-btn {
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 16px;
+  gap: 6px;
+  font: 400 16px/20px var(--font-body);
+  border-radius: 8px;
+}
+@media (max-width: 760px) {
+  #hub .partnerHubCta {
+    --hub-fill: var(--gradient-brand-600-900);
+    padding: 64px 16px;
+  }
+  #hub .sm-cta-panel {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 40px 24px 56px;
+    text-align: center;
+  }
+  #hub .sm-cta-panel h2 {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.56px;
+  }
+  #hub .sm-cta-panel > p {
+    font-size: 18px;
+    line-height: 25px;
+  }
+  #hub .sm-cta-actions {
+    grid-area: auto;
+    width: 100%;
+    padding: 0 16px;
+    margin-top: 24px;
+  }
+  #hub .sm-cta-actions .sm-btn.sm-btn {
+    height: 44px;
+  }
 }
 .filters {
   justify-content: center;
@@ -799,8 +859,7 @@ body {
   .partners .opening h1 {
     font-size: 52px;
   }
-  .spectrum .wrap,
-  .band {
+  .spectrum .wrap {
     padding: 40px 28px;
   }
 }
@@ -820,12 +879,8 @@ body {
   .heading {
     margin-bottom: 28px;
   }
-  .spectrum,
-  .hub {
+  .spectrum {
     padding: 0;
-  }
-  .hub {
-    padding-bottom: 48px;
   }
   .proof .wrap,
   .chooser,
@@ -834,14 +889,9 @@ body {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .spectrum .wrap,
-  .band {
+  .spectrum .wrap {
     padding: 40px 20px;
     border-radius: 24px;
-  }
-  .band {
-    flex-direction: column;
-    align-items: flex-start;
   }
   .routeGrid {
     gap: 14px;

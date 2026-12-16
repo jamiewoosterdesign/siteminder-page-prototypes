@@ -261,18 +261,14 @@
   const routeURL = (url, name) =>
     url + '?route=' + encodeURIComponent(name) + (url === apply ? '#enquiry' : '#routes')
   const hubBand = () =>
-    block(
-      'hub',
-      'hub',
-      box(
-        'band',
-        box(
-          'hubCopy',
-          h('h2', null, 'Already a partner?'),
-          h('p', null, 'Sign in to Partner Hub for training, tools and partner-only resources.'),
-        ),
-        btn('Go to Partner Hub', hub, 'white'),
-      ),
+    h('div', { id: 'hub' },
+      h(S.CtaBand, {
+        className: 'partnerHubCta',
+        pattern: 'waves',
+        title: 'Already a partner?',
+        text: 'Sign in to Partner Hub for training, tools and partner-only resources.',
+        actions: [btn('Go to Partner Hub', hub, 'white')],
+      }),
     )
   const upcoming = Date.now() < Date.parse('2027-02-26T00:00:00Z')
   function Event({ teaser = false }) {
