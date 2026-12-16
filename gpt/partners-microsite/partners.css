@@ -44,8 +44,10 @@ body {
   justify-content: space-between;
   gap: 24px;
 }
-.bar {
-  min-height: 88px;
+.partners .top .bar {
+  min-height: 71px;
+  height: auto;
+  padding-block: 0;
 }
 .bar a,
 .jump,
@@ -77,8 +79,9 @@ body {
 .bar nav a:is(:hover, [aria-current]) {
   color: var(--blue);
 }
-.bar nav a[aria-current]::after {
-  content: '';
+.navLight {
+  transform-origin: left;
+  pointer-events: none;
   position: absolute;
   bottom: 1px;
   left: 0;
@@ -89,6 +92,9 @@ body {
 }
 .top .menu {
   display: none;
+}
+.top .bar .tools {
+  padding: 0;
 }
 .tools {
   gap: 12px;
@@ -111,7 +117,7 @@ body {
   text-decoration: underline;
 }
 .partners [id] {
-  scroll-margin-top: 108px;
+  scroll-margin-top: 90px;
 }
 .actions,
 .filters {
@@ -250,28 +256,88 @@ body {
   height: 38%;
 }
 .caption {
-  padding: 1.4cqw 3.4cqw 1.4cqw 1.4cqw;
-  font: 400 3.4cqw/1.2 var(--font-display);
-  letter-spacing: -0.03em;
+  padding: 1.9cqw 2.3cqw;
+  font: 400 3cqw/1.2 var(--font-display);
+  letter-spacing: -0.02em;
 }
-.tileIcon {
-  border-radius: 1.5cqw;
-  background: var(--gradient-partner);
+.tileIcon,
+.flowStop,
+.flowCheck {
+  border-radius: 1.25cqw;
   display: grid;
   place-items: center;
-  color: var(--brand-900);
-  width: 8.6cqw;
+  color: var(--brand-600);
+  background: var(--blue-50);
+  width: 5.8cqw;
   aspect-ratio: 1;
 }
-.tileIcon svg {
-  width: 5.3cqw;
-  height: 5.3cqw;
+.tileIcon svg,
+.networkTitle svg,
+.flowStop svg,
+.flowCheck svg {
+  width: 3.5cqw;
+  height: 3.5cqw;
 }
-.networkLabel,
+.networkTitle,
+.networkFlow,
 .routeRoll span {
   display: flex;
-  gap: 2cqw;
+  gap: 1.5cqw;
   align-items: center;
+}
+.networkTitle svg {
+  color: var(--brand-600);
+}
+.networkFlow {
+  margin-top: 1.7cqw;
+  justify-content: space-between;
+  gap: 0;
+}
+.flowStop {
+  position: relative;
+}
+.flowStop i {
+  position: absolute;
+  left: 100%;
+  width: 1.94cqw;
+  height: 1px;
+  background: var(--blue-200);
+}
+.flowStop i::after {
+  content: '';
+  position: absolute;
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: var(--brand-500);
+  top: -0.5cqw;
+}
+.networkLabel {
+  width: 29cqw;
+}
+.flowCheck {
+  background: var(--green-100);
+  color: var(--green-700);
+  border-radius: 50%;
+}
+.routeTrack {
+  display: flex;
+  gap: 0.65cqw;
+  margin-top: 1.2cqw;
+}
+.routeTrack i {
+  flex: 1;
+  height: 0.55cqw;
+  background: var(--blue-100);
+  border-radius: 99px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .routeTrack i:first-child {
+    background: var(--brand-500);
+  }
+}
+.pathWidget {
+  min-width: 22cqw;
 }
 .routeRoll {
   display: grid;
@@ -280,8 +346,10 @@ body {
   grid-area: 1/1;
   opacity: 0;
 }
-.routeRoll span:first-child {
-  opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  .routeRoll span:first-child {
+    opacity: 1;
+  }
 }
 .appGrid {
   display: grid;
@@ -308,9 +376,24 @@ body {
   .constellation circle {
     animation: signal 5s ease-in-out calc(0.14s * var(--i)) infinite;
   }
-  .networkLabel .tileIcon {
-    background-size: 180% 180%;
-    animation: shine 5s ease-in-out infinite;
+  .floatCard {
+    animation: floatIn 32s cubic-bezier(0, 0, 0.35, 1) 0.12s infinite both;
+  }
+  .homeArt .emblem,
+  .pathsArt .caption {
+    animation-delay: 0.32s;
+  }
+  .flowStop {
+    animation: networkStep 5s ease calc(0.68s * var(--i)) infinite;
+  }
+  .flowStop i::after {
+    animation: connectNode 5s linear calc(0.68s * var(--i)) infinite;
+  }
+  .flowCheck {
+    animation: confirmNode 5s ease infinite;
+  }
+  .routeTrack i {
+    animation: trackStep 10s ease-in-out calc(2.5s * var(--i) - 0.35s) infinite;
   }
   .routeRoll span {
     animation: routeStep 10s ease-in-out calc(2.5s * var(--i) - 0.35s) infinite;
@@ -342,9 +425,88 @@ body {
     transform: scale(1);
   }
 }
-@keyframes shine {
-  50% {
-    background-position: 100% 100%;
+@keyframes floatIn {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  1.1%,
+  96% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97%,
+  99.99% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+@keyframes networkStep {
+  0%,
+  75%,
+  100% {
+    transform: none;
+    background: var(--blue-50);
+    color: var(--blue-600);
+  }
+  7% {
+    transform: translateY(-0.5cqw);
+  }
+  10%,
+  48% {
+    transform: none;
+    background: var(--blue-500);
+    color: white;
+  }
+}
+@keyframes connectNode {
+  0%,
+  5%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  16% {
+    opacity: 0;
+    transform: translateX(1.5cqw);
+  }
+  6% {
+    opacity: 1;
+  }
+  14%,
+  15% {
+    opacity: 1;
+    transform: translateX(1.5cqw);
+  }
+}
+@keyframes confirmNode {
+  0%,
+  38%,
+  95%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.25;
+  }
+  44% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  48%,
+  82% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes trackStep {
+  0%,
+  26%,
+  100% {
+    background: var(--blue-100);
+  }
+  3%,
+  23% {
+    background: var(--brand-500);
   }
 }
 @keyframes routeStep {
@@ -660,12 +822,6 @@ body {
   gap: 24px;
 }
 
-.compare {
-  padding: 32px 0 96px;
-}
-.compare .actions {
-  justify-content: center;
-}
 @media (max-width: 1080px) {
   .routeGrid {
     grid-template-columns: 1fr 1fr;
@@ -688,8 +844,8 @@ body {
   }
 }
 @media (max-width: 960px) {
-  .bar {
-    min-height: 72px;
+  .partners .top .bar {
+    min-height: 63px;
   }
   .bar nav {
     display: none;
@@ -848,9 +1004,6 @@ body {
     height: auto;
     min-height: 44px;
   }
-  .compare .actions {
-    flex-direction: column;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .path:hover {
@@ -905,22 +1058,6 @@ body {
     padding: 9px 10px;
   }
 }
-.enquiryHero .sm-hero-trust {
-  width: 100%;
-}
-.directPaths {
-  display: grid;
-  gap: 24px;
-}
-.directPath {
-  padding-top: 20px;
-  border-top: 1px solid var(--border-secondary);
-}
-.directPath p {
-  font: 400 18px/1.35 var(--font-body);
-  margin: 0 0 6px;
-  color: var(--text-primary);
-}
 .enquiryDone {
   display: grid;
   justify-items: center;
@@ -943,11 +1080,225 @@ body {
   color: var(--text-tertiary);
   font-size: 16px;
 }
-@media (max-width: 760px) {
-  .directPaths {
-    gap: 16px;
+.navLight::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(5px);
+  opacity: 0.78;
+}
+.partners .sm-hero-lockup {
+  margin-bottom: 18px;
+}
+.partners .sm-hero-lockup img {
+  width: 142px;
+  height: 27px;
+}
+.partners .sm-hero-centered .sm-hero-lockup {
+  margin: 0;
+}
+.partners .sm-hero h1 {
+  background-image: linear-gradient(
+    105deg,
+    #ec619e 2%,
+    var(--blue-700) 36%,
+    var(--brand-900) 68%,
+    var(--blue-700)
+  );
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  .directPath {
-    padding-top: 12px;
+  .partners .sm-hero h1 .sm-word-clip {
+    animation: washTitle 2.25s ease-out both;
+  }
+}
+@keyframes washTitle {
+  0%,
+  55% {
+    -webkit-text-fill-color: transparent;
+  }
+  100% {
+    -webkit-text-fill-color: var(--neutral-800);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partners .sm-hero h1,
+  .partners .sm-hero h1 .sm-word {
+    -webkit-text-fill-color: var(--neutral-800);
+  }
+}
+.resource > .reportCover {
+  object-position: center 56%;
+}
+.contactOptions .wrap,
+.calendar .wrap,
+.ecosystem .wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.contactOptions {
+  padding: 44px 0 0;
+}
+.contactOption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(28px, 3.4vw, 52px);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.integrationOption {
+  background: linear-gradient(125deg, var(--blue-50), var(--blue-100));
+}
+.hubOption {
+  color: white;
+  background: linear-gradient(130deg, var(--brand-700), var(--brand-900));
+}
+.hubOption::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--gradient-partner-bar);
+}
+.optionIcon {
+  display: grid;
+  place-items: center;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--brand-600);
+  margin-bottom: 28px;
+}
+.hubOption .optionIcon {
+  background: var(--gradient-partner);
+}
+.contactOption h2,
+.ecosystem h2 {
+  font-size: clamp(32px, 3vw, 42px);
+}
+.contactOption p,
+.ecosystem p {
+  margin: 20px 0 30px;
+  flex: 1;
+  color: inherit;
+  max-width: 48ch;
+}
+.contactOption .jump {
+  font-size: 16px;
+  margin-top: 20px;
+}
+.hubOption .jump {
+  color: white;
+}
+.compareNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  padding: 32px 20px 84px;
+}
+.ecosystem {
+  padding-top: 48px;
+}
+.ecosystem .wrap,
+.calendar .wrap {
+  gap: 7%;
+  align-items: center;
+}
+.partnerLogos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 3.2vw, 52px) 8%;
+  align-items: center;
+}
+.partnerLogos img {
+  width: 100%;
+  height: clamp(28px, 3.8vw, 55px);
+  object-fit: contain;
+}
+.calendar {
+  background: var(--bg-brand-secondary);
+  padding-top: 0;
+}
+.calendar .wrap {
+  border-top: 1px solid var(--blue-100);
+  padding-top: 56px;
+  grid-template-columns: 2fr 3fr;
+}
+.calendarIntro .jump {
+  margin-top: 26px;
+}
+.eventList a {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  color: inherit;
+  text-decoration: none;
+  padding: 22px 0;
+}
+.eventList a + a {
+  border-top: 1px solid var(--border-secondary);
+}
+.eventInfo span {
+  font-size: 16px;
+  color: var(--text-tertiary);
+}
+.eventInfo h3 {
+  margin-top: 6px;
+  font-size: 25px;
+}
+.eventList svg {
+  color: var(--blue);
+  flex: none;
+}
+.eventList a:hover {
+  color: var(--blue);
+}
+@media (max-width: 960px) {
+  .bar nav a {
+    width: fit-content;
+  }
+}
+@media (max-width: 760px) {
+  .contactOptions .wrap,
+  .calendar .wrap,
+  .ecosystem .wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .contactOptions {
+    padding: 32px 0 0;
+  }
+  .contactOption {
+    padding: 30px 22px;
+  }
+  .contactOption p,
+  .ecosystem p {
+    font-size: 17px;
+  }
+  .calendar {
+    padding-top: 0;
+  }
+  .calendar .wrap {
+    padding-top: 36px;
+  }
+  .partnerLogos {
+    margin-top: 12px;
+  }
+  .compareNote {
+    padding-bottom: 52px;
   }
 }

@@ -29,37 +29,14 @@
   const course =
     hub +
     'lms/courseinfo?id=00o00000000001V00cy&mode=browsecourses&retUrl=%2Flms%2Findex%2F%3Fmode%3DbrowseCourses%26section%3D%26view%3Dtile%26kw%3D%26lang%3D%26category%3DAll'
-  // UI kit SVGs from CtaBand and PostCard. Keep direction indicators horizontal.
-  const arrowRight = h(
-    'svg',
-    {
-      className: 'sm-btn-arrow',
-      viewBox: '0 0 20 20',
-      width: 20,
-      height: 20,
-      fill: 'none',
-      'aria-hidden': 'true',
-    },
-    h('path', {
-      fill: 'currentColor',
-      d: 'M9.41097 3.57757C9.73641 3.25214 10.2639 3.25214 10.5894 3.57757L16.4227 9.41091C16.7481 9.73635 16.7481 10.2639 16.4227 10.5893L10.5894 16.4226C10.2639 16.748 9.7364 16.748 9.41097 16.4226C9.08554 16.0972 9.08556 15.5697 9.41097 15.2442L13.8218 10.8334H4.16683C3.70661 10.8334 3.33352 10.4603 3.3335 10.0001C3.3335 9.53986 3.70659 9.16677 4.16683 9.16677H13.8218L9.41097 4.75596C9.08554 4.43053 9.08556 3.90301 9.41097 3.57757Z',
-    }),
-  )
-  const chevronRight = h(
-    'svg',
-    {
-      className: 'sm-postcard-chev',
-      viewBox: '0 0 24 24',
-      width: 20,
-      height: 20,
-      fill: 'currentColor',
-      'aria-hidden': 'true',
-      focusable: 'false',
-    },
-    h('path', {
-      d: 'M8.29 5.29a1 1 0 0 1 1.42 0l6 6a1 1 0 0 1 0 1.42l-6 6a1 1 0 0 1-1.42-1.42L13.59 12 8.29 6.71a1 1 0 0 1 0-1.42Z',
-    }),
-  )
+  const arrowRight = KI('arrow-right', 20)
+  const chevronRight = KI('chevron-right', 20)
+  const badge = h('img', {
+    src: base + 'media/partners-badge.svg',
+    width: 142,
+    height: 27,
+    alt: 'SiteMinder Partners',
+  })
   const lock = ic(['M5 10h14v11H5z', 'M8 10V7a4 4 0 0 1 8 0v3'])
   const box = (cls, ...children) => h('div', { className: cls }, ...children)
   const photo = (file, alt = '', cls = '') => h('img', { src: M(file), alt, className: cls })
@@ -85,6 +62,33 @@
   function Header() {
     const [open, set] = React.useState(false)
     const toggle = React.useRef()
+    // Animate the new marker from the previous page's link, even across full document loads.
+    React.useLayoutEffect(() => {
+      if (reduced || !document.referrer || !matchMedia('(min-width: 961px)').matches) return
+      const from = new URL(document.referrer)
+      if (from.origin !== location.origin) return
+      const links = [...document.querySelectorAll('#navigation a')]
+      const previous = links.find(
+        (a) => a.pathname.replace(/\.html$/, '') === from.pathname.replace(/\.html$/, ''),
+      )
+      if (!previous || previous === links[current]) return
+      const old = previous.getBoundingClientRect()
+      const next = links[current].getBoundingClientRect()
+      const dx = old.left - next.left
+      document
+        .querySelector('.navLight')
+        .animate(
+          [
+            { transform: 'translateX(' + dx + 'px) scaleX(' + old.width / next.width + ')' },
+            {
+              transform:
+                'translateX(' + dx * 0.45 + 'px) scaleX(' + (1 + Math.min(0.55, Math.abs(dx) / 680)) + ')',
+            },
+            { transform: 'none' },
+          ],
+          { duration: 470, easing: 'cubic-bezier(.22,.75,.28,1)' },
+        )
+    }, [])
     return h(
       'header',
       {
@@ -108,7 +112,12 @@
           'nav',
           { 'aria-label': 'Partner pages', id: 'navigation', className: open ? 'expanded' : '' },
           nav.map(([name, href], i) =>
-            h('a', { key: name, href, 'aria-current': current === i ? 'page' : undefined }, name),
+            h(
+              'a',
+              { key: name, href, 'aria-current': current === i ? 'page' : undefined },
+              name,
+              current === i && h('span', { className: 'navLight', 'aria-hidden': true }),
+            ),
           ),
         ),
         box(
@@ -170,12 +179,26 @@
         )
     const caption = isWays
       ? box(
-          'routeRoll',
-          ...routes.map(([name, icon], i) =>
-            h('span', { key: name, style: { '--i': i } }, box('tileIcon', UI(icon, 26)), name),
+          'pathWidget',
+          box(
+            'routeRoll',
+            ...routes.map(([name, icon], i) =>
+              h('span', { key: name, style: { '--i': i } }, box('tileIcon', UI(icon, 20)), name),
+            ),
+          ),
+          box('routeTrack', ...routes.map(([name], i) => h('i', { key: name, style: { '--i': i } }))),
+        )
+      : box(
+          'networkLabel',
+          box('networkTitle', KI('users-01', 18), 'Partner network'),
+          box(
+            'networkFlow',
+            ...['building', 'atom', 'comms'].map((icon, i) =>
+              h('span', { key: icon, className: 'flowStop', style: { '--i': i } }, UI(icon, 18), h('i')),
+            ),
+            box('flowCheck', ic(['M5 12l5 5 9-10'])),
           ),
         )
-      : box('networkLabel', box('tileIcon', KI('users-01', 26)), 'Partner network')
     return h(
       'div',
       { className: 'heroArt ' + (isWays ? 'pathsArt' : 'homeArt'), 'aria-hidden': true },
@@ -277,7 +300,7 @@
       React.Fragment,
       null,
       h(S.PageHero, {
-        eyebrow: 'SiteMinder Partners',
+        lockup: badge,
         title: 'Grow with confidence',
         className: 'opening',
         media: heroArt(),
@@ -403,7 +426,7 @@
       React.Fragment,
       null,
       h(S.PageHero, {
-        eyebrow: 'Ways to partner',
+        lockup: badge,
         title: 'Choose your path to growth',
         text: 'Build, implement, refer or resell. Explore how your expertise can open new opportunities for your business and help hoteliers thrive.',
         actions: [btn('Compare partner routes', '#routes')],
@@ -423,6 +446,34 @@
           link('Browse technical resources', topicURL('Strength')),
         ),
       }),
+      block(
+        'ecosystem',
+        'ecosystem',
+        box(
+          'ecosystemCopy',
+          h('h2', null, 'Meet some of our technology partners'),
+          h(
+            'p',
+            null,
+            'Explore the property management systems and booking channels that hotels connect to through SiteMinder.',
+          ),
+          btn('Browse integrations', integration),
+        ),
+        box(
+          'partnerLogos',
+          ...[
+            'Cloudbeds',
+            'Oracle',
+            'Mews',
+            'Apaleo',
+            'Protel',
+            'RMS',
+            'Booking.com',
+            'Expedia',
+            'Airbnb',
+          ].map((name) => h('img', { key: name, ...window.SMUI_HELPERS.LOGO(name), loading: 'lazy' })),
+        ),
+      ),
       hubBand(),
     )
   }
@@ -431,7 +482,7 @@
       name: 'Changing Traveller Report 2027',
       type: 'Report & toolkit',
       topic: 'Insight',
-      image: 'hero-owner-pool.webp',
+      artwork: 'ctr-2027.jpg',
       text: 'See how travellers discover and choose hotels, then use the campaign assets to share the findings with your customers.',
       links: [
         ['Read the report', site + '/changing-traveller-report/'],
@@ -503,7 +554,9 @@
     return h(
       'article',
       { className: 'resource', id: teaser ? undefined : item.name.split(' ')[0].toLowerCase() },
-      photo(item.image),
+      item.artwork
+        ? h('img', { src: base + 'media/' + item.artwork, alt: '', className: 'reportCover' })
+        : photo(item.image),
       box(
         'cardCopy',
         box('meta', tag(item.topic), item.type),
@@ -560,17 +613,60 @@
       ),
     )
   }
+  // Organiser listings are industry dates, not claims about SiteMinder attendance.
+  function Calendar() {
+    const dates = [
+      [
+        '2027-01-24T23:00:00Z',
+        '20–24 January',
+        'Madrid, Spain',
+        'FITUR',
+        'https://www.ifema.es/en/fitur/faqs',
+      ],
+      ['2027-02-26T00:00:00Z', '24–25 February', 'London, UK', 'NoVacancy London', event],
+      [
+        '2027-03-18T23:00:00Z',
+        '16–18 March',
+        'Berlin, Germany',
+        'ITB Berlin',
+        'https://www.itb.com/en/besuchen',
+      ],
+    ].filter(([end]) => Date.now() < Date.parse(end))
+    if (!dates.length) return null
+    return block(
+      'calendar',
+      'calendar',
+      box(
+        'calendarIntro',
+        h('h2', null, 'Upcoming industry events'),
+        link('All SiteMinder events', site + '/events/'),
+      ),
+      box(
+        'eventList',
+        ...dates.map(([, date, city, name, url]) =>
+          h(
+            'a',
+            { key: name, href: url },
+            box('eventInfo', h('span', null, date + ' 2027 · ' + city), h('h3', null, name)),
+            arrowRight,
+          ),
+        ),
+      ),
+    )
+  }
   function Resources() {
     return h(
       React.Fragment,
       null,
       h(S.PageHero, {
         layout: 'centered',
+        lockup: badge,
         title: 'Resources and events',
         text: 'Find practical guidance, fresh insights and opportunities to meet the people shaping hotel technology.',
         actions: [btn('Browse a topic', '#library')],
       }),
       h(Event),
+      h(Calendar),
       h(Library),
       hubBand(),
     )
@@ -675,32 +771,57 @@
       h(S.PageHero, {
         layout: 'split',
         className: 'enquiryHero',
-        lockup: h(S.PartnerBadge, null, 'SiteMinder Partners'),
+        lockup: badge,
         title: 'Let’s explore what we could do together',
         text: 'Tell us how you’d like to work with SiteMinder. If you’re still deciding which route fits your business, choose “Not sure yet”.',
-        trust: box(
-          'directPaths',
-          box(
-            'directPath',
-            h('p', null, 'Ready to connect your technology?'),
-            link('Apply for an integration', application),
-          ),
-          box('directPath', h('p', null, 'Already a partner?'), link('Go to Partner Hub', hub)),
-        ),
+        trust: link('Other ways to connect', '#compare'),
         media: h(Enquiry),
       }),
       block(
         'compare',
-        'compare',
-        title('Still exploring?'),
-        box('actions', link('Compare partner routes', ways), link('Explore resources and events', resources)),
+        'contactOptions',
+        box(
+          'contactOption integrationOption',
+          box('optionIcon', UI('atom', 26)),
+          h('h2', null, 'Ready to integrate your technology?'),
+          h(
+            'p',
+            null,
+            'Check the technical requirements in our Developer Guide or start your application to connect your product to SiteMinder.',
+          ),
+          btn('Apply for an integration', application),
+          link('Read the Developer Guide', guide),
+        ),
+        box(
+          'contactOption hubOption',
+          box('optionIcon', KI('users-01', 26)),
+          h('h2', null, 'Already a SiteMinder partner?'),
+          h(
+            'p',
+            null,
+            'Sign in to Partner Hub for training, tools and resources for your team. You can also browse public research and upcoming events.',
+          ),
+          btn('Sign in to Partner Hub', hub, 'white'),
+          link('Browse resources and events', resources),
+        ),
       ),
+      box('compareNote', 'Still deciding?', link('Compare partner routes', ways)),
     )
   }
   function App() {
-    React.useEffect(() => {
-      const anchor = document.getElementById(location.hash.slice(1))
-      if (anchor) document.fonts.ready.then(() => requestAnimationFrame(() => anchor.scrollIntoView()))
+    React.useLayoutEffect(() => {
+      const hash = location.hash
+      const anchor = document.getElementById(hash.slice(1))
+      if (!anchor || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return
+      // Defer cross-page anchors until kit fonts and media have laid out.
+      history.replaceState(history.state, '', location.pathname + location.search)
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(() => {
+          if (location.hash) return
+          history.replaceState(history.state, '', hash)
+          anchor.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })
+        }),
+      )
     }, [])
     return h(
       S.Page,
