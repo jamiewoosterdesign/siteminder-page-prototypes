@@ -150,11 +150,11 @@
         height: 1254,
       })
     const nodes = [
-      [20, 23],
-      [78, 17],
-      [88, 72],
-      [39, 88],
-      [11, 58],
+      [50, 9],
+      [89, 37],
+      [74, 83],
+      [26, 83],
+      [11, 37],
     ]
     const graphic = isWays
       ? box(
@@ -170,12 +170,12 @@
               h(
                 'g',
                 { key: i, style: { '--i': i } },
-                h('line', { x1: 50, y1: 50, x2: x, y2: y, pathLength: 1 }),
+                h('line', { x1: 50, y1: 50, x2: x, y2: y }),
                 h('circle', { cx: x, cy: y, r: 6 }),
               ),
             ),
           ),
-          photo('logos/siteminder-logomark-brand.svg'),
+          h('img', { src: base + 'media/logomark-product.svg', alt: '', width: 128, height: 128 }),
         )
     const caption = isWays
       ? box(
@@ -190,7 +190,7 @@
         )
       : box(
           'networkLabel',
-          box('networkTitle', KI('users-01', 18), 'Partner network'),
+          box('networkTitle', 'Partner network'),
           box(
             'networkFlow',
             ...routes.map(([name, icon], i) =>

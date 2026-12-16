@@ -228,6 +228,7 @@ body {
   aspect-ratio: 1;
 }
 .constellation svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -243,14 +244,10 @@ body {
   fill: var(--partner-violet-400);
 }
 .constellation img {
-  width: 38%;
   position: absolute;
-  left: 31%;
-  top: 31%;
-  background: white;
-  border-radius: 24%;
-  padding: 3%;
-  height: 38%;
+  inset: 30%;
+  width: 40%;
+  height: 40%;
 }
 .caption {
   padding: 1.9cqw 2.3cqw;
@@ -267,20 +264,19 @@ body {
   width: 5.8cqw;
   aspect-ratio: 1;
 }
-.tileIcon svg,
-.networkTitle svg {
+.tileIcon svg {
   width: 3.5cqw;
   height: 3.5cqw;
 }
-.networkTitle,
 .networkFlow,
 .routeRoll span {
   display: flex;
   gap: 1.5cqw;
   align-items: center;
 }
-.networkTitle svg {
-  color: var(--brand-600);
+.networkTitle {
+  font-size: 2.7cqw;
+  text-align: center;
 }
 .networkFlow {
   margin-top: 1.7cqw;
@@ -375,14 +371,14 @@ body {
   height: 4cqw;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Move each spoke and its endpoint together around the fixed logo. */
+  /* A shared orbit keeps the spokes evenly spaced and the sibling mark upright. */
+  .constellation svg {
+    animation: nodeOrbit 16s linear infinite;
+  }
   .constellation g {
     transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: driftNode calc(8s + var(--i) * .55s) ease-in-out calc(-2.35s * var(--i)) infinite;
-  }
-  .constellation g:nth-child(even) {
-    animation-direction: reverse;
+    transform-origin: center;
+    animation: spokeReach 8s ease-in-out calc(-1.6s * var(--i)) infinite alternate;
   }
   .floatCard {
     animation: floatIn 32s cubic-bezier(0, 0, 0.35, 1) 0.12s infinite both;
@@ -410,11 +406,12 @@ body {
     animation: highlightApp var(--cycle) ease-in-out var(--start) infinite;
   }
 }
-@keyframes driftNode {
-  0%, 100% { transform: rotate(-12deg) scale(.95); }
-  28% { transform: rotate(-3deg) scale(1.08); }
-  55% { transform: rotate(13deg) scale(.96); }
-  80% { transform: rotate(3deg) scale(.78); }
+@keyframes nodeOrbit {
+  to { transform: rotate(1turn); }
+}
+@keyframes spokeReach {
+  from { transform: scale(.92); }
+  to { transform: scale(1.04); }
 }
 @keyframes floatIn {
   0%,
