@@ -861,16 +861,19 @@
     )
   }
   // The kit renders footer and CTA anchors internally. Include links added by filters and route changes.
-  function mainSiteLinks(root) {
+  function externalLinks(root) {
     const update = (anchor) => {
-      if (anchor.hostname === 'www.siteminder.com' || anchor.hostname === 'siteminder.com') {
+      if (!(anchor instanceof HTMLAnchorElement)) return
+      const internal = anchor.origin === location.origin &&
+        (anchor.pathname === base.slice(0, -1) || anchor.pathname.startsWith(base))
+      if (!internal && ['http:', 'https:'].includes(anchor.protocol)) {
         anchor.target = '_blank'
         anchor.relList.add('noopener')
-        anchor.dataset.mainSite = ''
-      } else if (anchor.hasAttribute('data-main-site')) {
+        anchor.dataset.externalLink = ''
+      } else if (anchor.hasAttribute('data-external-link')) {
         anchor.removeAttribute('target')
         anchor.relList.remove('noopener')
-        delete anchor.dataset.mainSite
+        delete anchor.dataset.externalLink
       }
     }
     const scan = (node) => {
@@ -889,7 +892,7 @@
     return () => observer.disconnect()
   }
   function App() {
-    React.useLayoutEffect(() => mainSiteLinks(document.getElementById('root')), [])
+    React.useLayoutEffect(() => externalLinks(document.getElementById('root')), [])
     React.useLayoutEffect(() => {
       const hash = location.hash
       const anchor = document.getElementById(hash.slice(1))

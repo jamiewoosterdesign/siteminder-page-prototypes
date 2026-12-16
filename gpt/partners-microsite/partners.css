@@ -1065,6 +1065,16 @@ body {
     padding: 9px 10px;
   }
 }
+@media (min-width: 761px) {
+  .partners .enquiryHero .sm-hero-copy {
+    align-self: start;
+    margin-top: 60px;
+    padding-right: clamp(27px, 5vw, 69px);
+  }
+  .partners .enquiryHero h1 {
+    letter-spacing: -0.02em;
+  }
+}
 #enquiry .sm-formcard {
   border: 0;
   padding-inline: clamp(24px, 3vw, 40px);
