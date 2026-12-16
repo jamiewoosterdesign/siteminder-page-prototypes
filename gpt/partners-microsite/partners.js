@@ -193,10 +193,14 @@
           box('networkTitle', KI('users-01', 18), 'Partner network'),
           box(
             'networkFlow',
-            ...['building', 'atom', 'comms'].map((icon, i) =>
-              h('span', { key: icon, className: 'flowStop', style: { '--i': i } }, UI(icon, 18), h('i')),
+            ...routes.map(([name, icon], i) =>
+              h(
+                'span',
+                { key: name, className: 'flowStop', style: { '--i': i } },
+                UI(icon, 16),
+                i < routes.length - 1 && h('i'),
+              ),
             ),
-            box('flowCheck', ic(['M5 12l5 5 9-10'])),
           ),
         )
     return h(
