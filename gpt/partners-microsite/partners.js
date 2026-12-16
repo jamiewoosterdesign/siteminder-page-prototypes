@@ -765,14 +765,15 @@
                 required: true,
                 autoComplete: 'organization',
               },
+              { name: 'contact', label: 'Contact name', placeholder: 'Full name', required: true, half: true, autoComplete: 'name' },
               {
                 name: 'market',
                 label: 'Country or market',
                 placeholder: 'Country or market',
                 required: true,
+                half: true,
                 autoComplete: 'country-name',
               },
-              { name: 'contact', label: 'Contact name', placeholder: 'Full name', required: true, autoComplete: 'name' },
               {
                 name: 'email',
                 label: 'Work email',
