@@ -87,7 +87,7 @@ body {
   left: 0;
   right: 0;
   background: var(--gradient-partner-bar);
-  height: 3px;
+  height: 2px;
   border-radius: 8px;
 }
 .top .menu {
@@ -1083,11 +1083,11 @@ body {
 .navLight::before {
   content: '';
   position: absolute;
-  inset: -1px 0;
+  inset: 0 1px;
   border-radius: inherit;
   background: inherit;
-  filter: blur(5px);
-  opacity: 0.78;
+  filter: blur(2px);
+  opacity: 0.28;
 }
 .partners .sm-hero-lockup {
   margin-bottom: 18px;
