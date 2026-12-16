@@ -676,6 +676,33 @@
     )
   }
   const partnerOptions = [...routes.map(([name]) => name), 'Not sure yet']
+  function RouteChoice({ initial }) {
+    const [choice, setChoice] = React.useState(initial)
+    return h(
+      'span',
+      { className: 'routeChoice', role: 'radiogroup', 'aria-labelledby': 'route-label', 'aria-required': true },
+      h('span', { id: 'route-label' }, 'Partner route', h('span', { className: 'sm-enq-req', 'aria-hidden': true }, '*')),
+      h(
+        'span',
+        { className: 'sm-enq-room-options' },
+        partnerOptions.map((option) =>
+          h(
+            'label',
+            { key: option, className: choice === option ? 'is-selected' : undefined },
+            h('input', {
+              type: 'radio',
+              name: 'route',
+              value: option,
+              required: true,
+              checked: choice === option,
+              onChange: () => setChoice(option),
+            }),
+            option,
+          ),
+        ),
+      ),
+    )
+  }
   function Enquiry() {
     const [submitted, setSubmitted] = React.useState(false)
     const panel = React.useRef(null)
@@ -686,12 +713,11 @@
         panel.current.querySelector('[role="status"]').focus()
         return
       }
-      // FormCard starts its native select empty, even for a route-specific link.
-      const field = panel.current.querySelector('select[name="route"]')
-      if (partnerOptions.includes(selected)) field.value = selected
       if (restarting.current) {
         restarting.current = false
-        field.focus()
+        const form = panel.current
+        const field = form.querySelector('input[name="route"]:checked') || form.querySelector('input[name="route"]')
+        field?.focus()
       }
     }, [submitted, selected])
 
@@ -723,15 +749,13 @@
         : h(S.FormCard, {
             variant: 'partners',
             title: 'Tell us about your business',
-            text: 'Prototype only. Use sample details to preview the confirmation.',
+            text: h(
+              React.Fragment,
+              null,
+              'Prototype only. Use sample details to preview the confirmation.',
+              h(RouteChoice, { initial: selected }),
+            ),
             fields: [
-              {
-                name: 'route',
-                label: 'Partner route',
-                type: 'select',
-                required: true,
-                options: partnerOptions,
-              },
               {
                 name: 'organisation',
                 label: 'Organisation name',

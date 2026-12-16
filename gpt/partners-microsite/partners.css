@@ -980,6 +980,24 @@ body {
     padding: 9px 10px;
   }
 }
+/* The kit's room pills sit on a gradient. Give them contrast on this white card. */
+#enquiry .routeChoice {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 -8px;
+  text-align: left;
+  color: var(--slate-700);
+}
+#enquiry .sm-enq-room-options {
+  gap: 8px;
+}
+#enquiry .sm-enq-room-options label:not(:hover):not(.is-selected) {
+  background: var(--slate-100);
+  color: var(--slate-600);
+}
+#enquiry .sm-enq-room-options label:focus-within:not(:has(:focus-visible)) {
+  outline: none;
+}
 .enquiryDone {
   display: grid;
   justify-items: center;
