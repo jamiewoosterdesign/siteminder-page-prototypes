@@ -1036,6 +1036,12 @@ body {
   html {
     scroll-behavior: smooth;
   }
+  /* Leave room for glyph overhang before the kit measures each gradient.
+     Matching negative margins preserve spacing and line breaks. */
+  .partners .sm-word {
+    padding-inline: 6px;
+    margin-inline: -6px;
+  }
   .partners .sm-hero h1 .sm-word-clip {
     animation: washTitle 2.25s ease-out both;
   }
