@@ -3,7 +3,7 @@
     S = window.SMUI
   const { M, MA, KI, UI, ic } = window.SMUI_HELPERS
   const site = 'https://www.siteminder.com'
-  S.setLinkResolver((path) => site + path)
+  S.setLinkResolver((path) => new URL(path, site).href)
   const base = '/gpt/partners-microsite/'
   const [home, ways, resources, apply] = [
     base,
@@ -295,6 +295,42 @@
       }),
     )
   }
+  function RouteCards() {
+    const grid = React.useRef(null)
+    React.useLayoutEffect(() => {
+      if (reduced || !window.IntersectionObserver) return
+      const cards = Array.from(grid.current.children)
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const card = entry.target
+          const column = cards.filter((other) => other.offsetTop === card.offsetTop && other.offsetLeft < card.offsetLeft).length
+          card.style.setProperty('--delay', column * 85 + 'ms')
+          card.classList.remove('waiting')
+          observer.unobserve(card)
+        }
+      }, { threshold: 0.1 })
+      cards.forEach((card) => {
+        card.classList.add('waiting')
+        observer.observe(card)
+      })
+      return () => observer.disconnect()
+    }, [])
+    return h(
+      'div',
+      { className: 'routeGrid', ref: grid },
+      routes.map(([name, icon, text]) =>
+        h(
+          'article',
+          { className: 'path', key: name },
+          box('sm-icon-tile', UI(icon, 24)),
+          h('h3', null, name),
+          h('p', null, text),
+          h(S.Button, { size: 'sm', hierarchy: 'primary', href: routeURL(ways, name) }, 'Explore ' + name),
+        ),
+      ),
+    )
+  }
   function Home() {
     return h(
       React.Fragment,
@@ -324,19 +360,7 @@
         'paths',
         'spectrum',
         title('Choose your path to growth'),
-        box(
-          'routeGrid',
-          routes.map(([name, icon, text]) =>
-            h(
-              'a',
-              { className: 'path', key: name, href: routeURL(ways, name) },
-              UI(icon, 32),
-              h('h3', null, name),
-              h('p', null, text),
-              box('jump', 'Explore ' + name, chevronRight),
-            ),
-          ),
-        ),
+        h(RouteCards),
       ),
       block(
         'story',
@@ -836,7 +860,36 @@
       box('compareNote', 'Still deciding?', link('Compare partner routes', ways)),
     )
   }
+  // The kit renders footer and CTA anchors internally. Include links added by filters and route changes.
+  function mainSiteLinks(root) {
+    const update = (anchor) => {
+      if (anchor.hostname === 'www.siteminder.com' || anchor.hostname === 'siteminder.com') {
+        anchor.target = '_blank'
+        anchor.relList.add('noopener')
+        anchor.dataset.mainSite = ''
+      } else if (anchor.hasAttribute('data-main-site')) {
+        anchor.removeAttribute('target')
+        anchor.relList.remove('noopener')
+        delete anchor.dataset.mainSite
+      }
+    }
+    const scan = (node) => {
+      if (node.nodeType !== 1) return
+      if (node.matches('a[href]')) update(node)
+      node.querySelectorAll('a[href]').forEach(update)
+    }
+    scan(root)
+    const observer = new MutationObserver((changes) => {
+      for (const change of changes) {
+        if (change.type === 'attributes') update(change.target)
+        else change.addedNodes.forEach(scan)
+      }
+    })
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: ['href'] })
+    return () => observer.disconnect()
+  }
   function App() {
+    React.useLayoutEffect(() => mainSiteLinks(document.getElementById('root')), [])
     React.useLayoutEffect(() => {
       const hash = location.hash
       const anchor = document.getElementById(hash.slice(1))

@@ -48,8 +48,7 @@ body {
   padding-block: 0;
 }
 .bar a,
-.jump,
-.path {
+.jump {
   text-decoration: none;
 }
 .top .wordmark {
@@ -110,8 +109,7 @@ body {
   gap: 5px;
   width: fit-content;
 }
-.jump:hover,
-.path:hover .jump {
+.jump:hover {
   text-decoration: underline;
 }
 .partners [id] {
@@ -493,19 +491,25 @@ body {
 .heading p,
 .storyCopy p,
 .resource p,
-#details p,
-.path p {
+#details p {
   margin-top: 16px;
+}
+.block.spectrum {
+  padding: 40px 0;
 }
 .spectrum .wrap {
   border-radius: 36px;
-  padding: 64px 48px;
+  padding: 48px;
+  background: linear-gradient(var(--route-angle, 165.46deg), var(--blue-200) 0.5%, var(--partner-violet-300) 50%, var(--partner-red-400) 99.6%);
 }
-.spectrum {
-  padding: 0;
+.spectrum .heading {
+  margin-bottom: 40px;
 }
-.spectrum .wrap {
-  background: var(--gradient-partner);
+.spectrum h2 {
+  color: var(--neutral-50);
+  font-size: 48px;
+  line-height: 58px;
+  letter-spacing: -0.02em;
 }
 .routeGrid,
 .cards {
@@ -523,23 +527,58 @@ body {
   overflow: hidden;
 }
 .path {
+  position: relative;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 304px;
   padding: 28px;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
 }
-.path:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px #001e481a;
+.path .sm-icon-tile {
+  margin: 0;
 }
-.path > svg {
-  color: var(--blue);
-  margin-bottom: 24px;
+.path h3 {
+  width: 100%;
+  font: 400 32px/38px var(--font-display);
+  letter-spacing: -0.01em;
+  background: linear-gradient(144.93deg, var(--partner-hero-pink) 2%, var(--blue-700) 36%, var(--blue-900) 68%, var(--blue-700));
+  background-clip: text;
+  color: transparent;
 }
 .path p {
-  font-size: 18px;
-  flex: 1;
-  margin-bottom: 28px;
+  font: 400 18px/25px var(--font-body);
+  color: var(--slate-600);
+  text-wrap: pretty;
+  margin-bottom: 12px;
+}
+.path .sm-btn {
+  margin-top: auto;
+  position: static;
+  overflow: visible;
+}
+.path .sm-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.path:focus-within {
+  outline: 3px solid var(--brand-700);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .path {
+    transition: opacity 360ms ease-out var(--delay, 0ms), translate 420ms cubic-bezier(.22,.8,.3,1) var(--delay, 0ms);
+  }
+  .path.waiting {
+    opacity: 0;
+    translate: 0 14px;
+    transition: none;
+  }
+  .path:focus-within {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }
 .proof .wrap,
 .chooser {
@@ -860,6 +899,7 @@ body {
     font-size: 52px;
   }
   .spectrum .wrap {
+    --route-angle: 150deg;
     padding: 40px 28px;
   }
 }
@@ -879,9 +919,7 @@ body {
   .heading {
     margin-bottom: 28px;
   }
-  .spectrum {
-    padding: 0;
-  }
+
   .proof .wrap,
   .chooser,
   .cards,
@@ -890,20 +928,22 @@ body {
     gap: 24px;
   }
   .spectrum .wrap {
-    padding: 40px 20px;
+    --route-angle: 111deg;
+    width: calc(100% - 48px);
+    padding: 32px 20px;
     border-radius: 24px;
   }
-  .routeGrid {
-    gap: 14px;
+  .spectrum .heading {
+    margin-bottom: 24px;
   }
-  .path {
-    padding: 24px;
+  .spectrum h2 {
+    font-size: 32px;
+    line-height: 38px;
   }
-  .path p {
-    margin: 10px 0 18px;
-  }
-  .path > svg {
-    margin-bottom: 16px;
+  #paths .path .sm-btn {
+    min-height: 44px;
+    padding-inline: 20px;
+    font-size: 16px;
   }
   .jump,
   .block p {
@@ -975,11 +1015,6 @@ body {
     text-align: center;
     height: auto;
     min-height: 44px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .path:hover {
-    transform: none;
   }
 }
 .top .sn-start {
