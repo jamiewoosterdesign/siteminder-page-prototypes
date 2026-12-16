@@ -321,12 +321,13 @@ body {
   background: var(--blue-200);
 }
 .flowStop i::after {
+  opacity: 0;
   content: '';
   position: absolute;
   width: 1cqw;
   height: 1cqw;
   border-radius: 50%;
-  background: var(--partner-violet-500);
+  background: var(--site-green-gradient);
   top: -0.5cqw;
 }
 .networkLabel {
@@ -350,7 +351,7 @@ body {
     opacity: 1;
   }
   .flowStop:first-child, .appGrid span:first-child {
-    color: var(--brand-900);
+    color: var(--base-white);
   }
 }
 .pathWidget {
@@ -465,7 +466,7 @@ body {
 @keyframes networkStep {
   0%, 26%, 100% { color: var(--brand-600); transform: none; }
   4% { transform: translateY(-0.35cqw); }
-  4%, 22% { color: var(--brand-900); }
+  3%, 24% { color: var(--base-white); }
   10% { transform: none; }
 }
 @keyframes connectNode {
@@ -495,7 +496,7 @@ body {
 }
 @keyframes highlightApp {
   0%, 27%, 100% { color: var(--brand-600); }
-  3%, 24% { color: var(--brand-900); }
+  3%, 24% { color: var(--base-white); }
 }
 .partners .pillars {
   padding: 56px 0 88px;
