@@ -235,12 +235,9 @@ body {
 .constellation line {
   stroke: var(--blue-300);
   stroke-width: 3;
-  stroke-dasharray: 1;
 }
 .constellation circle {
   fill: var(--brand-500);
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .constellation g:nth-child(3n + 1) circle {
   fill: var(--partner-violet-400);
@@ -320,16 +317,6 @@ body {
   height: 1px;
   background: var(--blue-200);
 }
-.flowStop i::after {
-  opacity: 0;
-  content: '';
-  position: absolute;
-  width: 1cqw;
-  height: 1cqw;
-  border-radius: 50%;
-  background: var(--site-green-gradient);
-  top: -0.5cqw;
-}
 .networkLabel {
   width: 29cqw;
 }
@@ -388,11 +375,14 @@ body {
   height: 4cqw;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .constellation line {
-    animation: trace 5s ease-in-out calc(0.14s * var(--i)) infinite;
+  /* Move each spoke and its endpoint together around the fixed logo. */
+  .constellation g {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: driftNode calc(8s + var(--i) * .55s) ease-in-out calc(-2.35s * var(--i)) infinite;
   }
-  .constellation circle {
-    animation: signal 5s ease-in-out calc(0.14s * var(--i)) infinite;
+  .constellation g:nth-child(even) {
+    animation-direction: reverse;
   }
   .floatCard {
     animation: floatIn 32s cubic-bezier(0, 0, 0.35, 1) 0.12s infinite both;
@@ -406,12 +396,9 @@ body {
     --start: calc(2.5s * var(--i) - 0.35s);
   }
   .flowStop {
-    --cycle: 5s;
-    --start: calc(1.25s * var(--i) - 0.25s);
+    --cycle: 6s;
+    --start: calc(1.5s * var(--i) - 0.3s);
     animation: networkStep var(--cycle) ease var(--start) infinite;
-  }
-  .flowStop i::after {
-    animation: connectNode var(--cycle) linear var(--start) infinite;
   }
   .flowStop::before, .appGrid span::before, .routeTrack i::before {
     animation: trackStep var(--cycle) ease-in-out var(--start) infinite;
@@ -423,28 +410,11 @@ body {
     animation: highlightApp var(--cycle) ease-in-out var(--start) infinite;
   }
 }
-@keyframes trace {
-  0%,
-  100% {
-    stroke-dashoffset: 1;
-  }
-  25%,
-  85% {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes signal {
-  0%,
-  100% {
-    transform: scale(0.6);
-  }
-  25% {
-    transform: scale(1.25);
-  }
-  33%,
-  85% {
-    transform: scale(1);
-  }
+@keyframes driftNode {
+  0%, 100% { transform: rotate(-12deg) scale(.95); }
+  28% { transform: rotate(-3deg) scale(1.08); }
+  55% { transform: rotate(13deg) scale(.96); }
+  80% { transform: rotate(3deg) scale(.78); }
 }
 @keyframes floatIn {
   0%,
@@ -468,11 +438,6 @@ body {
   4% { transform: translateY(-0.35cqw); }
   3%, 24% { color: var(--base-white); }
   10% { transform: none; }
-}
-@keyframes connectNode {
-  0%, 17% { opacity: 0; transform: translateX(0); }
-  19%, 24% { opacity: 1; }
-  26%, 100% { opacity: 0; transform: translateX(2.5cqw); }
 }
 @keyframes trackStep {
   0%, 27%, 100% { opacity: 0; }
