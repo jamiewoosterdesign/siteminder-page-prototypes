@@ -459,6 +459,19 @@ body {
 .partners .pillars {
   padding: 56px 0 88px;
 }
+.partners .pillars h2 {
+  -webkit-text-fill-color: var(--neutral-800);
+}
+.partners .pillars .sm-icard .sm-icon-tile {
+  margin-bottom: 32px;
+}
+.partners .pillars .sm-icard h3 {
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.partners .pillars .sm-icard p {
+  color: var(--text-tertiary);
+}
 .block {
   padding: 88px 0;
 }

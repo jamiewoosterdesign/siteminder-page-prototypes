@@ -175,7 +175,7 @@
               ),
             ),
           ),
-          h('img', { src: base + 'media/logomark-product.svg', alt: '', width: 128, height: 128 }),
+          h('img', { src: base + 'media/logomark-corporate.svg', alt: '', width: 128, height: 128 }),
         )
     const caption = isWays
       ? box(
@@ -909,7 +909,7 @@
     }, [])
     return h(
       S.Page,
-      { brand: 'product', partner: true, nav: false, className: 'partners' },
+      { brand: 'corporate', partner: true, nav: false, className: 'partners' },
       h(Header),
       h([Home, Ways, Resources, Apply][current]),
     )
