@@ -792,26 +792,42 @@ body {
   gap: 12px;
 }
 .choices button {
-  padding: 20px 24px;
+  padding: 19px 23px;
+  min-height: 102px;
   display: flex;
   gap: 18px;
   align-items: center;
   text-align: left;
   border-radius: 16px;
 }
-.choices svg {
+.choices button > svg {
   color: var(--brand-700);
 }
 .choices button > svg:first-child {
   width: 28px;
   height: 28px;
 }
-.choices button[aria-pressed='true'] {
-  border: 2px solid var(--brand-600);
-  padding: 19px 23px;
-  background: var(--bg-brand-secondary);
+.choices .sm-icon-tile {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border-radius: 8px;
 }
-.choices button:hover,
+.choices .sm-icon-tile svg {
+  width: 20px;
+  height: 20px;
+}
+.choices button[aria-pressed='true'],
+#details {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient-partner-bar) border-box;
+}
+.choices button[aria-pressed='true'] {
+  --surface: var(--bg-brand-secondary);
+  padding: 18px 22px;
+}
+.choices button[aria-pressed='false']:hover,
 .filters button:hover {
   border-color: var(--brand-600);
 }
@@ -829,31 +845,30 @@ body {
   color: var(--text-tertiary);
 }
 #details {
+  --surface: var(--bg-secondary);
   border-radius: 28px;
-  position: relative;
-  background: var(--neutral-50);
-  padding: clamp(32px, 4vw, 64px);
-  overflow: hidden;
+  padding: clamp(30px, 4.5vw, 62px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-}
-#details::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 10px;
-  background: var(--gradient-partner-bar);
+  min-width: 0;
 }
 #details h3 {
-  font-size: 36px;
+  font-size: 32px;
+}
+#details p {
+  font-size: 18px;
+  line-height: 1.4;
 }
 #details .actions {
-  flex-direction: column;
-  align-items: flex-start;
-  margin-top: 28px;
-  gap: 24px;
+  margin-top: 48px;
+  gap: 12px;
+}
+@media (max-width: 1220px) {
+  #details .actions {
+    margin-top: 28px;
+  }
 }
 
 @media (max-width: 1080px) {
@@ -989,12 +1004,17 @@ body {
     min-height: 56px;
   }
   .choices svg,
+  .choices .sm-icon-tile,
   .option span {
     display: none;
   }
   .option strong {
     font-size: 17px;
     margin: 0;
+  }
+  #details .actions,
+  #details .actions .sm-btn {
+    width: 100%;
   }
   #details h3 {
     font-size: 28px;
@@ -1157,44 +1177,9 @@ body {
 .partners .sm-hero-centered .sm-hero-lockup {
   margin: 0;
 }
-.partners .sm-hero h1 {
-  background-image: linear-gradient(
-    105deg,
-    #ec619e 2%,
-    var(--blue-700) 36%,
-    var(--brand-900) 68%,
-    var(--blue-700)
-  );
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-  /* Leave room for glyph overhang before the kit measures each gradient.
-     Matching negative margins preserve spacing and line breaks. */
-  .partners .sm-word {
-    padding-inline: 6px;
-    margin-inline: -6px;
-  }
-  .partners .sm-hero h1 .sm-word-clip {
-    animation: washTitle 2.25s ease-out both;
-  }
-}
-@keyframes washTitle {
-  0%,
-  55% {
-    -webkit-text-fill-color: transparent;
-  }
-  100% {
-    -webkit-text-fill-color: var(--neutral-800);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .partners .sm-hero h1,
-  .partners .sm-hero h1 .sm-word {
-    -webkit-text-fill-color: var(--neutral-800);
   }
 }
 .resource > .reportCover {

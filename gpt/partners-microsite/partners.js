@@ -428,7 +428,7 @@
                   choose('route', route, 'routes')
                 },
               },
-              UI(symbol, 26),
+              i === choice ? box('sm-icon-tile', UI(symbol, 20)) : UI(symbol, 28),
               box('option', h('strong', null, route), h('span', null, summary)),
               chevronRight,
             ),
@@ -437,10 +437,14 @@
         h(
           'div',
           { id: 'details', 'aria-live': 'polite' },
-          tag(name),
+          h(S.Badge, { color: 'brand', size: 'lg' }, name),
           h('h3', null, heading),
           h('p', null, text),
-          box('actions', link(label, url), btn('Start a partnership enquiry', routeURL(apply, name))),
+          box(
+            'actions',
+            h(S.Button, { href: url, hierarchy: 'secondary', size: 'md' }, label),
+            btn('Start a partnership enquiry', routeURL(apply, name), 'primary', 'md'),
+          ),
         ),
       ),
     )
@@ -909,7 +913,7 @@
     }, [])
     return h(
       S.Page,
-      { brand: 'corporate', partner: true, nav: false, className: 'partners' },
+      { brand: 'partners', nav: false, className: 'partners' },
       h(Header),
       h([Home, Ways, Resources, Apply][current]),
     )
