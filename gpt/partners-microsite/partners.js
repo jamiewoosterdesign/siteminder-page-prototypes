@@ -105,7 +105,10 @@
         h(
           'a',
           { className: 'sn-brand wordmark', href: home },
-          photo('logos/siteminder-logo-brand.svg', 'SiteMinder'),
+          h('picture', null,
+            h('source', { media: '(max-width: 760px)', srcSet: base + 'media/siteminder-nav-mobile.svg' }),
+            h('img', { src: base + 'media/siteminder-nav.svg', alt: 'SiteMinder' }),
+          ),
           h('span', null, 'Partners'),
         ),
         h(
@@ -333,16 +336,24 @@
   }
   function HomeGreeting() {
     const key = 'partners-home-visited'
-    const [returning] = React.useState(() => {
-      try { return localStorage.getItem(key) === '1' } catch { return false }
+    const [returning, show] = React.useState(() => {
+      try { return localStorage.getItem(key) === '1' && !sessionStorage.getItem('partners-welcome-closed') } catch { return false }
     })
     React.useEffect(() => {
       try { localStorage.setItem(key, '1') } catch { /* Storage is optional. */ }
     }, [])
-    if (!returning) return badge
-    return box('greeting',
-      h(S.PartnerBadge, { size: 'hero' }, 'Welcome back.'),
-      btn('See what’s new', resources, 'secondary', 'sm'),
+    if (!returning) return null
+    return h('aside', { className: 'greeting', 'aria-label': 'Returning visitors' },
+      h('strong', null, 'Welcome back.'),
+      h('a', { href: resources }, 'See what’s new'),
+      h('button', {
+        type: 'button',
+        'aria-label': 'Dismiss welcome message',
+        onClick: () => {
+          show(false)
+          try { sessionStorage.setItem('partners-welcome-closed', '1') } catch { /* Dismiss for this page. */ }
+        },
+      }),
     )
   }
   function Home() {
@@ -350,10 +361,10 @@
       React.Fragment,
       null,
       h(S.PageHero, {
-        lockup: h(HomeGreeting),
+        lockup: badge,
         title: 'Partner with SiteMinder',
         className: 'opening',
-        media: heroArt(),
+        media: box('homeVisual', heroArt(), h(HomeGreeting)),
         text: 'Big ideas go further with the right partners. Work with SiteMinder to reach more hotels and help hoteliers get more from their technology.',
         actions: [btn('Explore ways to partner', ways, 'secondary'), btn('Apply to be a partner', apply)],
       }),
@@ -965,10 +976,10 @@
     return h(
       S.Page,
       { brand: 'partners', nav: false, className: 'partners' },
-      current !== 3 && h(S.AnnouncementBar, {
+      h(S.AnnouncementBar, {
         id: 'partners-dashboard',
         link: { label: 'Check out the new dashboard.', href: hub },
-      }, h('strong', null, window.SMUI_HELPERS.I.check, 'We’ve just launched a new feature!')),
+      }, h('strong', null, h('img', { src: base + 'media/check-verified-02.svg', width: 20, height: 20, alt: '' }), 'We’ve just launched a new feature!')),
       h(Header),
       h([Home, Ways, Resources, Apply][current]),
     )

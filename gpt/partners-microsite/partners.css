@@ -52,16 +52,18 @@ body {
   text-decoration: none;
 }
 .top .wordmark {
-  gap: 14px;
-  color: var(--ink);
-  font: 400 20px var(--font-display);
+  gap: 11px;
+  color: var(--neutral-800);
+  letter-spacing: -0.005em;
+  font: 500 20px var(--font-display);
 }
 .wordmark img {
-  width: 140px;
+  display: block;
+  width: 130px;
 }
 .wordmark span {
   padding-left: 14px;
-  border-left: 1px solid var(--neutral-300);
+  border-left: 1px solid var(--border-secondary);
 }
 .bar nav {
   gap: clamp(18px, 2.4vw, 42px);
@@ -1036,13 +1038,15 @@ body {
     gap: 2px;
   }
   .wordmark span {
-    font-size: 13px;
+    font-size: 17px;
+    line-height: 20px;
     padding: 0;
     border: none;
-    margin-left: 29%;
+    align-self: flex-end;
+    margin-right: 12%;
   }
   .wordmark img {
-    width: 108px;
+    width: min(122px, 32vw);
   }
   .tools {
     gap: 2px;
@@ -1361,7 +1365,7 @@ body {
 }
 
 .partners .sm-announce {
-  background: linear-gradient(188deg, var(--blue-600), var(--blue-500));
+  background: linear-gradient(0.9946deg, var(--blue-400) 8.3333%, var(--blue-600) 91.667%);
 }
 .partners .sm-announce-inner {
   position: relative;
@@ -1374,7 +1378,7 @@ body {
 .partners .sm-announce strong {
   font-weight: 600;
 }
-.partners .sm-announce svg {
+.partners .sm-announce img {
   width: 20px;
   height: 20px;
   vertical-align: middle;
@@ -1383,7 +1387,13 @@ body {
 .partners .sm-announce-close {
   position: absolute;
   right: 16px;
-  color: white;
+  background-image: url('./media/x-close.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.partners .sm-announce-close::before,
+.partners .sm-announce-close::after {
+  content: none;
 }
 
 .partners:has(.partnerProof) {
@@ -1435,12 +1445,15 @@ body {
 }
 @media (max-width: 760px) {
   .partners .sm-subnav-slot { min-height: 100px; }
+  .partners .sm-announce {
+    background: linear-gradient(5.7106deg, var(--blue-400) 8.3333%, var(--blue-600) 91.667%);
+  }
   .partners .sm-announce-inner {
     padding: 4px 52px 4px 16px;
     justify-content: flex-start;
   }
   .partners .sm-announce-close { right: 6px; top: 6px; }
-  .partners .sm-announce svg { display: none; }
+  .partners .sm-announce img { display: none; }
   .partners .sm-announce a { display: block; margin: 0; }
   .partnerProof { padding: 40px 0; }
   .partnerProof h2 { font-size: 32px; margin-bottom: 24px; }
@@ -1452,13 +1465,61 @@ body {
   .partners .sm-subnav-slot ~ *:is(#events, #calendar, #webinars, #library),
   .partners #library [id] { scroll-margin-top: 184px; }
 }
-.greeting {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.homeVisual {
+  position: relative;
+  width: min(100%, 548px);
+  margin-inline: auto;
 }
-.greeting .sm-partner-badge { min-width: 0; }
+.greeting {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  gap: 4px;
+  padding: 16px 50px 16px 20px;
+  border-radius: 16px;
+  background: var(--gradient-partner-bar) top / 100% 3px no-repeat, white;
+  box-shadow: var(--elevation-2-card);
+  text-align: left;
+  font: 400 15px/21px var(--font-body);
+}
+.greeting strong {
+  color: var(--blue-900);
+  font: 500 18px/24px var(--font-display);
+}
+.greeting a {
+  color: var(--brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.greeting button {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--slate-600);
+  cursor: pointer;
+}
+.greeting button::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url('./media/x-close.svg') center / contain no-repeat;
+}
+.greeting button:hover { color: var(--brand-600); }
+@media (max-width: 760px) {
+  .greeting {
+    bottom: -36px;
+    padding: 12px 42px 12px 16px;
+    gap: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .partnerProof .sm-marquee-row { overflow-x: auto; justify-content: flex-start; }
   .partnerProof .sm-marquee-track { padding-left: 16px; }
