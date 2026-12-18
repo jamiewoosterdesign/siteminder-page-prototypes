@@ -40,7 +40,7 @@
   const lock = ic(['M5 10h14v11H5z', 'M8 10V7a4 4 0 0 1 8 0v3'])
   const box = (cls, ...children) => h('div', { className: cls }, ...children)
   const photo = (file, alt = '', cls = '') => h('img', { src: M(file), alt, className: cls })
-  const btn = (label, href, hierarchy = 'primary', size = 'lg') =>
+  const btn = (label, href, hierarchy = 'primary', size = 'lg', iconTrailing) =>
     h(
       S.Button,
       {
@@ -48,12 +48,12 @@
         href,
         hierarchy,
         size,
-        iconTrailing: href.startsWith('#') ? undefined : href.startsWith('https') ? arrowRight : chevronRight,
+        iconTrailing,
       },
       label,
     )
-  const link = (label, href) =>
-    h('a', { className: 'jump', href }, label, href.startsWith('https') ? arrowRight : chevronRight)
+  const link = (label, href, icon) =>
+    h('a', { className: 'jump', href }, label, icon)
   const tag = (text) => h('span', { className: 'tag' }, text)
   const title = (heading, body) => box('heading', h('h2', null, heading), body && h('p', null, body))
   const block = (id, cls, ...children) =>
@@ -122,7 +122,7 @@
         ),
         box(
           'sn-actions tools',
-          h('a', { className: 'sn-start', href: hub }, 'Partner Hub', arrowRight),
+          h('a', { className: 'sn-start', href: hub }, 'Partner Hub', current === 3 ? arrowRight : chevronRight),
           h(
             'button',
             {
@@ -252,10 +252,10 @@
     ],
   ]
   const topics = [
-    ['Reach', 'globe', 'Connect with hotels looking for technology and services like yours.'],
-    ['Strength', 'users-01', 'Get practical guidance and training to support your customers.'],
-    ['Visibility', 'Megaphone', 'Meet hoteliers and share your expertise at industry events.'],
-    ['Insight', 'show_chart', 'Use traveller research to help hotels plan their next move.'],
+    ['Reach', 'Connect with hotels looking for technology and services like yours.'],
+    ['Strength', 'Get practical guidance and training to support your customers.'],
+    ['Visibility', 'Meet hoteliers and share your expertise at industry events.'],
+    ['Insight', 'Use traveller research to help hotels plan their next move.'],
   ]
   const topicURL = (name) => resources + '?topic=' + name + '#library'
   const routeURL = (url, name) =>
@@ -267,7 +267,7 @@
         pattern: 'waves',
         title: 'Already a partner?',
         text: 'Sign in to Partner Hub for training, tools and partner-only resources.',
-        actions: [btn('Go to Partner Hub', hub, 'white')],
+        actions: [btn('Go to Partner Hub', hub, 'white', 'lg', arrowRight)],
       }),
     )
   const upcoming = Date.now() < Date.parse('2027-02-26T00:00:00Z')
@@ -331,26 +331,52 @@
       ),
     )
   }
+  function HomeGreeting() {
+    const key = 'partners-home-visited'
+    const [returning] = React.useState(() => {
+      try { return localStorage.getItem(key) === '1' } catch { return false }
+    })
+    React.useEffect(() => {
+      try { localStorage.setItem(key, '1') } catch { /* Storage is optional. */ }
+    }, [])
+    if (!returning) return badge
+    return box('greeting',
+      h(S.PartnerBadge, { size: 'hero' }, 'Welcome back.'),
+      btn('See what’s new', resources, 'secondary', 'sm'),
+    )
+  }
   function Home() {
     return h(
       React.Fragment,
       null,
       h(S.PageHero, {
-        lockup: badge,
-        title: 'Grow with confidence',
+        lockup: h(HomeGreeting),
+        title: 'Partner with SiteMinder',
         className: 'opening',
         media: heroArt(),
         text: 'Big ideas go further with the right partners. Work with SiteMinder to reach more hotels and help hoteliers get more from their technology.',
-        actions: [btn('Explore ways to partner', ways)],
-        trust: link('Partner resources and events', resources),
+        actions: [btn('Explore ways to partner', ways, 'secondary'), btn('Apply to be a partner', apply)],
       }),
+      h('section', { className: 'partnerProof' },
+        h(S.PartnerBadge, { size: 'hero' }, '3000+ partners'),
+        h('h2', null, 'Connect to the largest integration ecosystem'),
+        h(S.Marquee, {
+          label: 'Integration partners',
+          fade: false,
+          rows: [
+            ['Expedia', 'Airbnb', 'Google', 'Trip.com', 'Agoda', 'IDeaS', 'Booking.com', 'Tripadvisor'],
+            ['Cloudbeds', 'Oracle', 'Apaleo', 'RMS', 'Hotelbeds', 'Duetto', 'Mews', 'Protel'],
+          ].map((row) => row.map((name) => h(S.LogoTile, window.SMUI_HELPERS.LOGO(name)))),
+        }),
+      ),
       h(S.IconCards, {
         variant: 'plain',
         cols: 4,
         className: 'pillars',
-        title: 'A partnership built to help you go further',
-        items: topics.map(([name, icon, text]) => ({
-          icon: KI(icon, 28),
+        align: 'center',
+        title: 'Why partner with SiteMinder',
+        items: topics.map(([name, text]) => ({
+          pictograph: name.toLowerCase(),
           title: name,
           text,
           href: topicURL(name),
@@ -387,7 +413,7 @@
           'cards',
           catalog.slice(0, 2).map((item) => h(ResourceCard, { key: item.name, item, teaser: true })),
         ),
-        link('Explore the latest', resources + '#library'),
+        link('Explore the latest', resources + '#library', chevronRight),
       ),
       hubBand(),
     )
@@ -410,7 +436,7 @@
     return block(
       'routes',
       'selector',
-      title('Compare partner routes'),
+      title('Explore partner routes'),
       box(
         'chooser',
         h(
@@ -443,7 +469,7 @@
           box(
             'actions',
             h(S.Button, { href: url, hierarchy: 'secondary', size: 'md' }, label),
-            btn('Start a partnership enquiry', routeURL(apply, name), 'primary', 'md'),
+            btn('Start a partnership enquiry', routeURL(apply, name), 'primary', 'md', chevronRight),
           ),
         ),
       ),
@@ -602,7 +628,7 @@
                 item.gated ? lock : null,
                 item.gated ? 'Partner Hub sign-in required' : 'Public access',
               ),
-              box('actions', ...item.links.map((pair) => link(...pair))),
+              box('actions', ...item.links.map((pair) => link(...pair, arrowRight))),
             ),
       ),
     )
@@ -616,7 +642,7 @@
       title('Latest from our partner ecosystem', 'Browse by topic to find research, tools and training.'),
       h(
         'div',
-        { className: 'filters', role: 'group', 'aria-label': 'Browse a topic' },
+        { id: 'partner-library', className: 'filters', role: 'group', 'aria-label': 'Browse a topic' },
         filters.map((t) =>
           h(
             'button',
@@ -667,7 +693,7 @@
       box(
         'calendarIntro',
         h('h2', null, 'Upcoming industry events'),
-        link('All SiteMinder events', site + '/events/'),
+        link('All SiteMinder events', site + '/events/', arrowRight),
       ),
       box(
         'eventList',
@@ -682,19 +708,43 @@
       ),
     )
   }
+  function Webinars() {
+    const recordings = [
+      ['Bookings and revenue automation', 'bookings-revenue-automation-webinar'],
+      ['Managing hotel reviews', 'manage-hotel-reviews-webinar'],
+    ]
+    return block('webinars', 'calendar',
+      box('calendarIntro', h('h2', null, 'Webinars')),
+      box('eventList', ...recordings.map(([name, slug]) =>
+        h('a', { key: slug, href: site + '/downloads/' + slug + '/' },
+          box('eventInfo', h('span', null, 'On demand'), h('h3', null, name)), arrowRight))),
+    )
+  }
   function Resources() {
     return h(
       React.Fragment,
       null,
+      h(S.SubNav, {
+        title: 'Resources & events',
+        href: location.origin + resources,
+        mobileLabel: 'Go to section',
+        items: [
+          { label: 'Events', href: '#events' },
+          { label: 'Webinars', href: '#webinars' },
+          { label: 'Latest from the ecosystem', href: '#library' },
+          { label: 'Partner library', href: '#partner-library' },
+        ],
+      }),
       h(S.PageHero, {
         layout: 'centered',
         lockup: badge,
         title: 'Resources and events',
         text: 'Find practical guidance, fresh insights and opportunities to meet the people shaping hotel technology.',
-        actions: [btn('Browse a topic', '#library')],
+        actions: [btn('Browse resources', '#library')],
       }),
       h(Event),
       h(Calendar),
+      h(Webinars),
       h(Library),
       hubBand(),
     )
@@ -702,6 +752,12 @@
   const partnerOptions = [...routes.map(([name]) => name), 'Not sure yet']
   function RouteChoice({ initial }) {
     const [choice, setChoice] = React.useState(initial)
+    const summary = routes.find(([name]) => name === choice)?.[2]
+    const hint = summary
+      ? choice + ': ' + summary[0].toLowerCase() + summary.slice(1)
+      : choice === 'Not sure yet'
+        ? 'Tell us about your goals and we’ll help you choose a route.'
+        : 'Choose a route to see how we can work together.'
     return h(
       'span',
       { className: 'routeChoice', role: 'radiogroup', 'aria-labelledby': 'route-label', 'aria-required': true },
@@ -725,6 +781,7 @@
           ),
         ),
       ),
+      h('span', { className: 'routeHint', role: 'status' }, hint),
     )
   }
   function Enquiry() {
@@ -756,7 +813,7 @@
             h('h2', null, 'Thanks for getting in touch'),
             h('p', null, 'Our team will review your enquiry and contact you about the next step.'),
             h('p', { className: 'previewNote' }, 'This is a prototype. No enquiry was sent.'),
-            link('Return to Ways to partner', ways),
+            link('Return to Ways to partner', ways, chevronRight),
             h(
               S.Button,
               {
@@ -775,12 +832,7 @@
             variant: 'white',
             className: 'sm-formcard-partners sm-formcard-accent',
             title: 'Tell us about your business',
-            text: h(
-              React.Fragment,
-              null,
-              'Prototype only. Use sample details to preview the confirmation.',
-              h(RouteChoice, { initial: selected }),
-            ),
+            text: h(RouteChoice, { initial: selected }),
             fields: [
               {
                 name: 'organisation',
@@ -789,13 +841,12 @@
                 required: true,
                 autoComplete: 'organization',
               },
-              { name: 'contact', label: 'Contact name', placeholder: 'Full name', required: true, half: true, autoComplete: 'name' },
+              { name: 'contact', label: 'Contact name', placeholder: 'Full name', required: true, autoComplete: 'name' },
               {
                 name: 'market',
                 label: 'Country or market',
                 placeholder: 'Country or market',
                 required: true,
-                half: true,
                 autoComplete: 'country-name',
               },
               {
@@ -830,7 +881,7 @@
         lockup: badge,
         title: 'Let’s explore what we could do together',
         text: 'Tell us how you’d like to work with SiteMinder. If you’re still deciding which route fits your business, choose “Not sure yet”.',
-        trust: link('Other ways to connect', '#compare'),
+        trust: link('Other ways to connect', '#compare', chevronRight),
         media: h(Enquiry),
       }),
       block(
@@ -845,8 +896,8 @@
             null,
             'Check the technical requirements in our Developer Guide or start your application to connect your product to SiteMinder.',
           ),
-          btn('Apply for an integration', application),
-          link('Read the Developer Guide', guide),
+          btn('Apply for an integration', application, 'primary', 'lg', arrowRight),
+          link('Read the Developer Guide', guide, arrowRight),
         ),
         box(
           'contactOption hubOption',
@@ -857,11 +908,11 @@
             null,
             'Sign in to Partner Hub for training, tools and resources for your team. You can also browse public research and upcoming events.',
           ),
-          btn('Sign in to Partner Hub', hub, 'white'),
-          link('Browse resources and events', resources),
+          btn('Sign in to Partner Hub', hub, 'white', 'lg', arrowRight),
+          link('Browse resources and events', resources, chevronRight),
         ),
       ),
-      box('compareNote', 'Still deciding?', link('Compare partner routes', ways)),
+      box('compareNote', 'Still deciding?', link('Compare partner routes', ways, chevronRight)),
     )
   }
   // The kit renders footer and CTA anchors internally. Include links added by filters and route changes.
@@ -914,6 +965,10 @@
     return h(
       S.Page,
       { brand: 'partners', nav: false, className: 'partners' },
+      current !== 3 && h(S.AnnouncementBar, {
+        id: 'partners-dashboard',
+        link: { label: 'Check out the new dashboard.', href: hub },
+      }, h('strong', null, window.SMUI_HELPERS.I.check, 'We’ve just launched a new feature!')),
       h(Header),
       h([Home, Ways, Resources, Apply][current]),
     )
