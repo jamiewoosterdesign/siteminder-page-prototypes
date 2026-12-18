@@ -344,7 +344,7 @@
     }, [])
     if (!returning) return null
     return h('aside', { className: 'greeting', 'aria-label': 'Returning visitors' },
-      h('strong', null, 'Welcome back.'),
+      h('span', { role: 'status' }, 'Welcome back.'),
       h('a', { href: resources }, 'See what’s new'),
       h('button', {
         type: 'button',
@@ -364,10 +364,11 @@
         lockup: badge,
         title: 'Partner with SiteMinder',
         className: 'opening',
-        media: box('homeVisual', heroArt(), h(HomeGreeting)),
+        media: heroArt(),
         text: 'Big ideas go further with the right partners. Work with SiteMinder to reach more hotels and help hoteliers get more from their technology.',
         actions: [btn('Explore ways to partner', ways, 'secondary'), btn('Apply to be a partner', apply)],
       }),
+      h(HomeGreeting),
       h('section', { className: 'partnerProof' },
         h(S.PartnerBadge, { size: 'hero' }, '3000+ partners'),
         h('h2', null, 'Connect to the largest integration ecosystem'),
